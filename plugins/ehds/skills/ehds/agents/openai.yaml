@@ -1,0 +1,4 @@
+interface:
+  default_prompt: "Hva er EHDS, og hva betyr det for sekundærbruk av helsedata i Norge?"
+  display_name: "EHDS: European Health Data Space"
+  short_description: "EHDS: sekundærbruk av helsedata og norsk gjennomføring"

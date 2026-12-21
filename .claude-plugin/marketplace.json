@@ -1,6 +1,6 @@
 {
   "name": "roar-agent-plugins",
-  "description": "Roars plugins for lokale agentverter, med FEST 2.5.1-ekspert (modell, katalogsøk og webservice-integrasjon).",
+  "description": "Roars plugins for lokale agentverter, med FEST 2.5.1-ekspert (modell, katalogsøk og webservice-integrasjon) og EHDS (European Health Data Space).",
   "owner": {
     "name": "Roar Andersen"
   },
@@ -10,6 +10,12 @@
       "version": "0.5.0",
       "source": "./plugins/fest-251-ekspert",
       "description": "Faglig og teknisk assistent for FEST 2.5.1: informasjonsmodell, XML/XSD og forretningsregler, nedlasting og søk i lokale FEST-filer, og integrasjon mot FestService251.svc (GetM30, inkrementell oppdatering, C#/.NET)."
+    },
+    {
+      "name": "ehds",
+      "version": "0.1.0",
+      "source": "./plugins/ehds",
+      "description": "Kunnskap om European Health Data Space (EHDS), med vekt på sekundærbruk av helsedata på tvers av landegrenser og gjennomføringen i Norge. Foreløpig skall uten kunnskapsgrunnlag."
     }
   ]
 }

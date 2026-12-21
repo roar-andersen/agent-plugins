@@ -10,6 +10,8 @@ Roars Agent Plugins: en felles GitHub-katalog for pluginer til Claude Code, Chat
 
 Katalogene inneholder **FEST 2.5.1-ekspert**. Pluginen forklarer FEST, laster ned og søker i lokale FEST-uttrekk, og veileder om integrasjon mot webservicen `FestService251.svc`, med testede C#/.NET-klienter. Filstøtten krever en lokal agentvert og Python 3.10+ med SQLite FTS5. Se [brukerveiledningen](plugins/fest-251-ekspert/README.md) for å komme i gang, og [vedlikeholdsveiledningen](plugins/README.md) for å lage pluginer.
 
+Katalogene inneholder også **EHDS**, som skal gi kunnskap om European Health Data Space, med vekt på sekundærbruk av helsedata på tvers av landegrenser og gjennomføringen i Norge. Versjon 0.1.0 er et skall uten kunnskapsgrunnlag, se [EHDS-veiledningen](plugins/ehds/README.md).
+
 ## Codex CLI
 
 ```powershell
@@ -26,6 +28,7 @@ Etter at en plugin er publisert:
 
 ```powershell
 claude plugin install fest-251-ekspert@roar-agent-plugins
+claude plugin install ehds@roar-agent-plugins
 ```
 
 ## ChatGPT
