@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "festVersion": "2.5.1",
+  "knowledgeDate": "2026-10-02",
+  "knowledgeDateMeaning": "Dato kunnskapsgrunnlaget (referansene 00-08 og 10 og eksemplene i examples/dotnet) sist ble gjennomgått mot kildene som helhet. Settes bare ved full gjennomgang, se references/11-oppdatering-av-kunnskapsgrunnlaget.md. Dette er ikke HentetDato for lokale FEST-filer.",
+  "staleAfterDays": 180,
+  "note": "Verdien null betyr ikke registrert. Datoene for PDF-dokumentene og XSD-ene, adressene deres og SHA-256 er ikke bevart fra første sammenstilling og fylles ut ved neste gjennomgang. Lokale filstier skal aldri føres inn her.",
+  "sources": [
+    {
+      "id": "DMP-IMPL-3.6",
+      "title": "Implementeringsveiledning for FEST",
+      "kind": "dokument",
+      "file": "implementeringsveiledning-fest-v3.6.pdf",
+      "documentVersion": "3.6",
+      "documentDate": null,
+      "url": null,
+      "checkedAt": null,
+      "sha256": null,
+      "usedIn": [
+        "references/01-fest-oversikt-og-begreper.md",
+        "references/02-informasjonsmodell-og-xml-struktur.md",
+        "references/03-legemiddel-pakning-refusjon-og-bytte.md",
+        "references/04-administrering-interaksjoner-varsler-og-handelsvarer.md",
+        "references/05-mapping-og-forretningsregler.md",
+        "references/06-fullt-og-inkrementelt-uttrekk.md",
+        "references/07-webservice-nedlasting-og-oppdatering.md",
+        "references/10-webservice-integrasjon-dotnet.md"
+      ]
+    },
+    {
+      "id": "HIS-3020-2018",
+      "title": "Meldingsbeskrivelse M30 FEST og Forskrivning",
+      "kind": "dokument",
+      "file": "HIS-3020-2018-M30-FEST-og-forskrivning.pdf",
+      "documentVersion": "Gjelder FEST 2.5.1, datert 2014-12-01 ifølge dokumentet",
+      "documentDate": null,
+      "url": null,
+      "checkedAt": null,
+      "sha256": null,
+      "usedIn": [
+        "references/01-fest-oversikt-og-begreper.md",
+        "references/02-informasjonsmodell-og-xml-struktur.md",
+        "references/03-legemiddel-pakning-refusjon-og-bytte.md",
+        "references/06-fullt-og-inkrementelt-uttrekk.md",
+        "references/07-webservice-nedlasting-og-oppdatering.md"
+      ]
+    },
+    {
+      "id": "DMP-GRENSESNITT-2024-05-13",
+      "title": "Grensesnittdokumentasjon for FEST",
+      "kind": "dokument",
+      "file": "grensesnittdokumentasjon-for-fest-13052024.pdf",
+      "documentVersion": null,
+      "documentDate": "2024-05-13",
+      "url": null,
+      "checkedAt": null,
+      "sha256": null,
+      "usedIn": [
+        "references/01-fest-oversikt-og-begreper.md",
+        "references/06-fullt-og-inkrementelt-uttrekk.md",
+        "references/07-webservice-nedlasting-og-oppdatering.md",
+        "references/10-webservice-integrasjon-dotnet.md"
+      ]
+    },
+    {
+      "id": "XSD-M30-FULL-2014-12-01",
+      "title": "M30-skjema, fullt uttrekk",
+      "kind": "xsd",
+      "file": null,
+      "documentVersion": "targetNamespace http://www.kith.no/xmlstds/eresept/m30/2014-12-01",
+      "documentDate": null,
+      "url": null,
+      "checkedAt": null,
+      "sha256": null,
+      "usedIn": [
+        "references/01-fest-oversikt-og-begreper.md",
+        "references/02-informasjonsmodell-og-xml-struktur.md",
+        "references/03-legemiddel-pakning-refusjon-og-bytte.md",
+        "references/04-administrering-interaksjoner-varsler-og-handelsvarer.md",
+        "references/05-mapping-og-forretningsregler.md",
+        "references/06-fullt-og-inkrementelt-uttrekk.md",
+        "references/08-teknisk-xsd-referanse.md"
+      ]
+    },
+    {
+      "id": "XSD-M30-INCREMENTAL-2014-12-01",
+      "title": "M30-skjema, inkrementelt uttrekk (loose)",
+      "kind": "xsd",
+      "file": null,
+      "documentVersion": "targetNamespace http://www.kith.no/xmlstds/eresept/m30/2014-12-01",
+      "documentDate": null,
+      "url": null,
+      "checkedAt": null,
+      "sha256": null,
+      "usedIn": [
+        "references/06-fullt-og-inkrementelt-uttrekk.md"
+      ]
+    },
+    {
+      "id": "XSD-FORSKRIVNING-FULL-2014-12-01",
+      "title": "Forskrivning-skjema, fullt uttrekk",
+      "kind": "xsd",
+      "file": null,
+      "documentVersion": "targetNamespace http://www.kith.no/xmlstds/eresept/forskrivning/2014-12-01",
+      "documentDate": null,
+      "url": null,
+      "checkedAt": null,
+      "sha256": null,
+      "usedIn": [
+        "references/02-informasjonsmodell-og-xml-struktur.md",
+        "references/03-legemiddel-pakning-refusjon-og-bytte.md",
+        "references/04-administrering-interaksjoner-varsler-og-handelsvarer.md",
+        "references/05-mapping-og-forretningsregler.md",
+        "references/08-teknisk-xsd-referanse.md"
+      ]
+    },
+    {
+      "id": "XSD-FORSKRIVNING-INCREMENTAL-2014-12-01",
+      "title": "Forskrivning-skjema, inkrementelt uttrekk (loose)",
+      "kind": "xsd",
+      "file": null,
+      "documentVersion": "targetNamespace http://www.kith.no/xmlstds/eresept/forskrivning/2014-12-01",
+      "documentDate": null,
+      "url": null,
+      "checkedAt": null,
+      "sha256": null,
+      "usedIn": [
+        "references/06-fullt-og-inkrementelt-uttrekk.md"
+      ]
+    },
+    {
+      "id": "XSD-KITH-COMMON",
+      "title": "Importerte KITH-datatyper",
+      "kind": "xsd",
+      "file": null,
+      "documentVersion": null,
+      "documentDate": null,
+      "url": null,
+      "checkedAt": null,
+      "sha256": null,
+      "usedIn": [
+        "references/02-informasjonsmodell-og-xml-struktur.md",
+        "references/08-teknisk-xsd-referanse.md"
+      ]
+    },
+    {
+      "id": "FEST-WSDL-251",
+      "title": "WSDL for FestService251.svc",
+      "kind": "wsdl",
+      "file": null,
+      "documentVersion": "Hentet fra produksjon og test på internett; identiske bortsett fra adressen",
+      "documentDate": null,
+      "url": "https://fest.legemiddelverket.no/Fest/FestService251.svc?singleWsdl",
+      "checkedAt": "2026-10-02",
+      "sha256": null,
+      "usedIn": [
+        "references/07-webservice-nedlasting-og-oppdatering.md",
+        "references/10-webservice-integrasjon-dotnet.md"
+      ],
+      "affects": [
+        "examples/dotnet/"
+      ]
+    },
+    {
+      "id": "TEST-2026-10-02",
+      "title": "Testprotokoll for webservice og C#-klienter",
+      "kind": "testprotokoll",
+      "file": null,
+      "documentVersion": "Linux, .NET SDK 10.0.112, produksjon og test på internett",
+      "documentDate": null,
+      "url": null,
+      "checkedAt": "2026-10-02",
+      "sha256": null,
+      "usedIn": [
+        "references/07-webservice-nedlasting-og-oppdatering.md",
+        "references/10-webservice-integrasjon-dotnet.md"
+      ],
+      "affects": [
+        "examples/dotnet/"
+      ]
+    },
+    {
+      "id": "DMP-NEDLASTING",
+      "title": "DMPs nedlastingsside for FEST og adressene til de åpne 2.5.1-uttrekkene",
+      "kind": "nettside",
+      "file": null,
+      "documentVersion": null,
+      "documentDate": null,
+      "url": "https://www.dmp.no/om-oss/distribusjon-av-legemiddeldata/fest/nedlasting-av-fest-og-safest",
+      "relatedUrls": [
+        "https://www.dmp.no/globalassets/documents/om-oss/distribusjon-av-legemiddeldata/fest/festfiler/fest251.zip",
+        "https://www.dmp.no/globalassets/documents/om-oss/distribusjon-av-legemiddeldata/fest/festfiler/fest251_inst.zip",
+        "https://www.dmp.no/globalassets/documents/om-oss/distribusjon-av-legemiddeldata/fest/festfiler/fest251_vet.zip"
+      ],
+      "checkedAt": "2026-10-02",
+      "sha256": null,
+      "usedIn": [
+        "references/09-lokale-kataloger.md"
+      ],
+      "affects": [
+        "scripts/fest_catalog.py"
+      ]
+    }
+  ]
+}

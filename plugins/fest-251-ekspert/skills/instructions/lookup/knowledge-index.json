@@ -45,6 +45,14 @@
       "path": "references/10-webservice-integrasjon-dotnet.md"
     },
     {
+      "name": "11-oppdatering-av-kunnskapsgrunnlaget.md",
+      "path": "references/11-oppdatering-av-kunnskapsgrunnlaget.md"
+    },
+    {
+      "name": "knowledge-basis.json",
+      "path": "lookup/knowledge-basis.json"
+    },
+    {
       "name": "examples/dotnet",
       "path": "examples/dotnet/"
     }

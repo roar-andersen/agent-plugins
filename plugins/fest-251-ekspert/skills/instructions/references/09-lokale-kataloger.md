@@ -56,9 +56,9 @@ Grensen er 2 GiB per ZIP/XML-fil og et komprimeringsforhold på høyst 2000. ZIP
 
 Inkrementelle filer med utgåtte oppføringer avvises som fullt datagrunnlag. Sammenslåing av inkrementer er ikke implementert. Fravær av utgåtte oppføringer beviser ikke alene at en manuelt levert fil er full; spør brukeren ved usikkert opphav. En full fil må ikke erstattes av et inkrement. Produksjonsnedlasting som er eldre enn aktivt datagrunnlag avvises. Innholdsidentiske registreringer gjenbruker indeksen.
 
-## Kilder til de åpne 2.5.1-uttrekkene
+## Kilder til de åpne 2.5.1-uttrekkene (`DMP-NEDLASTING`)
 
-Verifisert 2026-10-02 fra DMPs nedlastingsside:
+Verifisert 2026-10-02 fra DMPs nedlastingsside. Kontrolldato og adresser føres også i `../lookup/knowledge-basis.json`; ved endring holdes begge steder og `scripts/fest_catalog.py` (`SOURCE_PAGE`, `BASE`) like, se [oppdatering av kunnskapsgrunnlaget](11-oppdatering-av-kunnskapsgrunnlaget.md):
 
 - https://www.dmp.no/om-oss/distribusjon-av-legemiddeldata/fest/nedlasting-av-fest-og-safest
 - Rekvirent: https://www.dmp.no/globalassets/documents/om-oss/distribusjon-av-legemiddeldata/fest/festfiler/fest251.zip

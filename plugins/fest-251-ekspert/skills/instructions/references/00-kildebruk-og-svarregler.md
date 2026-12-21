@@ -42,5 +42,6 @@ Påstandsstatus: DIREKTE_KILDE
 - `XSD-KITH-COMMON`: importerte KITH-datatyper.
 - `FEST-WSDL-251`: `FestService251.svc?singleWsdl`, hentet 2026-10-02 fra produksjon og test på internett.
 - `TEST-2026-10-02`: testprotokoll for webservice og C#-klienter i `10-webservice-integrasjon-dotnet.md`.
+- `DMP-NEDLASTING`: DMPs nedlastingsside for FEST og adressene til de åpne 2.5.1-uttrekkene, brukt i `09-lokale-kataloger.md`.
 
-Full URL, hash og lokal filsti finnes i `manifest.json`, som ikke inngår i GPT-opplastingssettet.
+Dokumentdato eller versjon, adresse, kontrolldato og SHA-256 per kilde, og hvilke referanser som bygger på kilden, føres i `lookup/knowledge-basis.json`. Der står også datoen kunnskapsgrunnlaget sist ble gjennomgått. Verdien `null` betyr «ikke registrert». Lokale filstier føres aldri inn. Rutinen for å oppdatere kildene står i [11-oppdatering-av-kunnskapsgrunnlaget.md](11-oppdatering-av-kunnskapsgrunnlaget.md). Den opprinnelige `manifest.json` (full URL, hash og lokal filsti) inngår ikke i repoet.
