@@ -26,7 +26,7 @@ get --dataset institusjon --id <oppførings-ID-eller-faglig-ID>
 related --dataset institusjon --id <faglig-ID> --limit 10
 ```
 
-`setup` og `refresh` laster ned fulle produksjonsuttrekk fra de tre åpne adressene. `refresh` uten valg oppdaterer bare allerede registrerte åpne uttrekk. Ingen bakgrunnsjobb er installert; oppdatering kjøres på brukerens forespørsel. Behold godkjenninger fra samme samtale. Ved feil beholdes tidligere registrert uttrekk; kontroller `errors` og `complete` i svaret. Adresser som slutter å virke skal verifiseres på DMPs side, ikke erstattes med en gjettet adresse.
+`setup` og `refresh` laster ned fulle produksjonsuttrekk fra de tre åpne adressene. `setup` uten `--directory` bruker den tidligere valgte mappen, ellers `default_directory` fra `status` (`Dokumenter/FEST`, eller `FEST` i hjemmemappen). Skillen kjører `setup` automatisk ved første databehov når `setup_required` er `true`, se SKILL.md. `refresh` uten valg oppdaterer bare allerede registrerte åpne uttrekk. Ingen bakgrunnsjobb er installert; `refresh` kjøres på brukerens forespørsel. Ved feil beholdes tidligere registrert uttrekk; kontroller `errors` og `complete` i svaret. Adresser som slutter å virke skal verifiseres på DMPs side, ikke erstattes med en gjettet adresse.
 
 `register` importerer brukerens eksisterende XML/ZIP. Brukeren må identifisere uttrekkstype og miljø. Miljø er `production`, `staging`, `test` eller `unknown`; ukjent er standard. Registrering kopierer og indekserer filen, og endrer ikke originalen. Tilgangsbegrensede uttrekk må leveres av brukeren; ingen autentisert Farmalogg/NAV-nedlasting er implementert. Bandasjist har heller ingen automatisk nedlasting i denne versjonen.
 

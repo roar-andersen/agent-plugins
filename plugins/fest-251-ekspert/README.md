@@ -5,7 +5,7 @@ Pluginen hjelper deg med FEST 2.5.1, DMPs legemiddeldata for eResept. Den har tr
 | Del | Hva du får | Krever |
 |---|---|---|
 | Kunnskap | Informasjonsmodell, XML/XSD, mapping og forretningsregler, med kildehenvisninger | Ingenting |
-| Lokale FEST-filer | Søk og oppslag i faktiske legemidler, pakninger, refusjoner og interaksjoner | Engangsnedlasting, se under |
+| Lokale FEST-filer | Søk og oppslag i faktiske legemidler, pakninger, refusjoner og interaksjoner | Lastes ned automatisk første gang du spør om konkrete data, se under |
 | Webservice | Veiledning og testede C#/.NET-klienter for `FestService251.svc` (`GetM30`) | Ingenting |
 
 ## Kom i gang
@@ -15,10 +15,10 @@ Pluginen hjelper deg med FEST 2.5.1, DMPs legemiddeldata for eResept. Den har tr
    - Codex: `codex plugin marketplace add roar-andersen/agent-plugins`
    - Har du den eldre `gpt-ce3361437e4b78daf6a2d783c10fce51`: avinstaller den først. Den oppdateres ikke til det nye navnet.
 2. **Sjekk Python**: Kjør `python --version` (eller `py --version` på Windows). Du trenger 3.10 eller nyere. Mangler Python, installer det fra python.org.
-3. **Last ned FEST-filene**: Skriv «Kom i gang med FEST-pluginen». Agenten foreslår en mappe (for eksempel `Dokumenter/FEST`) og hvilke uttrekk som skal hentes. Svar «ja» eller velg selv. Nedlasting og indeksering av alle tre uttrekkene tok rundt ett minutt i test.
+3. **FEST-filene lastes ned automatisk**: Første gang du spør om konkrete data (for eksempel «Hva er ID_…?» eller «Finn pakninger med paracetamol»), laster pluginen ned Rekvirent, Institusjon og Veterinær fra DMP uten å spørre først. Mappen er `Dokumenter/FEST`, eller `FEST` i hjemmemappen hvis `Dokumenter` mangler. Nedlastingen er ca. 31 MB, filene tar ca. 830 MB på disk med søkeindeks, og det tok rundt ett minutt i test. Vil du heller ha det nå, skriv «Kom i gang med FEST-pluginen». Vil du ha en annen mappe eller færre uttrekk, si det i samme melding. Vil du ikke ha automatisk nedlasting, si «ikke last ned» først, eller registrer egne filer først («registrer denne FEST-filen …»); da er oppsettet allerede gjort. Spørsmål om modellen og webservicen utløser ingen nedlasting.
 4. **Prøv et søk**: For eksempel «Finn pakninger med paracetamol i Institusjon-uttrekket».
 
-Første gang du bruker pluginen, sier agenten fra om at filene mangler, og tilbyr å laste dem ned.
+Agenten forteller hva den laster ned og hvor filene ligger. Vil du fjerne dem igjen, slett mappen og innstillingsfilen (`settings.json` i `%LOCALAPPDATA%/Fest251Expert/` på Windows, ellers `~/.config/Fest251Expert/`).
 
 ## Hvilke uttrekk skal jeg velge?
 
@@ -28,7 +28,7 @@ Første gang du bruker pluginen, sier agenten fra om at filene mangler, og tilby
 | Institusjon | Sykehus og sykehjem, inkludert legemiddeldoser og bulk | ca. 15 MB | ca. 400 MB |
 | Veterinær | Veterinær forskrivning | ca. 1 MB | ca. 30 MB |
 
-Velg det uttrekket systemet ditt bruker. Er du usikker, ta Institusjon og Rekvirent. Bandasjist, NAV og Farmalogg lastes ikke ned automatisk. Har du slike filer, be agenten registrere dem («registrer denne FEST-filen …»).
+Automatisk nedlasting henter alle tre. Trenger du færre, si det først, for eksempel «last ned bare Institusjon». Bandasjist, NAV og Farmalogg lastes ikke ned automatisk. Har du slike filer, be agenten registrere dem («registrer denne FEST-filen …»).
 
 ## Holde filene oppdatert
 

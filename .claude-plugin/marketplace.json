@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "fest-251-ekspert",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "source": "./plugins/fest-251-ekspert",
       "description": "Faglig og teknisk assistent for FEST 2.5.1: informasjonsmodell, XML/XSD og forretningsregler, nedlasting og søk i lokale FEST-filer, og integrasjon mot FestService251.svc (GetM30, inkrementell oppdatering, C#/.NET)."
     }
