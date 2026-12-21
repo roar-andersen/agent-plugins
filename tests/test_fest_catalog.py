@@ -2,6 +2,7 @@ import importlib.util
 import json
 from pathlib import Path
 import tempfile
+from unittest import mock
 import unittest
 import zipfile
 
@@ -90,6 +91,41 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             fest.import_file(self.config, self.config_file, self.path / 'data', 'institusjon', self.xml, 'full', 'production', fest.URLS['institusjon'])
         self.assertEqual(self.config['datasets']['institusjon']['hentet_dato'], '2026-09-29T08:00:00')
+
+    def test_default_directory_prefers_documents_and_is_reported_by_status(self):
+        home = self.path / 'home'
+        home.mkdir()
+        with mock.patch.object(fest.Path, 'home', return_value=home):
+            self.assertEqual(fest.default_directory(), home / 'FEST')
+            (home / 'Documents').mkdir()
+            self.assertEqual(fest.default_directory(), home / 'Documents' / 'FEST')
+            status = fest.main(['--config', str(self.config_file), 'status'])
+        self.assertTrue(status['setup_required'])
+        self.assertEqual(status['default_directory'], str(home / 'Documents' / 'FEST'))
+
+    def test_setup_without_directory_uses_default_and_saved_directory(self):
+        home = self.path / 'home'
+        (home / 'Documents').mkdir(parents=True)
+        archive = self.path / 'sample.zip'
+        with zipfile.ZipFile(archive, 'w') as zipped:
+            zipped.writestr('fest.xml', XML)
+
+        def fake_download(url, destination):
+            Path(destination).write_bytes(archive.read_bytes())
+
+        with mock.patch.object(fest.Path, 'home', return_value=home), mock.patch.object(fest, 'download', fake_download):
+            result = fest.main(['--config', str(self.config_file), 'setup', '--datasets', 'veterinaer'])
+            self.assertTrue(result['complete'])
+            self.assertTrue((home / 'Documents' / 'FEST' / 'veterinaer').is_dir())
+            status = fest.main(['--config', str(self.config_file), 'status'])
+            self.assertFalse(status['setup_required'])
+            # En senere setup uten --directory beholder den tidligere valgte mappen.
+            # Uten Documents ville standardmappen blitt ~/FEST; den lagrede mappen skal brukes i stedet.
+            (home / 'Documents').rename(home / 'Docs')
+            again = fest.main(['--config', str(self.config_file), 'setup', '--datasets', 'veterinaer'])
+            self.assertTrue(again['complete'])
+            self.assertTrue(Path(again['results'][0]['xml_path']).is_relative_to(home / 'Documents' / 'FEST'))
+            self.assertFalse((home / 'FEST').exists())
 
 if __name__ == '__main__':
     unittest.main()

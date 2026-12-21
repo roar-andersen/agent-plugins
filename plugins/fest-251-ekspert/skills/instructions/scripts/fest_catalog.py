@@ -41,6 +41,12 @@ def config_path():
     return base / "Fest251Expert" / "settings.json"
 
 
+def default_directory():
+    # Utenfor repoer og plugin-mappen: brukerens Dokumenter/FEST, ellers FEST i hjemmemappen.
+    home = Path.home()
+    return (home / "Documents" if (home / "Documents").is_dir() else home) / "FEST"
+
+
 def atomic_json(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -336,7 +342,7 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("status")
     setup = commands.add_parser("setup")
-    setup.add_argument("--directory", required=True)
+    setup.add_argument("--directory", help="Standard: tidligere valgt mappe, ellers default_directory fra status")
     setup.add_argument("--datasets", nargs="+", choices=URLS, default=list(URLS))
     refresh = commands.add_parser("refresh")
     refresh.add_argument("--datasets", nargs="+", choices=URLS)
@@ -358,9 +364,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     config = read_config(args.config)
     if args.command == "status":
-        return {"setup_required": not bool(config["datasets"]), "config_path": str(args.config), **config}
+        return {"setup_required": not bool(config["datasets"]), "config_path": str(args.config),
+                "default_directory": str(default_directory()), **config}
     if args.command in {"setup", "refresh"}:
-        directory = args.directory if args.command == "setup" else config.get("directory")
+        directory = (args.directory or config.get("directory") or str(default_directory())) if args.command == "setup" else config.get("directory")
         if not directory:
             raise ValueError("Kjør oppsett og velg mappe først.")
         datasets = args.datasets or [d for d in config["datasets"] if d in URLS]
