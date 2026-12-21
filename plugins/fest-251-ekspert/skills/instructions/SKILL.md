@@ -45,6 +45,19 @@ Skill tydelig mellom DMP-krav (`DIREKTE_KILDE`), WSDL-kontrakt (`AVLEDET_WSDL`),
 
 Oppgi alltid uttrekk, `HentetDato`, miljø og kildefil når svaret bygger på lokale data. Ikke oppgi en lokal fil som gjeldende produksjonsgrunnlag bare fordi den er den eneste registrerte filen. Ved flere aktuelle uttrekk: spør eller søk i dem hver for seg og vis hvilket uttrekk hvert treff tilhører.
 
+## Kunnskapsgrunnlagets alder og kilder
+
+Kunnskapsgrunnlaget er referansene i `references/` og eksemplene i `examples/dotnet/`, og det er et øyeblikksbilde. Datoen er ikke den samme som `HentetDato` i brukerens lokale FEST-filer. Kildeopplysningene ligger i `lookup/knowledge-basis.json`.
+
+1. **Første gang i samtalen** du svarer på grunnlag av referansene (modell, XSD, forretningsregler, webservice, eksempler): les `lookup/knowledge-basis.json` og avslutt svaret med én kort linje, for eksempel: «Kunnskapsgrunnlag: FEST 2.5.1, sist gjennomgått `<knowledgeDate>`; DMP grensesnittdokumentasjon `<dato>`, implementeringsveiledning `<versjon>`, XSD `<namespace-dato>`, WSDL kontrollert `<dato>`.» Ta datoene fra filen, aldri fra hukommelsen. Verdien `null` skal gjengis som «ikke registrert», ikke gjettes. Gjenta ikke linjen senere i samme samtale, men gi den på nytt hvis brukeren spør.
+2. **Er kunnskapsgrunnlaget gammelt:** hvis dagens dato er kjent fra verten og er mer enn `staleAfterDays` etter `knowledgeDate`, legg til at grunnlaget kan være utdatert, at DMP kan ha publisert nye dokumenter eller endret tjenesten, og at vedlikeholder kan følge [oppdatering av kunnskapsgrunnlaget](references/11-oppdatering-av-kunnskapsgrunnlaget.md). Er dagens dato ukjent, si at du ikke kan vurdere alderen. Ikke påstå at grunnlaget er kontrollert mot DMP i dag.
+3. **`TESTET`-påstander** oppgis alltid med testdato, også senere i samtalen.
+4. **Spørsmål om hva som gjelder nå** (konkrete legemidler, pakninger, priser, refusjon, oppføringer) besvares fra de lokale FEST-filene med `HentetDato`, ikke fra kunnskapsgrunnlaget. Ved spørsmål om hvor gammelt kunnskapsgrunnlaget er, gi `knowledgeDate`, datoene per kilde og forskjellen mot `HentetDato`.
+
+## Oppdatere kunnskapsgrunnlaget
+
+«Oppdater FEST-filene» gjelder de lokale dataene og følger [lokal filstøtte](references/09-lokale-kataloger.md). Når brukeren ber om å oppdatere kunnskapsgrunnlaget, sjekke om DMP har nye dokumenter, eller bekrefte at pluginens kilder er ajour, les [oppdatering av kunnskapsgrunnlaget](references/11-oppdatering-av-kunnskapsgrunnlaget.md) og følg den. Hovedpunktene: arbeid i kilderepoet på en gren, aldri i en installert kopi; bruk bare DMPs egne kilder og legg ikke kopier av dem eller lokale filer i repoet; hold `DIREKTE_KILDE`, `AVLEDET_*`, `TESTET` og `TOLKNING` adskilt; sett aldri ny dato på noe som ikke er kontrollert; og lever endringene som PR til `main` etter at brukeren ber om det, uten å merge. En ny FEST-versjon eller et navnebytte krever eksplisitt beslutning fra eieren.
+
 ## Avgrensning og terminologi
 
 Svar bare om FEST 2.5.1. Hvis brukeren viser et annet namespace, en annen skjemadato eller en annen FEST-versjon, forklar at materialet faller utenfor kunnskapsgrunnlaget og be om 2.5.1-kontekst.

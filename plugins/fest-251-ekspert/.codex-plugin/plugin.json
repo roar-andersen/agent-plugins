@@ -20,7 +20,7 @@
   },
   "name": "fest-251-ekspert",
   "skills": "./skills/",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "requires_local_executor": true,
   "repository": "https://github.com/roar-andersen/agent-plugins"
 }

@@ -42,6 +42,10 @@ Bruk PR-er til `main`, øk pluginens versjon ved endringer, og bruk Git-tagger f
 
 Det tekniske pluginnavnet er `fest-251-ekspert` fra versjon 0.3.0. Tidligere het pluginen `gpt-ce3361437e4b78daf6a2d783c10fce51`, arvet fra kontopluginen i ChatGPT. Navnet er pluginens identitet, så eldre installasjoner oppdateres ikke automatisk. Avinstaller den gamle og installer `fest-251-ekspert`. Kontoinstallasjonen og marketplace-installasjonen har ulike distribusjonskilder; bruk én av dem for å unngå duplisert funksjonalitet.
 
+### Oppdatere kunnskapsgrunnlaget
+
+Kunnskapsgrunnlaget i FEST-pluginen (referanser, kildehenvisninger og .NET-eksempler) er et øyeblikksbilde av DMPs dokumenter og tjenestens oppførsel. Det oppdateres ved nye kilder og senest etter 180 dager, på en gren med PR til `main` og ny pluginversjon. Brukernes «oppdater FEST-filene» gjelder bare de lokale dataene. Fremgangsmåten står i [pluginens README](plugins/fest-251-ekspert/README.md#oppdatere-kunnskapsgrunnlaget-for-vedlikeholdere), og den fullstendige rutinen i `plugins/fest-251-ekspert/skills/instructions/references/11-oppdatering-av-kunnskapsgrunnlaget.md`.
+
 ### Semantisk versjonering og oppdateringer
 
 Versjonen finnes i portable-, Codex- og Claude-manifestene og i begge marketplace-katalogene. Øk alle samlet:

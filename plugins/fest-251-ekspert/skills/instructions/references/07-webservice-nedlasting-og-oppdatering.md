@@ -60,4 +60,4 @@ Alias og søkeord: oppdateringsfrekvens, hver 14. dag, nattlig sjekk, staging-fi
 FEST-versjon: 2.5.1  
 Påstandsstatus: DIREKTE_KILDE
 
-Ordinære oppdateringer skjer hver 14. dag, vanligvis to dager før innholdet blir gjeldende. DMP anbefaler automatisk nattlig sjekk etter ny FEST-versjon. Kommende filer er normalt tilgjengelige i staging omtrent én uke før publisering, og veiledningen anbefaler rutinemessig innlasting i testmiljø for å avdekke konsekvenser av innholdsendringer. [DMP-IMPL-3.6, PDF-side 13-14, kapittel 2.4.4-2.4.6]
+Ordinære oppdateringer skjer hver 14. dag, vanligvis to dager før innholdet blir gjeldende. DMP anbefaler automatisk nattlig sjekk etter ny FEST-versjon. Kommende filer er normalt tilgjengelige i staging omtrent én uke før publisering, og veiledningen anbefaler rutinemessig innlasting i testmiljø for å avdekke konsekvenser av innholdsendringer. [DMP-IMPL-3.6, PDF-side 12-13, kapittel 2.4.4-2.4.6]

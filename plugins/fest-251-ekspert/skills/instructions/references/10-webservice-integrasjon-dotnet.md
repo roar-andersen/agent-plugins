@@ -9,7 +9,7 @@ Denne referansen utdyper [webservice, nedlasting og oppdatering](07-webservice-n
 | `TESTET` | Observert ved kall mot tjenesten 2026-10-02. Ikke dokumentert av DMP og kan endres. |
 | `TOLKNING` | Implementasjonsråd utledet fra kildene og testene, ikke krav fra DMP. |
 
-Kilder: `DMP-GRENSESNITT-2024-05-13` (grensesnittdokumentasjon, 13.05.2024), `DMP-IMPL-3.6` (implementeringsveiledning v3.6), `FEST-WSDL-251` (`FestService251.svc?singleWsdl` hentet 2026-10-02 fra produksjon og test på internett; kontraktene var identiske bortsett fra adressen), `TEST-2026-10-02` (testprotokollen nederst).
+Kilder: `DMP-GRENSESNITT-2024-05-13` (grensesnittdokumentasjon, 13.05.2024), `DMP-IMPL-3.6` (implementeringsveiledning v3.6), `FEST-WSDL-251` (`FestService251.svc?singleWsdl` hentet 2026-10-02 fra produksjon og test på internett; kontraktene var identiske bortsett fra adressen, og uendret ved ny kontroll 2026-12-21), `TEST-2026-10-02` (testprotokollen), `TEST-2026-12-21` (kontrolltest av protokollen, nederst).
 
 ## Dokumenterte krav og implementasjonsråd fra DMP
 
@@ -129,6 +129,8 @@ Påstandsstatus: DIREKTE_KILDE og TESTET
 | `Veterinær` | Ja | Nei: Returkode 5 | DIREKTE_KILDE, TESTET |
 | `Bandasjist` | Ja | Nei: Returkode 5 | DIREKTE_KILDE, TESTET |
 | `NAV`, `Farmalogg` | Returkode 4 «Ugyldig filter spesifisert: … er ikke tilgjengelig på service» på de åpne internettendepunktene | – | AVLEDET_WSDL (finnes i enum), TESTET |
+
+`DIREKTE_KILDE` (`DMP-NEDLASTING`, kontrollert 2026-12-21): DMPs nedlastingsside sier at uttrekkene til Farmalogg og NAV/HELFO fra 30. august 2023 ikke lenger er åpent tilgjengelige fra internett. Mottaker må ha sertifikat for å identifisere seg, og dette verifiseres av DMP, fordi uttrekkene inneholder konfidensielle H-resept refusjonspriser. Det forklarer Returkode 4 for `NAV` og `Farmalogg` på de åpne endepunktene.
 
 `TESTET`, oppførsel for inkrementelt uttrekk:
 
@@ -265,3 +267,22 @@ Testet fra Linux med .NET SDK 10.0.112 mot produksjon og test på internett:
 - Fullt Rekvirent over webservice sammenlignet med `fest251.zip`: lik `HentetDato` og likt antall oppføringer per katalog.
 
 Ikke testet: NHN-endepunktene (produksjon, staging, test) krever Helsenett. Returkode 8, faktiske nettverksbrudd og retry-forløp er ikke fremprovosert. Windows/.NET Framework er ikke testet. Ingen XSD-validering av svarene er gjort, fordi de offisielle XSD-filene ikke var tilgjengelige fra testmiljøet. `IFestStore` mot database er ikke implementert i eksemplene.
+
+## Kontrolltest 2026-12-21
+
+Alias og søkeord: kontrolltest, ny test, bekreftet på nytt, TEST-2026-12-21  
+FEST-versjon: 2.5.1  
+Påstandsstatus: TESTET
+
+Gjentatt fra Linux mot produksjon og test på internett med rå SOAP 1.2. C#-klientene (HttpClient og WCF) ble ikke kjørt eller bygget på nytt fordi .NET SDK ikke var tilgjengelig. Testene av dem i protokollen over står derfor med sin opprinnelige dato.
+
+Bekreftet uendret:
+
+- WSDL fra produksjon og test var identisk bortsett fra adressen, og kontrakten er som gjengitt over: namespace, binding, Action, parametre, `FilterEnum` og `M30Response`.
+- SOAP 1.2 fungerer. SOAP 1.1 ga HTTP 415. Manglende WS-Addressing ga HTTP 500 («AddressFilter mismatch»). Ingen komprimering med `Accept-Encoding: gzip, deflate, br`.
+- Returkode 4 for filteret `NAV`. Returkode 5 for Veterinær med `incrementalDate`.
+- Fullt Veterinær over webservice hadde `HentetDato` 2026-12-08T12:17:08 og 3 948 oppføringer i 7 kataloger, likt som `fest251_vet.zip`. Rekvirent og Institusjon hadde samme `HentetDato` som sine ZIP-filer (bare `HentetDato` ble sammenlignet).
+- Inkrementell løkke for Rekvirent fra 2026-09-28T11:58:18 ga fem serier (`HentetDato` 2026-10-08T14:02:49, 2026-10-27T12:25:20, 2026-11-10T10:24:32, 2026-11-24T11:30:21 og 2026-12-08T12:17:08), og et sjette kall ga lik `HentetDato` som parameteren. Bare `HentetDato` og Returkode ble lest.
+- Testmiljøets `HentetDato` var uendret: 2026-02-05T13:50:27 for Rekvirent og 2025-10-15T08:52:48 for Veterinær og Institusjon.
+
+Fortsatt ikke testet: NHN-endepunktene, Returkode 8, faktiske nettverksbrudd, Windows/.NET Framework og XSD-validering av svarene.
