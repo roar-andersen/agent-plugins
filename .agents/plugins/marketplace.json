@@ -16,6 +16,19 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Developer Tools"
+    },
+    {
+      "name": "ehds",
+      "version": "0.1.0",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ehds"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     }
   ]
 }
