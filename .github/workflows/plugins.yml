@@ -23,8 +23,15 @@ jobs:
           python-version: '3.12'
       - name: Validate manifests and marketplaces
         run: python scripts/plugin_versions.py
-      - name: Test FEST import and search
+      - name: Run plugin tests (FEST and EHDS)
         run: python -m unittest discover -s tests -v
+      - name: Validate EHDS knowledge basis
+        run: python plugins/ehds/skills/ehds/scripts/valider.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate EHDS LikeC4 model
+        run: npx --yes likec4@1.62.0 validate plugins/ehds/modell
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'

@@ -1,0 +1,47 @@
+// Visninger. Hver visning svarer på ett spørsmål og har få bokser.
+// Tegn med: python skills/ehds/scripts/diagram.py mermaid <visning>
+
+views {
+
+  view idag {
+    title "I dag: søknad om helsedata i Norge"
+    description "Dagens nasjonale ordning etter helseregisterloven og forskrift om nasjonal løsning. Gjelder per 21.12.2026."
+    include soker, fhi.portal, fhi.hds, fhi.katalog, idporten, dataholdere
+  }
+
+  view kontekst {
+    title "Målbilde: hvem og hva"
+    description "Aktørene og systemene rundt sekundærbruk etter EHDS i Norge. Forordningen gjelder ikke i Norge før EØS-innlemmelse og lov. Farge viser beslutningsstatus."
+    include soker, innbygger, fhi, sentralplattform, andreLand, dataholdere, spe, reservasjon, ovrigeHdab
+  }
+
+  view losninger {
+    title "Løsningene som skal etableres"
+    description "FHIs løsninger og de andre byggeklossene, med beslutningsstatus (farge) og implementasjonsstatus (tekst)."
+    include fhi.portal, fhi.sak, fhi.katalog, fhi.ncp, fhi.nokkel, utlevering, spe, reservasjon
+  }
+
+  view soknad {
+    title "Søknad fra et annet land"
+    description "Flerlandssøknad gjennom HealthData@EU til Norge, slik FHI beskriver flyten. Forutsetter at forordningen gjelder i Norge og at kontaktpunktet er utpekt."
+    include soker, sentralplattform, sentralInfra, fhi.ncp, fhi.sak, ovrigeHdab, andreLand, saksbehandler
+  }
+
+  view dataflyt {
+    title "Fra dataholder til sikkert behandlingsmiljø"
+    description "Hvordan data skal nå forskeren. Leveransevei og driftsansvar for SPE er åpne, derfor stiplet."
+    include fhi.sak, fhi.nokkel, dataholdere, utlevering, spe, reservasjon, soker
+  }
+
+  view innbyggertjenester {
+    title "Innbyggertjenester: reservasjon og vesentlige funn"
+    description "Løsningsvalgene er åpne. Reservasjon mot sekundærbruk (art. 71) og retten til ikke å bli informert om funn (art. 58 nr. 3) er ulike rettigheter."
+    include innbygger, reservasjon, funn, helsenorge, fhi.nokkel, fhi.sak
+  }
+
+  view tilkobling {
+    title "Norge i HealthData@EU"
+    description "Metadata og saksopplysninger mellom Norge og sentralplattformen. Helsedata går ikke gjennom infrastrukturen i Release 9."
+    include fhi.katalog, fhi.ncp, fhi.sak, sentralInfra, sentralplattform, andreLand, kommisjonSpe
+  }
+}

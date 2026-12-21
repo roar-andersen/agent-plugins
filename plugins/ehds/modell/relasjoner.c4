@@ -1,0 +1,164 @@
+// Relasjoner. Hver relasjon viser til påstandene den bygger på. Stiplet (uavklart) der flyten er et åpent valg.
+
+model {
+
+  // Dagens nasjonale ordning
+  soker -> fhi.portal "Søker om data etter nasjonale regler" {
+    metadata {
+      paastander "NO-LOS-001 NO-DAG-002"
+    }
+  }
+  fhi.portal -> idporten "Innlogging" {
+    metadata {
+      paastander "NO-DAG-002"
+    }
+  }
+  fhi.portal -[sak]-> fhi.hds "Søknad" {
+    metadata {
+      paastander "NO-DAG-001"
+    }
+  }
+  fhi.hds -[sak]-> dataholdere "Vedtak og bestilling av data" {
+    metadata {
+      paastander "NO-DAG-001"
+    }
+  }
+  fhi.portal -[metadataflyt]-> fhi.katalog "Henter metadata til kilde- og variabelutforsker" {
+    metadata {
+      paastander "NO-LOS-003"
+    }
+  }
+
+  // Søknad fra et annet land (målbilde)
+  soker -[sak]-> sentralplattform "Finner datasett og sender søknad om data fra flere land" {
+    metadata {
+      paastander "EU-ACCESS-201 EU-INFRA-207"
+    }
+  }
+  sentralplattform -[sak]-> sentralInfra "Søknader og meldinger" {
+    metadata {
+      paastander "EU-INFRA-205"
+    }
+  }
+  sentralInfra -[sak]-> fhi.ncp "Søknader og søkerens svar (AS4)" {
+    metadata {
+      paastander "EU-INFRA-206 NO-LOS-004"
+    }
+  }
+  fhi.ncp -[sak]-> sentralInfra "Status, vedtak, tillatelser og rapporter" {
+    metadata {
+      paastander "EU-INFRA-206 NO-LOS-004"
+    }
+  }
+  sentralInfra -[sak]-> andreLand "Videresending til andre lands kontaktpunkter" {
+    metadata {
+      paastander "EU-ACCESS-202"
+    }
+  }
+  fhi.ncp -[sak]-> fhi.sak "Innkomne søknader til det koordinerende organet" {
+    metadata {
+      paastander "NO-LOS-004 NO-LOS-002"
+    }
+  }
+  fhi.portal -[sak]-> fhi.sak "Søknader levert nasjonalt" {
+    metadata {
+      paastander "NO-LOS-001 NO-LOS-002"
+    }
+  }
+  fhi.sak -[uavklart]-> ovrigeHdab "Fordeler søknader (om det blir flere organer)" {
+    metadata {
+      paastander "NO-ORG-005 NO-LOS-002"
+    }
+  }
+  saksbehandler -> fhi.sak "Behandler søknader og fatter vedtak" {
+    metadata {
+      paastander "EU-ACCESS-003 NO-LOS-002"
+    }
+  }
+
+  // Metadata
+  dataholdere -[metadataflyt]-> fhi.katalog "Datasettbeskrivelser (HealthDCAT-AP)" {
+    metadata {
+      paastander "EU-ACCESS-007 NO-LOS-003"
+    }
+  }
+  fhi.katalog -[metadataflyt]-> fhi.ncp "Datasettbeskrivelser til EU-katalogen (planlagt)" {
+    metadata {
+      paastander "NO-LOS-003 EU-META-201"
+    }
+  }
+  fhi.ncp -[metadataflyt]-> sentralInfra "Datasettposter" {
+    metadata {
+      paastander "EU-META-201 EU-INFRA-205"
+    }
+  }
+
+  // Fra dataholder til sikkert behandlingsmiljø
+  fhi.sak -[sak]-> dataholdere "Ber om data etter tillatelse" {
+    metadata {
+      paastander "EU-ACCESS-105"
+    }
+  }
+  fhi.nokkel -[nokkelflyt]-> dataholdere "Løpenumre for populasjonen, reservasjoner filtrert bort" {
+    metadata {
+      paastander "NO-LOS-005"
+    }
+  }
+  dataholdere -[uavklart]-> utlevering "Leverer data" {
+    metadata {
+      paastander "NO-LOS-007"
+    }
+  }
+  utlevering -[uavklart]-> spe "Data til prosjektets analyseområde" {
+    metadata {
+      paastander "NO-LOS-007 NO-LOS-006"
+    }
+  }
+  fhi.sak -[uavklart]-> spe "Tilgangsvilkår fra tillatelsen" {
+    metadata {
+      paastander "NO-LOS-006 EU-PERS-005"
+    }
+  }
+  soker -> spe "Analyserer og tar ut godkjente resultater" {
+    metadata {
+      paastander "EU-PERS-005"
+    }
+  }
+  sentralplattform -[uavklart]-> kommisjonSpe "Kan tilby SPE for data fra flere land" {
+    metadata {
+      paastander "EU-PERS-010"
+    }
+  }
+
+  // Innbyggertjenester
+  innbygger -> reservasjon "Reserverer seg mot sekundærbruk etter EHDS" {
+    metadata {
+      paastander "NO-INNB-001"
+    }
+  }
+  reservasjon -[uavklart]-> helsenorge "Mulig kanal" {
+    metadata {
+      paastander "NO-INNB-001"
+    }
+  }
+  reservasjon -[nokkelflyt]-> fhi.nokkel "Reservasjonsstatus" {
+    metadata {
+      paastander "NO-LOS-005 NO-INNB-001"
+    }
+  }
+  fhi.sak -[uavklart]-> funn "Vesentlige funn meldt av databrukeren" {
+    metadata {
+      paastander "EU-ACCESS-009 NO-INNB-004"
+    }
+  }
+  funn -[uavklart]-> helsenorge "Mulig kanal" {
+    metadata {
+      paastander "NO-INNB-004"
+    }
+  }
+  innbygger -> helsenorge "Bruker innbyggertjenester" {
+    metadata {
+      paastander "NO-INNB-001"
+    }
+  }
+}

@@ -1,26 +1,98 @@
 # EHDS: brukerveiledning
 
-Pluginen skal gi kunnskap om European Health Data Space (EHDS), hovedsakelig om sekundærbruk av helsedata på tvers av landegrenser og om gjennomføringen i Norge.
-
-## Status
-
-Versjon 0.1.0 er et skall uten kunnskapsgrunnlag. Skillen `ehds` sier fra om dette når den brukes. Kunnskapsgrunnlaget, kildene og svarreglene legges inn i en senere versjon.
+Pluginen gir kildebasert kunnskap om European Health Data Space (EHDS), forordning (EU) 2025/327. Hovedvekten er sekundærbruk av helsedata på tvers av landegrenser og gjennomføringen i Norge. Hver sentral påstand har en kilde, en beslutningsstatus og en implementasjonsstatus, så det er tydelig hva som er gjeldende rett, hva som er besluttet, og hva som bare er foreslått eller åpent.
 
 ## Installere
 
 - Claude Code: `claude plugin marketplace add roar-andersen/agent-plugins`, deretter `claude plugin install ehds@roar-agent-plugins`
 - Codex: `codex plugin marketplace add roar-andersen/agent-plugins`
 
-Pluginen trenger ikke Python eller lokal filtilgang.
+Spørsmål kan besvares uten Python. Diagrammer, kildevakt og kontroller krever Python 3.10 eller nyere (bare standardbiblioteket). Bare eksport av arkitekturmodellen krever Node.js.
+
+## Bruk
+
+Eksempler på spørsmål:
+
+- «Når gjelder reglene om sekundærbruk, og hva gjelder allerede?»
+- «Hvordan søker en forsker om data fra flere land gjennom HealthData@EU?»
+- «Hvem er tilgangsorgan i Norge, og hva er besluttet?»
+- «Hva er forskjellen på kanal og spor i det norske forslaget?»
+- «Lag et diagram over hvordan en søknad fra et annet land kommer til Norge.»
+- «Lag en presentasjon om EHDS for ledergruppen.»
+- «Hvor fersk er EHDS-skillen?» og «Har noe endret seg siden sist?»
+
+Skillen svarer på norsk bokmål og oppgir kildemerker som `[EHDS art. 67 nr. 3]`. Svar om status gjelder per kunnskapsdatoen i `skills/ehds/lookup/knowledge-basis.json`.
+
+## Innhold
+
+| Mappe eller fil | Innhold |
+|---|---|
+| `skills/ehds/SKILL.md` | Svarregler og kart over referansene |
+| `skills/ehds/references/` | 21 referanser: EU-regelverket (01–12), Norge (13–17), åpne spørsmål (18), diagrammer og formidling (19), oppdatering (20). 00 forklarer merking og deling |
+| `skills/ehds/lookup/knowledge-basis.json` | Kilderegisteret med adresse, dokumentdato, kontrolldato og SHA-256 |
+| `skills/ehds/lookup/paastander.json` | Påstandsregisteret med stabile ID-er og statusfelter |
+| `skills/ehds/lookup/kildevakt.json` | Kilder som følges, kalender, ledetråder og søketemaer |
+| `skills/ehds/lookup/modell.json` | Arkitekturmodellen, generert fra `modell/` |
+| `skills/ehds/lookup/knowledge-index.json` | Søkeord, artikler, kilder og påstander per fil, generert |
+| `skills/ehds/assets/` | Kjernefortellingen og en presentasjonsdreiebok |
+| `skills/ehds/scripts/` | `diagram.py`, `kildevakt.py` og `valider.py` |
+| `modell/` | LikeC4-modellen (`.c4`) |
+| `evals/` | Evalueringstilfeller for `claude plugin eval` |
+
+## Diagrammer
+
+Kjør fra `skills/ehds`:
+
+```bash
+python scripts/diagram.py liste
+python scripts/diagram.py mermaid soknad
+python scripts/diagram.py plantuml soknad
+python scripts/diagram.py forklaring soknad
+```
+
+Mermaid er standard. C4-PlantUML er valgfritt. `forklaring` gir en tabell med status, påstander og kilder for hver boks og pil. Visningene og diagramreglene står i `references/19-arkitektur-diagrammer-og-formidling.md`.
+
+## Holde kunnskapen oppdatert
+
+Kildevakten har tre moduser:
+
+| Modus | Hva skjer |
+|---|---|
+| `status` | `python scripts/kildevakt.py status` viser kunnskapsdato, kilder som står for tur, kalenderhendelser og ledetråder. Endrer ingenting |
+| `sjekk` | Maskinelle sjekker mot EU (Cellar og «Have your say») og Stortinget, pluss kildene som står for tur. Rapporterer funn uten å endre pluginen. Kontrollene kan føres i en lokal tilstandsfil utenfor repoet |
+| `oppdater` | Full oppdatering på egen gren, med kontroller, ny versjon og PR til `main`. Ingen automatisk merge |
+
+Framgangsmåten står i `skills/ehds/references/20-oppdatering-av-kunnskapsgrunnlaget.md`.
+
+## Deling og privat tillegg
+
+Alt innhold i pluginen bygger på offentlige kilder. Interne opplysninger hører ikke hjemme her. Den som har interne opplysninger, kan ha et privat tillegg utenfor repoet. Skillen bruker det bare når brukeren peker på det i økten. Formatet står i `references/00-kilder-merking-og-deling.md`.
+
+## Vedlikehold
+
+Etter endringer i referanser, registre eller modell, kjør fra repoets rot:
+
+```bash
+python plugins/ehds/skills/ehds/scripts/diagram.py eksporter   # bare ved endret modell, krever Node.js
+python plugins/ehds/skills/ehds/scripts/valider.py skriv       # oppdaterer avledede felt
+python plugins/ehds/skills/ehds/scripts/valider.py
+python plugins/ehds/skills/ehds/scripts/kildevakt.py valider
+python scripts/plugin_versions.py
+python -m unittest discover -s tests -v
+```
+
+`diagram.py eksporter` henter LikeC4 med `npx` til npm-hurtigbufferen. Ingen `node_modules` legges i repoet.
+
+Evalueringene kjøres med `claude plugin eval plugins/ehds`. Tilfellene som kjører skript, trenger at Bash er tillatt.
 
 ## Versjonering
 
 Pluginen følger samme semantiske versjonering som de andre pluginene i katalogen. Øk versjonen i alle manifester og begge marketplace-katalogene samlet:
 
-```powershell
+```bash
 python scripts/plugin_versions.py --plugin ehds --bump patch
 ```
 
-Bruk `minor` for nytt innhold (for eksempel når kunnskapsgrunnlaget legges inn) og `major` for brytende endringer. Navnet `ehds` er pluginens identitet. Et navnebytte krever en eksplisitt beslutning og en migreringsmerknad her.
+Bruk `patch` for rettelser og kontroller uten nytt innhold, `minor` for nytt innhold eller nye kilder og `major` for brytende endringer. Endringene føres i `CHANGELOG.md`. Navnet `ehds` er pluginens identitet. Et navnebytte krever en eksplisitt beslutning og en migreringsmerknad her.
 
 Feil i pluginen meldes som issue i GitHub-repoet.

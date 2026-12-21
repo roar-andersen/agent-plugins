@@ -1,0 +1,62 @@
+// EU-siden: HealthData@EU slik forordningen og Release 9 beskriver den, og de andre landene.
+// Se references/06-grenseoverskridende-tilgang.md og 07-healthdata-eu-infrastruktur.md.
+
+model {
+
+  soker = person "Helsedatasøker og databruker" {
+    description "Søker om tilgang til helsedata, analyserer i et sikkert behandlingsmiljø og publiserer resultater (EHDS art. 61, 67–69 og 73)."
+    metadata {
+      paastander "EU-ACCESS-014 EU-ACCESS-008"
+    }
+  }
+
+  innbygger = person "Innbygger (registrert)" {
+    description "Kan reservere seg mot sekundærbruk etter EHDS, får informasjon om bruk og kan klage (EHDS art. 58, 71 og 81)."
+    metadata {
+      paastander "EU-ACCESS-116 NO-INNB-001"
+    }
+  }
+
+  saksbehandler = person "Saksbehandler i tilgangsorgan" {
+    description "Behandler søknader og forespørsler, fatter vedtak og kontrollerer uttak fra sikre behandlingsmiljøer (EHDS art. 57 og 73 nr. 2)."
+    metadata {
+      paastander "EU-ACCESS-003 EU-PERS-005"
+    }
+  }
+
+  sentralplattform = system "HealthData@EU sentralplattform" {
+    #eu #ekstern
+    summary "Kommisjonens EU-katalog og felles søknadstjeneste. Formidler metadata og saksopplysninger, ikke helsedata (Release 9)."
+    description "Kommisjonen utvikler og drifter sentralplattformen (EHDS art. 75 nr. 8). I Release 9 går ikke helsedata gjennom plattformen, og sikre behandlingsmiljøer er utenfor omfanget. Release 9 er publisert i desember 2026; produksjonssetting er ikke bekreftet per 21.12.2026."
+    metadata {
+      paastander "EU-INFRA-202 EU-INFRA-204 EU-INFRA-205"
+    }
+  }
+
+  sentralInfra = system "Sentral dispatcher og eDelivery-tilgangspunkt" {
+    #eu #ekstern
+    summary "Kommisjonens del av infrastrukturen. Ruter meldinger mellom sentralplattformen og kontaktpunktene (AS4)."
+    description "Firehjørnemodellen i Release 9: kontaktpunktets dispatcher og tilgangspunkt utveksler AS4-meldinger med Kommisjonens tilgangspunkt og dispatcher. Referanseimplementasjonen hos kontaktpunktet er ikke obligatorisk. Protokollene er ikke rettslige krav i utkastet til gjennomføringsforordning."
+    metadata {
+      paastander "EU-INFRA-206 EU-INFRA-208"
+    }
+  }
+
+  andreLand = system "Andre lands kontaktpunkter og tilgangsorganer" {
+    #eu #ekstern
+    summary "Hvert land beslutter for data i sitt land ved flerlandssøknad."
+    description "Nasjonale kontaktpunkter for sekundærbruk i andre medlemsland og deres tilgangsorganer. Ved flerlandssøknad videresendes søknaden, og hvert tilgangsorgan beslutter for sitt område (EHDS art. 67 nr. 3 og 68 nr. 5)."
+    metadata {
+      paastander "EU-ACCESS-202 EU-ACCESS-203 EU-INFRA-201"
+    }
+  }
+
+  kommisjonSpe = system "Sikkert behandlingsmiljø hos Kommisjonen" {
+    #eu #ekstern
+    summary "Mulig etter art. 75 nr. 9 når to eller flere kontaktpunkter ber om det. Ikke med i Release 9."
+    description "Kommisjonen kan tilby et sikkert behandlingsmiljø for data fra flere land (EHDS art. 68 nr. 8 og 75 nr. 9). Kontaktpunktene blir da felles behandlingsansvarlige. Release 9 holder sikre behandlingsmiljøer utenfor sentralplattformen."
+    metadata {
+      paastander "EU-PERS-010 EU-INFRA-205"
+    }
+  }
+}

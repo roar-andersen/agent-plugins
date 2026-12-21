@@ -10,7 +10,7 @@ Roars Agent Plugins: en felles GitHub-katalog for pluginer til Claude Code, Chat
 
 Katalogene inneholder **FEST 2.5.1-ekspert**. Pluginen forklarer FEST, laster ned og søker i lokale FEST-uttrekk, og veileder om integrasjon mot webservicen `FestService251.svc`, med testede C#/.NET-klienter. Filstøtten krever en lokal agentvert og Python 3.10+ med SQLite FTS5. Se [brukerveiledningen](plugins/fest-251-ekspert/README.md) for å komme i gang, og [vedlikeholdsveiledningen](plugins/README.md) for å lage pluginer.
 
-Katalogene inneholder også **EHDS**, som skal gi kunnskap om European Health Data Space, med vekt på sekundærbruk av helsedata på tvers av landegrenser og gjennomføringen i Norge. Versjon 0.1.0 er et skall uten kunnskapsgrunnlag, se [EHDS-veiledningen](plugins/ehds/README.md).
+Katalogene inneholder også **EHDS**, som gir kildebasert kunnskap om European Health Data Space, med vekt på sekundærbruk av helsedata på tvers av landegrenser og gjennomføringen i Norge. Den skiller det som gjelder i EU fra det som er besluttet, foreslått eller åpent i Norge, og har en kildevakt for oppdatering, se [EHDS-veiledningen](plugins/ehds/README.md).
 
 ## Codex CLI
 
@@ -48,6 +48,8 @@ Det tekniske pluginnavnet er `fest-251-ekspert` fra versjon 0.3.0. Tidligere het
 ### Oppdatere kunnskapsgrunnlaget
 
 Kunnskapsgrunnlaget i FEST-pluginen (referanser, kildehenvisninger og .NET-eksempler) er et øyeblikksbilde av DMPs dokumenter og tjenestens oppførsel. Det oppdateres ved nye kilder og senest etter 180 dager, på en gren med PR til `main` og ny pluginversjon. Brukernes «oppdater FEST-filene» gjelder bare de lokale dataene. Fremgangsmåten står i [pluginens README](plugins/fest-251-ekspert/README.md#oppdatere-kunnskapsgrunnlaget-for-vedlikeholdere), og den fullstendige rutinen i `plugins/fest-251-ekspert/skills/instructions/references/11-oppdatering-av-kunnskapsgrunnlaget.md`.
+
+EHDS-pluginen har en kildevakt med kilder, takt, kalender og søkeord. Den kan kjøres i tre moduser: `status` og `sjekk` endrer ingenting i repoet, mens `oppdater` gir en gren med PR til `main`. Rutinen står i `plugins/ehds/skills/ehds/references/20-oppdatering-av-kunnskapsgrunnlaget.md`.
 
 ### Semantisk versjonering og oppdateringer
 
