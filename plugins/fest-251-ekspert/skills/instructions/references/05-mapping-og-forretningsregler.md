@@ -26,7 +26,7 @@ Påstandsstatus: DIREKTE_KILDE
 
 `Legemiddeldose` representerer en bestemt minste plukkbare enhet, for eksempel én tablett eller én ampulle. `RefLegemiddelMerkevare` er obligatorisk (`1`), mens `RefPakning` er `1..*` i XSD. Fra merkevare til dose søker man derfor etter doser med matchende `RefLegemiddelMerkevare`; fra dose til pakning følger man `RefPakning`. `Pakningskomponent` kan beskrive delene i et sett. [DMP-IMPL-3.6, PDF-side 21-22 og 26, kapittel 3.2.4 og 3.3.3-3.3.4; XSD-FORSKRIVNING-FULL-2014-12-01, `Legemiddeldose`; visuelt kontrollert figur 12 og 21]
 
-Ved visning av en dose må detaljer som ikke finnes på dosen, hentes gjennom relasjonene. Veiledningen nevner at detaljert styrkeinformasjon kan hentes fra `SortertVirkestoffMedStyrke` på merkevaren. [DMP-IMPL-3.6, PDF-side 27-28, kapittel 3.3.5]
+Ved visning av en dose må detaljer som ikke finnes på dosen, hentes gjennom relasjonene. Veiledningen nevner at detaljert styrkeinformasjon kan hentes fra `SortertVirkestoffMedStyrke` på merkevaren. [DMP-IMPL-3.6, PDF-side 27, kapittel 3.3.5]
 
 ## Styrke og virkestoff
 

@@ -1,21 +1,25 @@
 {
   "schemaVersion": 1,
   "festVersion": "2.5.1",
-  "knowledgeDate": "2026-10-02",
+  "knowledgeDate": "2026-12-21",
   "knowledgeDateMeaning": "Dato kunnskapsgrunnlaget (referansene 00-08 og 10 og eksemplene i examples/dotnet) sist ble gjennomgått mot kildene som helhet. Settes bare ved full gjennomgang, se references/11-oppdatering-av-kunnskapsgrunnlaget.md. Dette er ikke HentetDato for lokale FEST-filer.",
   "staleAfterDays": 180,
-  "note": "Verdien null betyr ikke registrert. Datoene for PDF-dokumentene og XSD-ene, adressene deres og SHA-256 er ikke bevart fra første sammenstilling og fylles ut ved neste gjennomgang. Lokale filstier skal aldri føres inn her.",
+  "sourcePages": {
+    "documents": "https://www.dmp.no/om-oss/distribusjon-av-legemiddeldata/fest/hvordan-bruke-fest",
+    "downloads": "https://www.dmp.no/om-oss/distribusjon-av-legemiddeldata/fest/nedlasting-av-fest-og-safest"
+  },
+  "note": "Verdien null betyr ikke registrert, og en kilde med checkedAt null skal ha en forklaring i note. Lokale filstier skal aldri føres inn her. Gjennomgangen 2026-12-21 sammenlignet alle kilder som er tilgjengelige (se PR); kith.xsd ble ikke funnet. SHA-256 for PDF-ene og XSD-ene er første registrering, så tidligere innhold kan ikke bevises uendret; sitatene (sider og kapitler) og XSD-radene i referanse 08 ble kontrollert mot dokumentene.",
   "sources": [
     {
       "id": "DMP-IMPL-3.6",
       "title": "Implementeringsveiledning for FEST",
       "kind": "dokument",
-      "file": "implementeringsveiledning-fest-v3.6.pdf",
-      "documentVersion": "3.6",
-      "documentDate": null,
-      "url": null,
-      "checkedAt": null,
-      "sha256": null,
+      "file": "202511_implementeringsveiledning-fest-v3.6.pdf",
+      "documentVersion": "3.6 (dokumentversjon 2025-11-06; forsiden: Oppdatert 07.11.2025)",
+      "documentDate": "2025-11-06",
+      "url": "https://www.dmp.no/contentassets/3cb9b85e742745d4b1db7d899eb987b7/202511_implementeringsveiledning-fest-v3.6.pdf",
+      "checkedAt": "2026-12-21",
+      "sha256": "dc577ee9f16c9647091a73affd63f87510b617646ba0ab596426b7e53fdf066d",
       "usedIn": [
         "references/01-fest-oversikt-og-begreper.md",
         "references/02-informasjonsmodell-og-xml-struktur.md",
@@ -31,12 +35,12 @@
       "id": "HIS-3020-2018",
       "title": "Meldingsbeskrivelse M30 FEST og Forskrivning",
       "kind": "dokument",
-      "file": "HIS-3020-2018-M30-FEST-og-forskrivning.pdf",
-      "documentVersion": "Gjelder FEST 2.5.1, datert 2014-12-01 ifølge dokumentet",
+      "file": "HIS 3020_2018 M30 FEST og forskrivning.pdf",
+      "documentVersion": "Gjelder FEST 2.5.1, datert 2014-12-01 ifølge dokumentet; PDF-metadata 2023-08-08",
       "documentDate": null,
-      "url": null,
-      "checkedAt": null,
-      "sha256": null,
+      "url": "https://git.sarepta.ehelse.no/publisert/standarder/raw/master/kravdokument/eresept/HIS%203020_2018%20M30%20FEST%20og%20forskrivning.pdf",
+      "checkedAt": "2026-12-21",
+      "sha256": "4d73045538cfea94bed7c112831afa407c5bbafaed15e022bf54717ca86d62f4",
       "usedIn": [
         "references/01-fest-oversikt-og-begreper.md",
         "references/02-informasjonsmodell-og-xml-struktur.md",
@@ -49,12 +53,12 @@
       "id": "DMP-GRENSESNITT-2024-05-13",
       "title": "Grensesnittdokumentasjon for FEST",
       "kind": "dokument",
-      "file": "grensesnittdokumentasjon-for-fest-13052024.pdf",
+      "file": "grensesnittdokumentasjon-for-fest_13052024.pdf",
       "documentVersion": null,
       "documentDate": "2024-05-13",
-      "url": null,
-      "checkedAt": null,
-      "sha256": null,
+      "url": "https://www.dmp.no/globalassets/documents/om-oss/distribusjon-av-legemiddeldata/fest/hvordan-bruke-fest/grensesnittdokumentasjon-for-fest_13052024.pdf",
+      "checkedAt": "2026-12-21",
+      "sha256": "cd81b078b1214533c9c5877ec934eb513596cfb45f8ae7b16716a9a83ddedc64",
       "usedIn": [
         "references/01-fest-oversikt-og-begreper.md",
         "references/06-fullt-og-inkrementelt-uttrekk.md",
@@ -66,12 +70,12 @@
       "id": "XSD-M30-FULL-2014-12-01",
       "title": "M30-skjema, fullt uttrekk",
       "kind": "xsd",
-      "file": null,
+      "file": "er-m30-2014-12-01.xml",
       "documentVersion": "targetNamespace http://www.kith.no/xmlstds/eresept/m30/2014-12-01",
       "documentDate": null,
-      "url": null,
-      "checkedAt": null,
-      "sha256": null,
+      "url": "https://www.dmp.no/globalassets/documents/om-oss/distribusjon-av-legemiddeldata/fest/hvordan-bruke-fest/er-m30-2014-12-01.xml",
+      "checkedAt": "2026-12-21",
+      "sha256": "27cd6354a4f4144c9ee00815ce9d6ca59c02b6c6e25f2844e348afda1c82c700",
       "usedIn": [
         "references/01-fest-oversikt-og-begreper.md",
         "references/02-informasjonsmodell-og-xml-struktur.md",
@@ -80,53 +84,57 @@
         "references/05-mapping-og-forretningsregler.md",
         "references/06-fullt-og-inkrementelt-uttrekk.md",
         "references/08-teknisk-xsd-referanse.md"
-      ]
+      ],
+      "note": "DMP publiserer XSD-en som .xml-fil."
     },
     {
       "id": "XSD-M30-INCREMENTAL-2014-12-01",
       "title": "M30-skjema, inkrementelt uttrekk (loose)",
       "kind": "xsd",
-      "file": null,
+      "file": "er-m30-2014-12-01-loose.xml",
       "documentVersion": "targetNamespace http://www.kith.no/xmlstds/eresept/m30/2014-12-01",
       "documentDate": null,
-      "url": null,
-      "checkedAt": null,
-      "sha256": null,
+      "url": "https://www.dmp.no/globalassets/documents/om-oss/distribusjon-av-legemiddeldata/fest/hvordan-bruke-fest/er-m30-2014-12-01-loose.xml",
+      "checkedAt": "2026-12-21",
+      "sha256": "81f73c0088f2dfe48fb4db3c364eccadd8ec1185fd9cde1cbdf9b1307579748c",
       "usedIn": [
         "references/06-fullt-og-inkrementelt-uttrekk.md"
-      ]
+      ],
+      "note": "DMP publiserer XSD-en som .xml-fil."
     },
     {
       "id": "XSD-FORSKRIVNING-FULL-2014-12-01",
       "title": "Forskrivning-skjema, fullt uttrekk",
       "kind": "xsd",
-      "file": null,
+      "file": "forskrivning-2014-12-01.xml",
       "documentVersion": "targetNamespace http://www.kith.no/xmlstds/eresept/forskrivning/2014-12-01",
       "documentDate": null,
-      "url": null,
-      "checkedAt": null,
-      "sha256": null,
+      "url": "https://www.dmp.no/globalassets/documents/om-oss/distribusjon-av-legemiddeldata/fest/hvordan-bruke-fest/forskrivning-2014-12-01.xml",
+      "checkedAt": "2026-12-21",
+      "sha256": "0a50214ef875e26f06e072cb328986ad662ca236d47714a8121e32ec9effc178",
       "usedIn": [
         "references/02-informasjonsmodell-og-xml-struktur.md",
         "references/03-legemiddel-pakning-refusjon-og-bytte.md",
         "references/04-administrering-interaksjoner-varsler-og-handelsvarer.md",
         "references/05-mapping-og-forretningsregler.md",
         "references/08-teknisk-xsd-referanse.md"
-      ]
+      ],
+      "note": "DMP publiserer XSD-en som .xml-fil."
     },
     {
       "id": "XSD-FORSKRIVNING-INCREMENTAL-2014-12-01",
       "title": "Forskrivning-skjema, inkrementelt uttrekk (loose)",
       "kind": "xsd",
-      "file": null,
+      "file": "forskrivning-2014-12-01-loose.xml",
       "documentVersion": "targetNamespace http://www.kith.no/xmlstds/eresept/forskrivning/2014-12-01",
       "documentDate": null,
-      "url": null,
-      "checkedAt": null,
-      "sha256": null,
+      "url": "https://www.dmp.no/globalassets/documents/om-oss/distribusjon-av-legemiddeldata/fest/hvordan-bruke-fest/forskrivning-2014-12-01-loose.xml",
+      "checkedAt": "2026-12-21",
+      "sha256": "d32ac292ef2460a0cd36502a1a2d19426e5253b67515ff275039debae6bbbc4e",
       "usedIn": [
         "references/06-fullt-og-inkrementelt-uttrekk.md"
-      ]
+      ],
+      "note": "DMP publiserer XSD-en som .xml-fil."
     },
     {
       "id": "XSD-KITH-COMMON",
@@ -141,7 +149,8 @@
       "usedIn": [
         "references/02-informasjonsmodell-og-xml-struktur.md",
         "references/08-teknisk-xsd-referanse.md"
-      ]
+      ],
+      "note": "Importeres fra ../felles/kith.xsd. Filen er ikke lenket fra DMPs sider og ble ikke funnet, så den er ikke hentet. Typer fra kith.xsd (CV, CS, PQ, MO m.fl.) i referansene er derfor ikke kontrollert mot filen."
     },
     {
       "id": "FEST-WSDL-251",
@@ -151,15 +160,16 @@
       "documentVersion": "Hentet fra produksjon og test på internett; identiske bortsett fra adressen",
       "documentDate": null,
       "url": "https://fest.legemiddelverket.no/Fest/FestService251.svc?singleWsdl",
-      "checkedAt": "2026-10-02",
-      "sha256": null,
+      "checkedAt": "2026-12-21",
+      "sha256": "244103d4504c669c38f69275a8ed819f2421db0e06e36e81a809d92a064c0992",
       "usedIn": [
         "references/07-webservice-nedlasting-og-oppdatering.md",
         "references/10-webservice-integrasjon-dotnet.md"
       ],
       "affects": [
         "examples/dotnet/"
-      ]
+      ],
+      "note": "SHA-256 gjelder produksjonens WSDL med produksjonsadressen. Testmiljøets WSDL er identisk bortsett fra adressen."
     },
     {
       "id": "TEST-2026-10-02",
@@ -180,6 +190,24 @@
       ]
     },
     {
+      "id": "TEST-2026-12-21",
+      "title": "Kontrolltest av webserviceprotokollen (rå SOAP, uten C#-klientene)",
+      "kind": "testprotokoll",
+      "file": null,
+      "documentVersion": "Linux, Python urllib, produksjon og test på internett",
+      "documentDate": null,
+      "url": null,
+      "checkedAt": "2026-12-21",
+      "sha256": null,
+      "usedIn": [
+        "references/10-webservice-integrasjon-dotnet.md"
+      ],
+      "affects": [
+        "examples/dotnet/"
+      ],
+      "note": "C#-klientene ble ikke kjørt eller bygget på nytt (.NET SDK ikke tilgjengelig)."
+    },
+    {
       "id": "DMP-NEDLASTING",
       "title": "DMPs nedlastingsside for FEST og adressene til de åpne 2.5.1-uttrekkene",
       "kind": "nettside",
@@ -192,14 +220,16 @@
         "https://www.dmp.no/globalassets/documents/om-oss/distribusjon-av-legemiddeldata/fest/festfiler/fest251_inst.zip",
         "https://www.dmp.no/globalassets/documents/om-oss/distribusjon-av-legemiddeldata/fest/festfiler/fest251_vet.zip"
       ],
-      "checkedAt": "2026-10-02",
+      "checkedAt": "2026-12-21",
       "sha256": null,
       "usedIn": [
-        "references/09-lokale-kataloger.md"
+        "references/09-lokale-kataloger.md",
+        "references/10-webservice-integrasjon-dotnet.md"
       ],
       "affects": [
         "scripts/fest_catalog.py"
-      ]
+      ],
+      "note": "Dynamisk side; SHA-256 er ikke egnet. De tre ZIP-adressene svarte HTTP 200 2026-12-21."
     }
   ]
 }

@@ -33,6 +33,8 @@ class KnowledgeBasisTests(unittest.TestCase):
         self.assertIsInstance(BASIS['staleAfterDays'], int)
         self.assertGreater(BASIS['staleAfterDays'], 0)
         self.assertTrue(BASIS['sources'])
+        for url in BASIS['sourcePages'].values():
+            self.assertTrue(url.startswith('https://www.dmp.no/'))
 
     def test_source_fields(self):
         ids = [s['id'] for s in BASIS['sources']]
@@ -45,6 +47,8 @@ class KnowledgeBasisTests(unittest.TestCase):
                 for key in ('documentDate', 'checkedAt'):
                     self.assertTrue(source[key] is None or is_date(source[key]), key)
                 self.assertTrue(source['sha256'] is None or re.fullmatch(r'[0-9a-f]{64}', source['sha256']))
+                if source['checkedAt'] is None:
+                    self.assertTrue(source.get('note'), 'En kilde som ikke er kontrollert, skal ha en forklaring i note.')
                 for url in [source['url'], *source.get('relatedUrls', [])]:
                     self.assertTrue(url is None or url.startswith('https://'))
                 # Lokale stier og personlige opplysninger skal aldri føres inn.

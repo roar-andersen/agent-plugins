@@ -58,7 +58,7 @@ Inkrementelle filer med utgåtte oppføringer avvises som fullt datagrunnlag. Sa
 
 ## Kilder til de åpne 2.5.1-uttrekkene (`DMP-NEDLASTING`)
 
-Verifisert 2026-10-02 fra DMPs nedlastingsside. Kontrolldato og adresser føres også i `../lookup/knowledge-basis.json`; ved endring holdes begge steder og `scripts/fest_catalog.py` (`SOURCE_PAGE`, `BASE`) like, se [oppdatering av kunnskapsgrunnlaget](11-oppdatering-av-kunnskapsgrunnlaget.md):
+Verifisert 2026-10-02 fra DMPs nedlastingsside, og kontrollert på nytt 2026-12-21 (alle tre adressene svarte, og `setup` fullførte uten feil på ca. ett minutt). Kontrolldato og adresser føres også i `../lookup/knowledge-basis.json`; ved endring holdes begge steder og `scripts/fest_catalog.py` (`SOURCE_PAGE`, `BASE`) like, se [oppdatering av kunnskapsgrunnlaget](11-oppdatering-av-kunnskapsgrunnlaget.md):
 
 - https://www.dmp.no/om-oss/distribusjon-av-legemiddeldata/fest/nedlasting-av-fest-og-safest
 - Rekvirent: https://www.dmp.no/globalassets/documents/om-oss/distribusjon-av-legemiddeldata/fest/festfiler/fest251.zip
