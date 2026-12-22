@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedBy": "scripts/diagram.py eksporter (likec4 1.62.0). Ikke rediger for hånd.",
-  "sourceHash": "a46802200a63d42fdd273f0daf3032d1f6970277f21ef99292f50c86fec2a0f4",
+  "sourceHash": "7eac922beefcdc5528d167423bf1ddb780a39e64e2f309bdb5dbbf2194c467ba",
   "sourceFiles": [
     "modell/eu.c4",
     "modell/likec4.config.json",
@@ -722,11 +722,11 @@
       ]
     },
     {
-      "id": "re975d725e5",
+      "id": "r1afe2cb982",
       "source": "fhi.sak",
       "target": "ovrigeHdab",
       "kind": "uavklart",
-      "title": "Fordeler søknader (om det blir flere organer)",
+      "title": "Fordeler søknader",
       "description": null,
       "technology": null,
       "uncertain": true,
@@ -736,11 +736,11 @@
       ]
     },
     {
-      "id": "rb0c2abcd70",
+      "id": "r72ce5d5f5b",
       "source": "fhi.sak",
       "target": "spe",
       "kind": "uavklart",
-      "title": "Tilgangsvilkår fra tillatelsen",
+      "title": "Tilgangsvilkår",
       "description": null,
       "technology": null,
       "uncertain": true,
@@ -1174,11 +1174,11 @@
           "id": "fwwmm4",
           "source": "fhi.sak",
           "target": "spe",
-          "label": "Tilgangsvilkår fra tillatelsen",
+          "label": "Tilgangsvilkår",
           "kind": "uavklart",
           "technology": null,
           "relations": [
-            "rb0c2abcd70"
+            "r72ce5d5f5b"
           ]
         },
         {
@@ -1671,11 +1671,11 @@
           "id": "npg1vv",
           "source": "fhi",
           "target": "spe",
-          "label": "Tilgangsvilkår fra tillatelsen",
+          "label": "Tilgangsvilkår",
           "kind": "uavklart",
           "technology": null,
           "relations": [
-            "rb0c2abcd70"
+            "r72ce5d5f5b"
           ]
         },
         {
@@ -1693,11 +1693,11 @@
           "id": "xhl1z6",
           "source": "fhi",
           "target": "ovrigeHdab",
-          "label": "Fordeler søknader (om det blir flere organer)",
+          "label": "Fordeler søknader",
           "kind": "uavklart",
           "technology": null,
           "relations": [
-            "re975d725e5"
+            "r1afe2cb982"
           ]
         }
       ]
@@ -1814,11 +1814,11 @@
           "id": "fwwmm4",
           "source": "fhi.sak",
           "target": "spe",
-          "label": "Tilgangsvilkår fra tillatelsen",
+          "label": "Tilgangsvilkår",
           "kind": "uavklart",
           "technology": null,
           "relations": [
-            "rb0c2abcd70"
+            "r72ce5d5f5b"
           ]
         },
         {
@@ -1959,11 +1959,11 @@
           "id": "ftec45",
           "source": "fhi.sak",
           "target": "ovrigeHdab",
-          "label": "Fordeler søknader (om det blir flere organer)",
+          "label": "Fordeler søknader",
           "kind": "uavklart",
           "technology": null,
           "relations": [
-            "re975d725e5"
+            "r1afe2cb982"
           ]
         },
         {

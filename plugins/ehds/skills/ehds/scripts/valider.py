@@ -298,6 +298,27 @@ def check_model(model: dict, claim_ids: set[str]) -> list[str]:
     return errors
 
 
+def check_templates(basis: dict) -> list[str]:
+    """Hver Mermaid-mal skal ha gjeldende kunnskapsdato og si at forordningen ikke gjelder i Norge ennå."""
+    import diagram  # noqa: PLC0415
+    text = diagram.TEMPLATES_MD.read_text(encoding='utf-8')
+    templates = diagram.load_templates()
+    errors = []
+    if len(templates) != text.count('```mermaid'):
+        errors.append('mermaid-maler.md: hver kodeblokk skal stå rett under en overskrift på formen «## `navn`: Spørsmål»')
+    day = '.'.join(str(int(part)) for part in reversed(basis['knowledgeDate'].split('-')))
+    for name, template in templates.items():
+        flat = ' '.join(template['code'].replace('<br/>', ' ').split())
+        if set(re.findall(r'Status per (\d+\.\d+\.\d{4})', flat)) != {day}:
+            errors.append(f'mermaid-maler.md: malen {name} skal ha «Status per {day}»')
+        if not re.search(r'jelder ikke (?:i Norge )?før EØS-innlemmelse og lov', flat):
+            errors.append(f'mermaid-maler.md: malen {name} mangler EØS-forbeholdet')
+        for line in re.findall(r'^  classDef .*$', template['code'], re.M):
+            if line not in diagram.style_lines():
+                errors.append(f'mermaid-maler.md: malen {name} har en annen stil enn diagram.py stil')
+    return errors
+
+
 def check_sharing() -> list[str]:
     errors = []
     for path in sorted(PLUGIN_DIR.rglob('*')):
@@ -397,6 +418,7 @@ def run_all() -> list[str]:
         errors += check_model(read_json(MODEL_FILE), claim_ids)
     else:
         errors.append('modell.json mangler (kjør diagram.py eksporter)')
+    errors += check_templates(basis)
     errors += check_sharing()
     errors += check_skill(texts)
     errors += check_index(texts, claims_doc)

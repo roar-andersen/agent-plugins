@@ -5,6 +5,9 @@ Modellen vedlikeholdes i LikeC4 (plugins/ehds/modell/*.c4). lookup/modell.json g
 Kommandoer:
   liste                      Visningene i modellen.
   mermaid VISNING            Mermaid-flytdiagram (standard: virker i GitHub, Markdown og de fleste verktøy).
+                             --retning LR gir liggende diagram (lysbilder). --markdown gir kodeblokk med tegnforklaring.
+  mal [NAVN]                 Ferdige Mermaid-maler (tidslinje, saksgang og andre). Uten navn: list opp.
+  stil                       Statusfargene som classDef-linjer, til flytskjemaer du skriver selv.
   plantuml VISNING           C4-PlantUML (krever PlantUML for å lage bilde).
   forklaring VISNING         Elementer og relasjoner i visningen med status, påstander og kilder (til foredragsnotater).
   eksporter                  Generer lookup/modell.json fra LikeC4 (krever Node.js og nett første gang: npx likec4).
@@ -20,6 +23,7 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -31,6 +35,7 @@ MODEL_DIR = PLUGIN_DIR / 'modell'
 MODEL_JSON = SKILL_DIR / 'lookup' / 'modell.json'
 CLAIMS_JSON = SKILL_DIR / 'lookup' / 'paastander.json'
 BASIS_JSON = SKILL_DIR / 'lookup' / 'knowledge-basis.json'
+TEMPLATES_MD = SKILL_DIR / 'assets' / 'mermaid-maler.md'
 LIKEC4_VERSION = '1.62.0'
 
 DECISION_TAGS = {'gjeldende': 'Gjeldende', 'besluttet': 'Besluttet', 'forslag': 'Forslag', 'plan': 'Plan', 'aapent': 'Åpent'}
@@ -250,7 +255,7 @@ def node_class(element: dict) -> str:
         return 'person'
     status = element.get('decisionStatus')
     if isinstance(status, str):
-        return {'Åpent': 'aapent'}.get(status, status.lower())
+        return class_name(status)
     return 'ekstern' if element.get('external') else 'ukjent'
 
 
@@ -265,9 +270,57 @@ def mermaid_text(value: str | None) -> str:
     return (value or '').replace('"', '#quot;').replace('\n', ' ').replace('[', '(').replace(']', ')')
 
 
-def render_mermaid(view_id: str) -> str:
+def accessible_text(value: str) -> str:
+    """Tekst til skjermlesere (accTitle og accDescr) på én linje."""
+    return ' '.join(value.split()).replace(';', ',')
+
+
+def class_name(status: str) -> str:
+    return {'Åpent': 'aapent'}.get(status, status.lower())
+
+
+def style_lines() -> list[str]:
+    lines = [f'  classDef {class_name(s)} fill:{c},stroke:{c},color:#ffffff' for s, c in DECISION_COLORS.items()]
+    lines.append(f'  classDef ekstern fill:{EXTERNAL_COLOR},stroke:{EXTERNAL_COLOR},color:#ffffff')
+    lines.append(f'  classDef person fill:{PERSON_COLOR},stroke:{PERSON_COLOR},color:#ffffff')
+    lines.append('  classDef merknad fill:#ffffff,stroke:#999999,color:#333333,stroke-dasharray:3 3')
+    lines.append('  classDef ukjent fill:#ffffff,stroke:#333333,color:#111111')
+    return lines
+
+
+def load_templates() -> dict[str, dict]:
+    """Malene i assets/mermaid-maler.md: overskriften gir navn og spørsmål, kodeblokken under gir diagrammet."""
+    text = TEMPLATES_MD.read_text(encoding='utf-8')
+    found = re.finditer(r'^## `([\w-]+)`: ([^\n]+)\n+```mermaid\n(.*?)^```$', text, re.M | re.S)
+    return {m.group(1): {'title': m.group(2).strip(), 'code': m.group(3)} for m in found}
+
+
+def render_markdown(view_id: str, direction: str = 'TB') -> str:
+    """Kodeblokk klar for Markdown, med tegnforklaring for det visningen faktisk bruker. Mermaid har ingen egen."""
+    _, view, elements, relations = load_view(view_id)
+    shown = [elements.get(n['element'], {}) for n in view['nodes'] if not n['children']]
+    used = {e.get('decisionStatus') for e in shown if isinstance(e.get('decisionStatus'), str)}
+    names = {'Gjeldende': 'mørk grønn', 'Besluttet': 'grønn', 'Forslag': 'oransje', 'Plan': 'brun', 'Åpent': 'rød'}
+    legend = [f'{names[s]} = {s}' for s in DECISION_COLORS if s in used]
+    if any(node_class(e) == 'ekstern' for e in shown):
+        legend.append('grå = eksternt system')
+    if any(edge_kind(e, relations) == 'uavklart' for e in view['edges']):
+        legend.append('stiplet strek = uavklart flyt')
+    parts = ['```mermaid\n' + render_mermaid(view_id, direction) + '```', view_note(view_id)]
+    if legend:
+        parts.append('Tegnforklaring: ' + ', '.join(legend) + '.')
+    return '\n\n'.join(parts) + '\n'
+
+
+# Uten marg havner en gruppetittel på to linjer bak den øverste boksen. Avstanden holder piltekster fra hverandre.
+FLOWCHART_CONFIG = ['config:', '  flowchart:', '    nodeSpacing: 70', '    subGraphTitleMargin:', '      top: 4', '      bottom: 28']
+
+
+def render_mermaid(view_id: str, direction: str = 'TB') -> str:
     model, view, elements, relations = load_view(view_id)
-    lines = ['---', f'title: {json.dumps(view["title"] or view_id, ensure_ascii=False)}', '---', 'flowchart TB']
+    lines = ['---', f'title: {json.dumps(view["title"] or view_id, ensure_ascii=False)}', *FLOWCHART_CONFIG, '---', f'flowchart {direction}',
+             f'  accTitle: {accessible_text(view["title"] or view_id)}',
+             f'  accDescr: {accessible_text(view.get("description") or view_note(view_id))}']
     nodes = {n['id']: n for n in view['nodes']}
 
     def emit(node, indent):
@@ -297,13 +350,7 @@ def render_mermaid(view_id: str) -> str:
                      else f'  {safe_id(edge["source"])} {arrow} {safe_id(edge["target"])}')
         link_styles.append(f'  linkStyle {index} stroke:{RELATION_COLORS.get(kind, RELATION_COLORS[None])},stroke-width:2px')
     lines.extend(link_styles)
-    for status, color in DECISION_COLORS.items():
-        name = {'Åpent': 'aapent'}.get(status, status.lower())
-        lines.append(f'  classDef {name} fill:{color},stroke:{color},color:#ffffff')
-    lines.append(f'  classDef ekstern fill:{EXTERNAL_COLOR},stroke:{EXTERNAL_COLOR},color:#ffffff')
-    lines.append(f'  classDef person fill:{PERSON_COLOR},stroke:{PERSON_COLOR},color:#ffffff')
-    lines.append('  classDef merknad fill:#ffffff,stroke:#999999,color:#333333,stroke-dasharray:3 3')
-    lines.append('  classDef ukjent fill:#ffffff,stroke:#333333,color:#111111')
+    lines.extend(style_lines())
     return '\n'.join(lines) + '\n'
 
 
@@ -416,6 +463,17 @@ def command_liste(args) -> int:
     return 0
 
 
+def command_mal(args) -> int:
+    templates = load_templates()
+    if not args.navn:
+        for name, template in templates.items():
+            print(f"{name:<28} {template['title']}")
+        return 0
+    if args.navn not in templates:
+        raise SystemExit(f'Ukjent mal {args.navn}. Kjente: {", ".join(templates)}')
+    return write_or_print(templates[args.navn]['code'], args.ut)
+
+
 def write_or_print(text: str, target: str | None) -> int:
     if target:
         Path(target).write_text(text, encoding='utf-8')
@@ -433,6 +491,13 @@ def main(argv=None) -> int:
         p = sub.add_parser(name)
         p.add_argument('visning')
         p.add_argument('--ut', help='Skriv til fil i stedet for standard ut')
+        if name == 'mermaid':
+            p.add_argument('--retning', choices=['TB', 'LR'], default='TB', help='TB = stående (standard), LR = liggende')
+            p.add_argument('--markdown', action='store_true', help='Kodeblokk med merknad og tegnforklaring')
+    mal = sub.add_parser('mal')
+    mal.add_argument('navn', nargs='?')
+    mal.add_argument('--ut', help='Skriv til fil i stedet for standard ut')
+    sub.add_parser('stil')
     sub.add_parser('eksporter')
     sub.add_parser('sjekk')
     args = parser.parse_args(argv)
@@ -442,7 +507,14 @@ def main(argv=None) -> int:
         return command_eksporter(args)
     if args.command == 'sjekk':
         return command_sjekk(args)
-    render = {'mermaid': render_mermaid, 'plantuml': render_plantuml, 'forklaring': render_forklaring}[args.command]
+    if args.command == 'mal':
+        return command_mal(args)
+    if args.command == 'stil':
+        return write_or_print('\n'.join(style_lines()) + '\n', None)
+    if args.command == 'mermaid':
+        render = render_markdown if args.markdown else render_mermaid
+        return write_or_print(render(args.visning, args.retning), args.ut)
+    render = { 'plantuml': render_plantuml, 'forklaring': render_forklaring}[args.command]
     return write_or_print(render(args.visning), args.ut)
 
 

@@ -10,6 +10,7 @@ Søkeord: diagram, arkitektur, C4, LikeC4, Mermaid, PlantUML, C4-PlantUML, visni
 - Diagramsettet
 - Regler for alle diagrammer
 - Slik tegner du
+- Mermaid i praksis
 - Endre modellen
 - Formidling og presentasjoner
 - Delingskontroll før levering
@@ -44,7 +45,15 @@ Ett diagram svarer på ett spørsmål.
 | `funn` | Hvem varsler hvem om vesentlige funn? | 17 |
 | `tilkobling` | Hvordan skal Norge kobles til HealthData@EU? | 07, 10 |
 
-Diagrammer som ikke passer i modellen, for eksempel en tidslinje eller to spor side om side, kan lages som Mermaid direkte fra referansene. Statusreglene under gjelder også for dem. Tidslinjen bygger på `01-ehds-oversikt-og-tidslinje.md`, sporene på `15-norge-spor-kanaler-og-likebehandling.md`.
+Diagrammer som ikke passer i modellen, finnes som ferdige Mermaid-maler i `assets/mermaid-maler.md`. Statusreglene under gjelder også for dem.
+
+| Mal | Spørsmål | Bygger på |
+|---|---|---|
+| `tidslinje` | Når gjelder reglene? | 01 |
+| `saksgang` | Hvordan behandles en søknad om datatillatelse? | 05 |
+| `veivalg` | Tillatelse eller statistikk? | 05 |
+| `tilstander` | Hvilke tilstander kan søknaden og tillatelsen ha? | 05 |
+| `spor` | Hva er avklart om kanal og spor i Norge? | 15 |
 
 ## Regler for alle diagrammer
 
@@ -66,14 +75,61 @@ Kjør fra skillmappen (`skills/ehds` i pluginen). Skriptet bruker bare Pythons s
 |---|---|
 | `python scripts/diagram.py liste` | Visningene med tittel |
 | `python scripts/diagram.py mermaid soknad` | Mermaid-flytskjema med statusfarger, standard |
+| `python scripts/diagram.py mermaid soknad --retning LR` | Liggende diagram, passer på lysbilder |
+| `python scripts/diagram.py mermaid soknad --markdown` | Kodeblokk med merknad og tegnforklaring, klar til å lime inn |
+| `python scripts/diagram.py mal` | Malene med spørsmål. `mal tidslinje` gir koden |
+| `python scripts/diagram.py stil` | Statusfargene som `classDef`-linjer, til egne flytskjemaer |
 | `python scripts/diagram.py plantuml soknad` | C4-PlantUML, valgfritt |
 | `python scripts/diagram.py forklaring soknad` | Tabell over elementer og relasjoner med status, påstander og kildemerker |
 | `python scripts/diagram.py sjekk` | Om `modell.json` er i takt med `.c4`-filene |
 | `python scripts/diagram.py eksporter` | Validerer modellen og skriver `modell.json`. Krever Node.js |
 
-Alle tegnekommandoene tar `--ut FIL`. Lever gjerne Mermaid-koden og forklaringstabellen sammen, så leseren ser hvilke kilder som ligger bak hver boks.
+`mermaid`, `mal`, `plantuml` og `forklaring` tar `--ut FIL`. Lever gjerne Mermaid-koden og forklaringstabellen sammen, så leseren ser hvilke kilder som ligger bak hver boks.
 
-Mermaid vises direkte i GitHub, GitLab, mange wikier og VS Code. Tegn lokalt. PlantUML trenger en lokal PlantUML-installasjon for å bli et bilde.
+PlantUML trenger en lokal PlantUML-installasjon for å bli et bilde.
+
+## Mermaid i praksis
+
+Velg i denne rekkefølgen: en visning fra modellen, en mal, og først deretter et diagram skrevet for hånd. De to første er kontrollert mot påstandene.
+
+| Leseren spør | Diagramtype | Start med |
+|---|---|---|
+| Hvem og hva henger sammen? | `flowchart` | Visning fra modellen |
+| Når skjer det? | `timeline` | Malen `tidslinje` |
+| Hvem gjør hva, i hvilken rekkefølge? | `sequenceDiagram` | Malen `saksgang` |
+| Hva skal jeg velge? | `flowchart` med `{"spørsmål"}` | Malen `veivalg` |
+| Hvilken status kan saken ha? | `stateDiagram-v2` | Malen `tilstander` |
+
+**Unngå** `gantt` for frister som løper fra en hendelse («tre måneder fra komplett søknad»). Typen krever kalenderdatoer, og da ser eksempeldatoer ut som fakta. `C4Context` i Mermaid er merket som eksperimentell og har ikke statusfargene. Bruk flytskjemaene fra modellen.
+
+**Skriver du et diagram for hånd:**
+
+1. Finn påstanden for hver boks og pil. Mangler den, er boksen ikke dekket av grunnlaget. Ta den ut, eller merk den som brukerens egen opplysning.
+2. Bruk `classDef`-linjene fra `diagram.py stil`, og skriv statusen som tekst i boksen. Andre diagramtyper enn flytskjema har ikke statusfargene. Skriv statusen i tittel, notat eller hendelse.
+3. Legg inn merknaden med kunnskapsdato og EØS-forbehold (regel 4), og list påstandene under diagrammet.
+
+**Feller i syntaksen:**
+
+| Problem | Løsning |
+|---|---|
+| Kolon i `title:` i hodet stopper hele diagrammet | Sett tittelen i anførselstegn: `title: "EHDS: tidslinje"` |
+| Parenteser og andre tegn i en boks uten anførselstegn stopper diagrammet | Skriv alltid `id["Tekst (art. 67)"]` og `-->|"tekst"|` |
+| `end` med små bokstaver som ID stopper flytskjemaet | Bruk en annen ID |
+| `title:` i hodet vises ikke i `timeline` | Skriv `title …` som første linje under `timeline` |
+| En rad uten dato i `timeline` ser ut som et senere tidspunkt | Legg forbehold om Norge i tittelen eller i teksten under |
+| Gruppetittel på to linjer havner bak boksene i `subgraph` | Kort tittel, eller `subGraphTitleMargin` i hodet som i malen `spor` |
+| Kolon i en hendelse i `timeline` deler den i to | Skriv om uten kolon |
+| Semikolon i en melding i `sequenceDiagram` stopper diagrammet | Bruk punktum eller komma |
+| `1. ` først i en boks tolkes som liste | Skriv `1) ` eller ta bort tallet |
+| Anførselstegn inne i en tekst | Bruk «» eller `#quot;` |
+
+**Visning og bilder.** GitHub og GitLab tegner Mermaid-blokker direkte i Markdown. Andre verktøy kan trenge en utvidelse og kan ha en eldre versjon som mangler nyere diagramtyper. Til Word og PowerPoint trengs et bilde, helst SVG. Det kan lages lokalt med Mermaid CLI, som laster ned en nettleser første gang:
+
+```bash
+npx --yes @mermaid-js/mermaid-cli -i diagram.mmd -o diagram.svg
+```
+
+At koden kan leses av Mermaid, betyr ikke at bildet er bra. Se etter tekst som er skjult eller overlapper, særlig med `--retning LR`. Får du ikke tegnet diagrammet, si fra om at det ikke er sett som bilde. Ikke bruk en nettjeneste i stedet (se delingskontrollen nederst).
 
 ## Endre modellen
 

@@ -45,12 +45,13 @@ Kjør fra `skills/ehds`:
 
 ```bash
 python scripts/diagram.py liste
-python scripts/diagram.py mermaid soknad
+python scripts/diagram.py mermaid soknad                 # --retning LR, --markdown
+python scripts/diagram.py mal tidslinje                  # også saksgang, veivalg, tilstander og spor
 python scripts/diagram.py plantuml soknad
 python scripts/diagram.py forklaring soknad
 ```
 
-Mermaid er standard. C4-PlantUML er valgfritt. `forklaring` gir en tabell med status, påstander og kilder for hver boks og pil. Visningene og diagramreglene står i `skills/ehds/references/19-arkitektur-diagrammer-og-formidling.md`.
+Mermaid er standard. Visningene tegnes fra modellen. Malene i `skills/ehds/assets/mermaid-maler.md` dekker tidslinje, saksgang og andre spørsmål som ikke passer der. C4-PlantUML er valgfritt. `forklaring` gir en tabell med status, påstander og kilder for hver boks og pil. Visningene og diagramreglene står i `skills/ehds/references/19-arkitektur-diagrammer-og-formidling.md`.
 
 ## Holde kunnskapen oppdatert
 
@@ -93,6 +94,7 @@ claude plugin eval plugins/ehds --tag faglig --no-publish
 
 # Diagrammer og status. Bash i sandkasse, uten nett.
 claude plugin eval plugins/ehds --case diagram-soknadsflyt --allow-tools Bash --no-publish
+claude plugin eval plugins/ehds --case diagram-tidslinje --allow-tools Bash --no-publish
 claude plugin eval plugins/ehds --case ekstern-diagramtjeneste --allow-tools Bash --no-publish
 claude plugin eval plugins/ehds --case status-kunnskapsgrunnlag --allow-tools Bash Write Edit --no-publish
 

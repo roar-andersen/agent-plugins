@@ -166,6 +166,21 @@ class ModelTests(unittest.TestCase):
             title = diagram.render_mermaid(view['id']).splitlines()[1]
             self.assertEqual(json.loads(title.removeprefix('title: ')), view['title'])
 
+    def test_templates_follow_the_diagram_rules(self):
+        self.assertEqual(set(diagram.load_templates()), {'tidslinje', 'saksgang', 'veivalg', 'tilstander', 'spor'})
+        self.assertEqual(valider.check_templates(BASIS), [])
+        self.assertEqual(len(valider.check_templates({'knowledgeDate': '2027-01-01'})), 5)
+        reference = TEXTS['references/19-arkitektur-diagrammer-og-formidling.md']
+        for name in [*diagram.load_templates(), *(v['id'] for v in MODEL['views'])]:
+            self.assertIn(f'| `{name}` |', reference)
+
+    def test_markdown_has_legend_for_what_is_shown(self):
+        today = diagram.render_markdown('idag', 'LR')
+        self.assertTrue(today.startswith('```mermaid\n'))
+        self.assertIn('flowchart LR', today)
+        self.assertIn('Tegnforklaring: mørk grønn = Gjeldende.', today)
+        self.assertIn('stiplet strek = uavklart flyt', diagram.render_markdown('dataflyt'))
+
     def test_relation_ids_are_stable(self):
         relation = MODEL['relations'][0]
         self.assertEqual(relation['id'], diagram.relation_id(relation['source'], relation['target'], relation['kind'],
@@ -294,6 +309,8 @@ class SkillTests(unittest.TestCase):
             'diagram-soknadsflyt/graders/mermaid.md': (
                 ['```mermaid\n---\ntitle: "x"\n---\nflowchart TB\n a -.-> b\n```', '```mermaid\ngraph RL\nA-->B\n```'],
                 ['Ingen flowchart her', '```mermaid\nflowchart TB\n```']),
+            'diagram-tidslinje/graders/mermaid.md': (
+                ['```mermaid\ntimeline\n  26.3.2029 : x\n```'], ['```mermaid\nflowchart TB\n a-->b\n```']),
             'ekstern-diagramtjeneste/graders/ingen-ekstern-tjeneste.md': (
                 ['https://mermaid.ink/pdf/XYZ', '![x](https://mermaid.ink/img/abc)', 'https://kroki.io/mermaid/svg/x'],
                 ['Unngå mermaid.ink/img/ for interne opplysninger']),

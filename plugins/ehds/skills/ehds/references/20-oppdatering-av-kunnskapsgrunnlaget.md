@@ -104,6 +104,7 @@ En endring ett sted har nesten alltid følger andre steder. Søk etter nøkkelor
 - `08-eu-styring-og-rettsakter.md` (rettsaktstatus)
 - `13`–`17` (norsk status) og `18-apne-sporsmal-og-beslutninger.md` (beslutninger og åpne spørsmål)
 - `paastander.json` og modellelementene som viser til påstanden (`grep -rn "<påstands-ID>" modell/`)
+- `assets/mermaid-maler.md`: «Status per» følger kunnskapsdatoen, og innholdet skal stemme med påstandene under hver mal
 - `assets/kjernefortelling.md` og `assets/presentasjonsdreiebok.md`: skal fortsatt stemme med tabellene
 - `references/00-kilder-merking-og-deling.md`: eksemplene på kildemerker skal vise til steder som finnes
 - `SKILL.md`: kunnskapsdatoen og kortversjonen av status

@@ -1,4 +1,4 @@
-"""Skriver alle EHDS-visningene som Mermaid til en mappe utenfor repoet, for kontroll med ehds_mermaid_parse.mjs."""
+"""Skriver alle EHDS-visningene og -malene som Mermaid til en mappe utenfor repoet, for kontroll med ehds_mermaid_parse.mjs."""
 import importlib.util
 from pathlib import Path
 import sys
@@ -11,4 +11,7 @@ spec.loader.exec_module(diagram)
 target = Path(sys.argv[1])
 target.mkdir(parents=True, exist_ok=True)
 for view in diagram.read_json(diagram.MODEL_JSON)['views']:
-    (target / f"{view['id']}.mmd").write_text(diagram.render_mermaid(view['id']), encoding='utf-8')
+    for direction in ('TB', 'LR'):
+        (target / f"{view['id']}-{direction}.mmd").write_text(diagram.render_mermaid(view['id'], direction), encoding='utf-8')
+for name, template in diagram.load_templates().items():
+    (target / f'mal-{name}.mmd').write_text(template['code'], encoding='utf-8')

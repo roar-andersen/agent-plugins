@@ -1,6 +1,6 @@
 ---
 name: ehds
-description: Source-based knowledge about the European Health Data Space (EHDS, helsedataforordningen, Regulation (EU) 2025/327), mainly secondary use of health data (sekundærbruk av helsedata) and implementation in Norway. Covers health data access bodies (HDAB, helsedatatilgangsorgan), data permits and requests, multi-country applications via HealthData@EU, secure processing environments, HealthDCAT-AP metadata, fees, implementing acts, the Norwegian bill, FHI's role, the two proposed legal tracks, national solutions, opt-out (reservasjon) and significant findings. Claims carry source and decision status, and implementation status where relevant. Includes an architecture model with diagram scripts, presentation material and a source watch (status, sjekk, oppdater). Use when the user asks about EHDS, det europeiske helsedataområdet, secondary use of health data in the EU or Norway, or wants EHDS diagrams, presentations or a freshness check.
+description: Source-based knowledge about the European Health Data Space (EHDS, helsedataforordningen, Regulation (EU) 2025/327), mainly secondary use of health data (sekundærbruk av helsedata) and implementation in Norway. Covers health data access bodies (HDAB, helsedatatilgangsorgan), data permits and requests, multi-country applications via HealthData@EU, secure processing environments, HealthDCAT-AP metadata, fees, implementing acts, the Norwegian bill, FHI's role, the two proposed legal tracks, national solutions, opt-out (reservasjon) and significant findings. Claims carry source and decision status, and implementation status where relevant. Includes an architecture model with diagram scripts, presentation material and a source watch (status, sjekk, oppdater). Use when the user asks about EHDS, det europeiske helsedataområdet, secondary use of health data in the EU or Norway, or wants EHDS diagrams (Mermaid), presentations or a freshness check.
 ---
 
 # EHDS: sekundærbruk av helsedata i EU og Norge
@@ -79,12 +79,14 @@ Arkitekturmodellen er skrevet i LikeC4 i `modell/` i pluginens rot. Den er ekspo
 
 ```bash
 python scripts/diagram.py liste
-python scripts/diagram.py mermaid soknad        # standard
+python scripts/diagram.py mermaid soknad        # standard. --retning LR for lysbilder, --markdown med tegnforklaring
+python scripts/diagram.py mal                   # maler: tidslinje, saksgang, veivalg, tilstander, spor
+python scripts/diagram.py stil                  # statusfarger til egne Mermaid-diagrammer
 python scripts/diagram.py plantuml soknad       # C4-PlantUML, valgfritt
 python scripts/diagram.py forklaring soknad     # status, påstander og kilder per boks
 ```
 
-Bruk `python3` der `python` ikke finnes. Lever Mermaid-koden sammen med forklaringstabellen. Følg diagramreglene i `references/19-arkitektur-diagrammer-og-formidling.md`. Tegn aldri via eksterne nettjenester som gjør diagramkode om til bilde.
+Bruk `python3` der `python` ikke finnes. Bruk en visning eller en mal fra `assets/mermaid-maler.md` før du skriver Mermaid for hånd. Valg av diagramtype og feller i syntaksen står i avsnittet «Mermaid i praksis» i referanse 19. Lever Mermaid-koden sammen med forklaringstabellen. Følg diagramreglene i `references/19-arkitektur-diagrammer-og-formidling.md`. Tegn aldri via eksterne nettjenester som gjør diagramkode om til bilde.
 
 Til presentasjoner: `assets/kjernefortelling.md` er fortellingen i klarspråk med status per punkt. `assets/presentasjonsdreiebok.md` har lysbilder med en gjennomgående sak.
 

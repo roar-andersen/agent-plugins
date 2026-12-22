@@ -11,7 +11,8 @@ Kunnskapsgrunnlaget er lagt inn. Kunnskapsdato 21.12.2026. Enkelte kilder er kon
 - Kildevakt (`kildevakt.json`, `kildevakt.py`) med modusene `status`, `sjekk` og `oppdater`, maskinelle sjekker mot Cellar, «Have your say» og Stortinget, kalender, ledetråder og søketemaer. Funn fra `sjekk` vises til de er innarbeidet, og ufullstendige svar meldes som ikke sjekket.
 - `valider.py` kontrollerer kildemerker, påstander, modell, delingsregler og indeks.
 - Kjernefortelling og presentasjonsdreiebok.
-- 17 evalueringstilfeller for `claude plugin eval`.
+- Fem Mermaid-maler (tidslinje, saksgang, veivalg, tilstander, spor), statusfarger til egne diagrammer, liggende retning, tegnforklaring og veiledning i valg av diagramtype.
+- 18 evalueringstilfeller for `claude plugin eval`.
 
 ## 0.1.0
 

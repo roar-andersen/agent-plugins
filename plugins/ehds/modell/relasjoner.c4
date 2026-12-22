@@ -84,7 +84,7 @@ model {
       paastander "NO-LOS-001 NO-LOS-002"
     }
   }
-  fhi.sak -[uavklart]-> ovrigeHdab "Fordeler søknader (om det blir flere organer)" {
+  fhi.sak -[uavklart]-> ovrigeHdab "Fordeler søknader" {
     metadata {
       paastander "NO-ORG-005 NO-LOS-002"
     }
@@ -133,7 +133,7 @@ model {
       paastander "NO-LOS-007 NO-LOS-006"
     }
   }
-  fhi.sak -[uavklart]-> spe "Tilgangsvilkår fra tillatelsen" {
+  fhi.sak -[uavklart]-> spe "Tilgangsvilkår" {
     metadata {
       paastander "NO-LOS-006 EU-PERS-005"
     }

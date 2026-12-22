@@ -1387,6 +1387,10 @@
       "title": "Kjernefortellingen om EHDS og sekundærbruk"
     },
     {
+      "path": "assets/mermaid-maler.md",
+      "title": "Mermaid-maler"
+    },
+    {
       "path": "assets/presentasjonsdreiebok.md",
       "title": "Presentasjonsdreiebok: en forsker trenger data fra Norge og et annet europeisk land"
     }

@@ -26,6 +26,7 @@
       "asOf": "2026-12-21",
       "references": [
         "assets/kjernefortelling.md",
+        "assets/mermaid-maler.md",
         "references/01-ehds-oversikt-og-tidslinje.md"
       ],
       "note": "Kommisjonens EHDS-side oppgir 26.3.2025; rettsteksten og Cellar går foran. Art. 97 nr. 2 og art. 102 nr. 4 bruker også 25.3.2025."
@@ -101,6 +102,7 @@
       "effectiveFrom": "2027-03-26",
       "asOf": "2026-12-21",
       "references": [
+        "assets/mermaid-maler.md",
         "references/01-ehds-oversikt-og-tidslinje.md"
       ],
       "note": "Gjelder ikke i Norge før forordningen er innlemmet i EØS-avtalen og gjennomført i norsk rett."
@@ -125,6 +127,7 @@
       "asOf": "2026-12-21",
       "references": [
         "assets/kjernefortelling.md",
+        "assets/mermaid-maler.md",
         "references/01-ehds-oversikt-og-tidslinje.md",
         "references/03-virkeomrade-data-formal-og-forbud.md",
         "references/04-hdab-dataholdere-og-databrukere.md"
@@ -151,6 +154,7 @@
       "asOf": "2026-12-21",
       "references": [
         "assets/kjernefortelling.md",
+        "assets/mermaid-maler.md",
         "references/01-ehds-oversikt-og-tidslinje.md",
         "references/03-virkeomrade-data-formal-og-forbud.md"
       ],
@@ -175,6 +179,7 @@
       "effectiveFrom": "2035-03-26",
       "asOf": "2026-12-21",
       "references": [
+        "assets/mermaid-maler.md",
         "references/01-ehds-oversikt-og-tidslinje.md"
       ],
       "note": "Gjelder ikke i Norge før forordningen er innlemmet i EØS-avtalen og gjennomført i norsk rett."
@@ -198,6 +203,7 @@
       "effectiveFrom": "2029-03-26",
       "asOf": "2026-12-21",
       "references": [
+        "assets/mermaid-maler.md",
         "references/01-ehds-oversikt-og-tidslinje.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
@@ -222,6 +228,7 @@
       "effectiveFrom": "2027-03-26",
       "asOf": "2026-12-21",
       "references": [
+        "assets/mermaid-maler.md",
         "references/01-ehds-oversikt-og-tidslinje.md",
         "references/04-hdab-dataholdere-og-databrukere.md"
       ],
@@ -650,6 +657,7 @@
       "effectiveFrom": "2029-03-26",
       "asOf": "2026-12-21",
       "references": [
+        "assets/mermaid-maler.md",
         "references/05-soknad-tillatelse-og-foresporsel.md"
       ],
       "note": "Art. 67-69 sier ikke hva som skjer hvis fristen oversittes."
@@ -677,6 +685,7 @@
       "effectiveFrom": "2029-03-26",
       "asOf": "2026-12-21",
       "references": [
+        "assets/mermaid-maler.md",
         "references/05-soknad-tillatelse-og-foresporsel.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
@@ -701,6 +710,7 @@
       "effectiveFrom": "2029-03-26",
       "asOf": "2026-12-21",
       "references": [
+        "assets/mermaid-maler.md",
         "references/05-soknad-tillatelse-og-foresporsel.md"
       ],
       "note": null
@@ -724,6 +734,7 @@
       "effectiveFrom": "2029-03-26",
       "asOf": "2026-12-21",
       "references": [
+        "assets/mermaid-maler.md",
         "references/05-soknad-tillatelse-og-foresporsel.md"
       ],
       "note": null
@@ -751,6 +762,7 @@
       "effectiveFrom": "2029-03-26",
       "asOf": "2026-12-21",
       "references": [
+        "assets/mermaid-maler.md",
         "references/05-soknad-tillatelse-og-foresporsel.md"
       ],
       "note": null
@@ -774,6 +786,7 @@
       "effectiveFrom": "2029-03-26",
       "asOf": "2026-12-21",
       "references": [
+        "assets/mermaid-maler.md",
         "references/05-soknad-tillatelse-og-foresporsel.md"
       ],
       "note": null
@@ -801,6 +814,7 @@
       "effectiveFrom": "2029-03-26",
       "asOf": "2026-12-21",
       "references": [
+        "assets/mermaid-maler.md",
         "references/05-soknad-tillatelse-og-foresporsel.md"
       ],
       "note": null
@@ -824,6 +838,7 @@
       "effectiveFrom": "2029-03-26",
       "asOf": "2026-12-21",
       "references": [
+        "assets/mermaid-maler.md",
         "references/05-soknad-tillatelse-og-foresporsel.md"
       ],
       "note": "Tolkning: Fristen løper fra mottak, ikke fra komplett forespørsel, og svarfristen gjelder bare «where possible»."
@@ -929,6 +944,7 @@
       "effectiveFrom": "2029-03-26",
       "asOf": "2026-12-21",
       "references": [
+        "assets/mermaid-maler.md",
         "references/11-gebyrer-klage-og-handheving.md"
       ],
       "note": null
@@ -1405,6 +1421,7 @@
       "asOf": "2026-12-21",
       "references": [
         "assets/kjernefortelling.md",
+        "assets/mermaid-maler.md",
         "assets/presentasjonsdreiebok.md",
         "references/05-soknad-tillatelse-og-foresporsel.md",
         "references/09-personvern-ansvar-og-sikre-miljoer.md"
@@ -2253,6 +2270,7 @@
       "asOf": "2026-12-21",
       "references": [
         "assets/kjernefortelling.md",
+        "assets/mermaid-maler.md",
         "assets/presentasjonsdreiebok.md",
         "references/13-norge-rettslig-status-og-lovarbeid.md",
         "references/18-apne-sporsmal-og-beslutninger.md",
@@ -2548,6 +2566,7 @@
       "effectiveFrom": "2026-11-16",
       "asOf": "2026-12-21",
       "references": [
+        "assets/mermaid-maler.md",
         "assets/presentasjonsdreiebok.md",
         "references/14-norge-dagens-ordning.md",
         "references/16-norge-malbilde-losninger-og-ansvar.md",
@@ -2608,6 +2627,7 @@
       "asOf": "2026-12-21",
       "references": [
         "assets/kjernefortelling.md",
+        "assets/mermaid-maler.md",
         "references/15-norge-spor-kanaler-og-likebehandling.md"
       ],
       "note": "Departementets begrunnelse viser til EHDS art. 1 nr. 3 og 8. Art. 1 nr. 3 gjelder andre EU-rettsakter. Rekkevidden for nasjonale ordninger er et åpent spørsmål (EU-LOV-003)."
@@ -2644,6 +2664,7 @@
       "asOf": "2026-12-21",
       "references": [
         "assets/kjernefortelling.md",
+        "assets/mermaid-maler.md",
         "assets/presentasjonsdreiebok.md",
         "references/15-norge-spor-kanaler-og-likebehandling.md",
         "references/18-apne-sporsmal-og-beslutninger.md",
