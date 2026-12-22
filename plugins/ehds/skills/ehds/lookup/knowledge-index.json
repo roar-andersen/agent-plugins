@@ -359,6 +359,7 @@
         69,
         70,
         72,
+        73,
         105
       ],
       "sources": [
@@ -485,7 +486,9 @@
       ],
       "ehdsArticles": [
         67,
+        68,
         75,
+        96,
         105
       ],
       "sources": [
@@ -493,6 +496,7 @@
         "EHDS",
         "HDEU-CODE",
         "HDEU-DOK",
+        "HDIR-EHDS",
         "R9-147",
         "R9-148",
         "R9-149",
@@ -555,6 +559,16 @@
       ],
       "ehdsArticles": [
         62,
+        63,
+        68,
+        70,
+        73,
+        74,
+        75,
+        77,
+        78,
+        80,
+        91,
         92,
         93,
         94,
@@ -575,6 +589,7 @@
         "GJF-2026-2098",
         "GJF-2026-2099",
         "GJF-2026-771",
+        "HDIR-EHDS",
         "HYS",
         "KOMITE-EHDS-FO",
         "R9-149",
@@ -586,6 +601,7 @@
         "UTK-SPE"
       ],
       "claims": [
+        "EU-ACCESS-121",
         "EU-AKT-201",
         "EU-AKT-202",
         "EU-AKT-203",
@@ -649,6 +665,8 @@
         64,
         65,
         66,
+        67,
+        68,
         69,
         72,
         73,
@@ -721,6 +739,8 @@
         78,
         79,
         80,
+        96,
+        97,
         105
       ],
       "sources": [
@@ -967,8 +987,12 @@
         "Kildeutforsker",
         "secondary use"
       ],
-      "ehdsArticles": [],
+      "ehdsArticles": [
+        67,
+        75
+      ],
       "sources": [
+        "EHDS",
         "FHI-HDS",
         "FHI-NYHET-2026-01-23",
         "FHI-SOK",
@@ -985,12 +1009,15 @@
         "P1S-2026"
       ],
       "claims": [
+        "EU-ACCESS-201",
         "NO-DAG-001",
         "NO-DAG-002",
         "NO-DAG-003",
         "NO-DAG-004",
         "NO-DAG-005",
-        "NO-DAG-006"
+        "NO-DAG-006",
+        "NO-DAG-007",
+        "NO-DAG-008"
       ]
     },
     {
@@ -1021,7 +1048,10 @@
       ],
       "ehdsArticles": [
         1,
-        62
+        60,
+        62,
+        66,
+        68
       ],
       "sources": [
         "EHDS",
@@ -1031,6 +1061,7 @@
         "PR-2026-10-08"
       ],
       "claims": [
+        "EU-LOV-003",
         "NO-SPOR-001",
         "NO-SPOR-002",
         "NO-SPOR-003",
@@ -1069,8 +1100,11 @@
         "trinnvis innføring",
         "minimumsløsning"
       ],
-      "ehdsArticles": [],
+      "ehdsArticles": [
+        73
+      ],
       "sources": [
+        "EHDS",
         "HD-OMLEGGING",
         "HN",
         "HS-SSB",
@@ -1082,6 +1116,7 @@
         "SR-2026-12-10-PRES"
       ],
       "claims": [
+        "NO-DAG-007",
         "NO-INNB-001",
         "NO-LOS-001",
         "NO-LOS-002",
@@ -1090,6 +1125,7 @@
         "NO-LOS-005",
         "NO-LOS-006",
         "NO-LOS-007",
+        "NO-LOS-008",
         "NO-ORG-002"
       ]
     },
@@ -1122,9 +1158,12 @@
         "helseforskningsloven § 28"
       ],
       "ehdsArticles": [
+        8,
+        10,
         58,
         61,
-        71
+        71,
+        105
       ],
       "sources": [
         "EHDS",
@@ -1240,10 +1279,11 @@
         "NO-DAG-002",
         "NO-DAG-003",
         "NO-DAG-006",
+        "NO-DAG-007",
+        "NO-DAG-008",
         "NO-INNB-001",
         "NO-INNB-002",
         "NO-INNB-004",
-        "NO-LOS-001",
         "NO-LOS-002",
         "NO-LOS-005",
         "NO-LOS-006",
@@ -1294,6 +1334,7 @@
       "sources": [],
       "claims": [
         "EU-INFRA-205",
+        "NO-DAG-007",
         "NO-INNB-004",
         "NO-LOS-001",
         "NO-LOS-004",

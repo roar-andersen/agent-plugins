@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: '2026/2098'
+pattern: '(?<!\d)2026/2098(?!\d)'
 match: contains
 ---

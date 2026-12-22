@@ -16,6 +16,7 @@ hvis de inneholder opplysninger fra et privat tillegg.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -29,6 +30,7 @@ PLUGIN_DIR = SKILL_DIR.parents[1]
 MODEL_DIR = PLUGIN_DIR / 'modell'
 MODEL_JSON = SKILL_DIR / 'lookup' / 'modell.json'
 CLAIMS_JSON = SKILL_DIR / 'lookup' / 'paastander.json'
+BASIS_JSON = SKILL_DIR / 'lookup' / 'knowledge-basis.json'
 LIKEC4_VERSION = '1.62.0'
 
 DECISION_TAGS = {'gjeldende': 'Gjeldende', 'besluttet': 'Besluttet', 'forslag': 'Forslag', 'plan': 'Plan', 'aapent': 'Åpent'}
@@ -44,6 +46,10 @@ EXTERNAL_COLOR = '#5B6B7F'
 PERSON_COLOR = '#3F4A8A'
 RELATION_COLORS = {'metadataflyt': '#0E7490', 'sak': '#6D28D9', 'helsedata': '#BE185D', 'nokkelflyt': '#1D4ED8',
                    'uavklart': '#555555', None: '#555555'}
+
+
+# Visninger av gjeldende ordning. Alle andre er målbilder og får merknad om EØS og lov.
+CURRENT_VIEWS = {'idag'}
 
 
 def read_json(path: Path):
@@ -83,6 +89,11 @@ def pick(tags, mapping):
 
 # ---------------------------------------------------------------- eksporter
 
+def relation_id(source: str, target: str, kind: str | None, title: str | None) -> str:
+    """LikeC4 lager nye relasjons-ID-er ved hver eksport. Denne avhenger bare av innholdet."""
+    return 'r' + hashlib.sha256('|'.join([source, target, kind or '', title or '']).encode('utf-8')).hexdigest()[:10]
+
+
 def normalize(raw: dict) -> dict:
     elements = []
     for fqn, element in raw['elements'].items():
@@ -104,11 +115,13 @@ def normalize(raw: dict) -> dict:
             'tags': tags,
         })
     relations = []
+    stable = {}
     for rid, relation in raw['relations'].items():
         metadata = relation.get('metadata') or {}
         kind = relation.get('kind')
+        stable[rid] = relation_id(relation['source']['model'], relation['target']['model'], kind, relation.get('title'))
         relations.append({
-            'id': rid,
+            'id': stable[rid],
             'source': relation['source']['model'],
             'target': relation['target']['model'],
             'kind': kind,
@@ -118,19 +131,23 @@ def normalize(raw: dict) -> dict:
             'uncertain': kind == 'uavklart',
             'claims': split_ids(metadata.get('paastander')),
         })
+    duplicates = [rid for rid, count in Counter(stable.values()).items() if count > 1]
+    if duplicates:
+        raise SystemExit(f'To relasjoner har samme kilde, mål, type og tittel: {", ".join(duplicates)}')
     by_id = {r['id']: r for r in relations}
 
     def edge_of(edge: dict) -> dict:
         # LikeC4 slår sammen relasjoner med samme kilde og mål til én kant med etiketten «[...]».
         # Da bygges etiketten av relasjonstitlene, og typen beholdes bare når alle er like.
-        members = [by_id[r] for r in edge.get('relations', []) if r in by_id]
+        ids = sorted(stable[r] for r in edge.get('relations', []) if r in stable)
+        members = [by_id[r] for r in ids]
         label, kind = ' '.join((edge.get('label') or '').split()) or None, edge.get('kind')
         if len(members) > 1:
             label = ' / '.join(m['title'] for m in members if m.get('title')) or label
             kinds = {m['kind'] for m in members}
             kind = kinds.pop() if len(kinds) == 1 else None
         return {'id': edge['id'], 'source': edge['source'], 'target': edge['target'], 'label': label,
-                'kind': kind, 'technology': edge.get('technology'), 'relations': edge.get('relations', [])}
+                'kind': kind, 'technology': edge.get('technology'), 'relations': ids}
 
     views = []
     for vid, view in raw['views'].items():
@@ -211,6 +228,14 @@ def safe_id(value: str) -> str:
     return 'n_' + ''.join(ch if ch.isalnum() else '_' for ch in value)
 
 
+def view_note(view_id: str) -> str:
+    """Merknaden alle diagrammer skal ha: kunnskapsdato, og for målbilder at forordningen ikke gjelder i Norge ennå."""
+    day = '.'.join(str(int(part)) for part in reversed(read_json(BASIS_JSON)['knowledgeDate'].split('-')))
+    if view_id in CURRENT_VIEWS:
+        return f'Dagens ordning. Status per {day}.'
+    return f'Målbilde. Status per {day}. Forordningen gjelder ikke i Norge før EØS-innlemmelse og lov.'
+
+
 def status_line(element: dict) -> str:
     if element.get('kind') == 'person':
         return ''
@@ -242,7 +267,7 @@ def mermaid_text(value: str | None) -> str:
 
 def render_mermaid(view_id: str) -> str:
     model, view, elements, relations = load_view(view_id)
-    lines = ['---', f'title: {view["title"] or view_id}', '---', 'flowchart TB']
+    lines = ['---', f'title: {json.dumps(view["title"] or view_id, ensure_ascii=False)}', '---', 'flowchart TB']
     nodes = {n['id']: n for n in view['nodes']}
 
     def emit(node, indent):
@@ -262,6 +287,7 @@ def render_mermaid(view_id: str) -> str:
     for node in view['nodes']:
         if node['parent'] is None or node['parent'] not in nodes:
             emit(node, '  ')
+    lines.append(f'  merknad["{mermaid_text(view_note(view_id))}"]:::merknad')
     link_styles = []
     for index, edge in enumerate(view['edges']):
         kind = edge_kind(edge, relations)
@@ -276,6 +302,7 @@ def render_mermaid(view_id: str) -> str:
         lines.append(f'  classDef {name} fill:{color},stroke:{color},color:#ffffff')
     lines.append(f'  classDef ekstern fill:{EXTERNAL_COLOR},stroke:{EXTERNAL_COLOR},color:#ffffff')
     lines.append(f'  classDef person fill:{PERSON_COLOR},stroke:{PERSON_COLOR},color:#ffffff')
+    lines.append('  classDef merknad fill:#ffffff,stroke:#999999,color:#333333,stroke-dasharray:3 3')
     lines.append('  classDef ukjent fill:#ffffff,stroke:#333333,color:#111111')
     return '\n'.join(lines) + '\n'
 
@@ -290,7 +317,8 @@ def plantuml_text(value: str | None) -> str:
 
 def render_plantuml(view_id: str) -> str:
     model, view, elements, relations = load_view(view_id)
-    lines = ['@startuml', '!include <C4/C4_Container>', f'title {plantuml_text(view["title"] or view_id)}', '']
+    lines = ['@startuml', '!include <C4/C4_Container>', f'title {plantuml_text(view["title"] or view_id)}',
+             f'caption {plantuml_text(view_note(view_id))}', '']
     for status, color in DECISION_COLORS.items():
         lines.append(f'AddElementTag("{ascii_tag(status)}", $bgColor="{color}", $borderColor="{color}", '
                      f'$fontColor="#ffffff", $legendText="{status}")')
@@ -314,6 +342,8 @@ def render_plantuml(view_id: str) -> str:
             'Eksternt' if element.get('external') else '')
         tags = f', $tags="{tag}"' if tag else ''
         tech = plantuml_text(element.get('technology') or status)
+        # System og System_Ext har ikke teknologifelt. Statusen skal likevel stå som tekst, ikke bare som farge.
+        system_desc = f'{status}. {desc}' if status else desc
         if node['children']:
             lines.append(f'{indent}System_Boundary({alias}, "{title}") {{')
             for child in node['children']:
@@ -329,9 +359,9 @@ def render_plantuml(view_id: str) -> str:
         elif kind in ('container', 'komponent', 'nettflate'):
             lines.append(f'{indent}Container({alias}, "{title}", "{tech}", "{desc}"{tags})')
         elif element.get('external'):
-            lines.append(f'{indent}System_Ext({alias}, "{title}", "{desc}"{tags})')
+            lines.append(f'{indent}System_Ext({alias}, "{title}", "{system_desc}"{tags})')
         else:
-            lines.append(f'{indent}System({alias}, "{title}", "{desc}"{tags})')
+            lines.append(f'{indent}System({alias}, "{title}", "{system_desc}"{tags})')
 
     for node in view['nodes']:
         if node['parent'] is None or node['parent'] not in nodes:
@@ -361,7 +391,7 @@ def render_forklaring(view_id: str) -> str:
             parts.append(f'{cid}: {claim.get("decisionStatus") or claim.get("actStatus") or ""} [{sources}]')
         return '<br>'.join(parts) or '–'
 
-    lines = [f'# {view["title"] or view_id}', '']
+    lines = [f'# {view["title"] or view_id}', '', view_note(view_id), '']
     if view.get('description'):
         lines += [view['description'], '']
     lines += ['## Elementer', '', '| Element | Status | Påstander og kilder |', '|---|---|---|']
@@ -371,7 +401,7 @@ def render_forklaring(view_id: str) -> str:
     lines += ['', '## Relasjoner', '', '| Fra | Til | Hva | Type | Påstander og kilder |', '|---|---|---|---|---|']
     titles = {n['id']: n['title'] for n in view['nodes']}
     for edge in view['edges']:
-        rel_claims = [c for r in edge.get('relations', []) for c in relations.get(r, {}).get('claims', [])]
+        rel_claims = list(dict.fromkeys(c for r in edge.get('relations', []) for c in relations.get(r, {}).get('claims', [])))
         kind = edge_kind(edge, relations)
         lines.append(f"| {titles.get(edge['source'], edge['source'])} | {titles.get(edge['target'], edge['target'])} | "
                      f"{edge.get('label') or ''} | {RELATION_KINDS.get(kind, '–')} | {claim_text(rel_claims)} |")

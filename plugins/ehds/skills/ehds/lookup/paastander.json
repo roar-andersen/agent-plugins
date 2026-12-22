@@ -41,7 +41,7 @@
       "sources": [
         {
           "id": "EHDS",
-          "loc": "art. 105 åttende ledd"
+          "loc": "avslutningsformelen etter art. 105"
         }
       ],
       "decisionMaker": "Europaparlamentet og Rådet",
@@ -73,6 +73,7 @@
       "asOf": "2026-12-21",
       "references": [
         "references/01-ehds-oversikt-og-tidslinje.md",
+        "references/15-norge-spor-kanaler-og-likebehandling.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
       "note": "Art. 1 sier ikke at EHDS går foran som lex specialis. Forholdet til DGA og Data Act er regulert i enkeltbestemmelser (art. 57 nr. 1 bokstav a, art. 62 nr. 2 og 4, art. 68 nr. 4). Departementet leser nr. 3 slik at nasjonale ordninger kan videreføres parallelt (HN pkt. 4.3.2, s. 27); det er en norsk tolkning i et høringsnotat."
@@ -509,7 +510,7 @@
     },
     {
       "id": "EU-ACCESS-012",
-      "text": "Helsedatainnehavere skal gjøre 17 minimumskategorier av elektroniske helsedata tilgjengelige for sekundærbruk (art. 51 nr. 1 bokstav a-q). Medlemsstatene kan legge til kategorier og innføre strengere tiltak for bokstav f, g, i og q.",
+      "text": "Helsedatainnehavere skal gjøre 17 minimumskategorier av elektroniske helsedata tilgjengelige for sekundærbruk (art. 51 nr. 1 bokstav a-q): tolv kategorier fra 26.3.2029, og bokstav b, f, g, m og p fra 26.3.2031. Medlemsstatene kan legge til kategorier og innføre strengere tiltak for bokstav f, g, i og q.",
       "scope": "EU",
       "decisionStatus": "Besluttet",
       "implementationStatus": null,
@@ -519,6 +520,10 @@
         {
           "id": "EHDS",
           "loc": "art. 51 nr. 1, 2 og 4"
+        },
+        {
+          "id": "EHDS",
+          "loc": "art. 105 femte ledd"
         }
       ],
       "decisionMaker": "Europaparlamentet og Rådet",
@@ -529,7 +534,7 @@
         "assets/kjernefortelling.md",
         "references/03-virkeomrade-data-formal-og-forbud.md"
       ],
-      "note": "Bokstav b, f, g, m og p anvendes først fra 26.3.2031 (EU-TID-003)."
+      "note": "effectiveFrom gjelder de tolv første kategoriene. For de fem andre: EU-TID-003."
     },
     {
       "id": "EU-ACCESS-013",
@@ -907,7 +912,7 @@
     },
     {
       "id": "EU-ACCESS-112",
-      "text": "HDAB kan tilbakekalle en datatillatelse, stanse behandlingen og utestenge en databruker fra tilgang i EHDS i opptil fem år. Dataholdere som holder tilbake data eller bryter fristene i art. 60 nr. 2, kan ilegges daglig tvangsmulkt, og ved gjentatte brudd utestenges fra å søke i opptil fem år.",
+      "text": "HDAB kan tilbakekalle en datatillatelse, stanse behandlingen og utestenge en databruker fra tilgang i EHDS i opptil fem år. Dataholdere som holder tilbake data med åpenbar hensikt om å hindre bruk, eller som bryter fristene i art. 60 nr. 2, kan ilegges daglig tvangsmulkt. Ved gjentatte brudd på samarbeidsplikten kan de utestenges fra å søke i opptil fem år.",
       "scope": "EU",
       "decisionStatus": "Besluttet",
       "implementationStatus": null,
@@ -1077,7 +1082,7 @@
     },
     {
       "id": "EU-ACCESS-119",
-      "text": "Ikke-personlige helsedata som bygger på kategoriene i art. 51, og som overføres til tredjeland, regnes som svært sensitive etter art. 5 nr. 13 i forordning (EU) 2022/868 når det er risiko for reidentifisering. Beskyttelsestiltakene fastsettes i en delegert rettsakt.",
+      "text": "Når HDAB gjør ikke-personlige helsedata som bygger på kategoriene i art. 51, tilgjengelige for en databruker i et tredjeland (etter datatillatelse eller godkjent forespørsel), for autoriserte deltakere i tredjeland eller for en internasjonal organisasjon, regnes dataene som svært sensitive etter art. 5 nr. 13 i forordning (EU) 2022/868. Det gjelder når overføringen gir risiko for reidentifisering med midler ut over dem som med rimelighet kan forventes brukt. Beskyttelsestiltakene fastsettes i en delegert rettsakt.",
       "scope": "EU",
       "decisionStatus": "Besluttet",
       "implementationStatus": null,
@@ -1128,7 +1133,7 @@
     },
     {
       "id": "EU-ACCESS-121",
-      "text": "En søker etablert i et tredjeland kan bare få søknaden behandlet når tredjelandet er dekket av en gjennomføringsrettsakt etter art. 75 nr. 5 eller art. 91 nr. 2. Per 21.12.2026 er ingen slike rettsakter eller initiativer funnet.",
+      "text": "En søker etablert i et tredjeland kan bare få søknaden behandlet når tredjelandet er dekket av en gjennomføringsrettsakt etter art. 75 nr. 5 eller art. 91 nr. 2. Kommisjonen kan gi rettsakter etter art. 91 nr. 2 og skal oppheve dem når vilkåret ikke lenger er oppfylt. Per 21.12.2026 er ingen slike rettsakter eller initiativer funnet.",
       "scope": "EU",
       "decisionStatus": "Besluttet",
       "implementationStatus": null,
@@ -1137,7 +1142,7 @@
       "sources": [
         {
           "id": "EHDS",
-          "loc": "art. 91 nr. 1-2"
+          "loc": "art. 91 nr. 1-3"
         },
         {
           "id": "HYS",
@@ -1149,6 +1154,7 @@
       "effectiveFrom": "2027-03-26",
       "asOf": "2026-12-21",
       "references": [
+        "references/08-eu-styring-og-rettsakter.md",
         "references/12-internasjonal-tilgang-og-tredjeland.md"
       ],
       "note": "Tolkning: Veien etter bokstav a bygger på art. 75 nr. 5, som anvendes fra 26.3.2035."
@@ -1201,7 +1207,8 @@
       "references": [
         "assets/kjernefortelling.md",
         "assets/presentasjonsdreiebok.md",
-        "references/06-grenseoverskridende-tilgang.md"
+        "references/06-grenseoverskridende-tilgang.md",
+        "references/14-norge-dagens-ordning.md"
       ],
       "note": "Gjelder ikke i Norge før EØS-innlemmelse og norsk gjennomføring."
     },
@@ -1406,7 +1413,7 @@
     },
     {
       "id": "EU-PERS-006",
-      "text": "Krav til SPE skal fastsettes i gjennomføringsrettsakter innen 26.3.2027. Per 21.12.2026 finnes bare et utkast fra 23.11.2026, med innspillsfrist 21.12.2026 og planlagt vedtak 1. kvartal 2027. Utkastet krever en egen instans per datatillatelse og et mottaksområde (staging environment) der HDAB kontrollerer og klargjør data før de lastes inn. Ifølge utkastet anvendes reglene fra 26.3.2029.",
+      "text": "Krav til SPE skal fastsettes i gjennomføringsrettsakter innen 26.3.2027. Per 22.12.2026 finnes bare et utkast fra 23.11.2026. Høringen ble avsluttet 21.12.2026, og vedtak er planlagt til 1. kvartal 2027. Utkastet krever en egen instans per datatillatelse og et mottaksområde (staging environment) der HDAB kontrollerer og klargjør data før de lastes inn. Ifølge utkastet anvendes reglene fra 26.3.2029.",
       "scope": "EU",
       "decisionStatus": "Forslag",
       "implementationStatus": null,
@@ -1429,11 +1436,11 @@
       "decisionMaker": "Europakommisjonen",
       "decisionDate": null,
       "effectiveFrom": null,
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "references": [
         "references/09-personvern-ansvar-og-sikre-miljoer.md"
       ],
-      "note": null
+      "note": "Samme rettsaktstatus som EU-AKT-207."
     },
     {
       "id": "EU-PERS-007",
@@ -1590,7 +1597,7 @@
     },
     {
       "id": "EU-INFRA-203",
-      "text": "Etter utkastet til gjennomføringsforordning om HealthData@EU skal sentralplattformen bare sende inn, rute og utveksle informasjon, ikke vurdere søknader eller fatte vedtak.",
+      "text": "Etter utkastet til gjennomføringsforordning om HealthData@EU skal sentralplattformens funksjoner for utveksling, ruting og innsending av søknader (art. 4 nr. 1 bokstav a og b) ikke omfatte vurdering av søknader eller vedtak. Plattformen har også andre oppgaver, blant annet EU-katalogen, håndhevingsverktøyet og tilgangsstyring (bokstav c-f).",
       "scope": "EU",
       "decisionStatus": "Forslag",
       "implementationStatus": null,
@@ -1599,7 +1606,7 @@
       "sources": [
         {
           "id": "UTK-HDEU",
-          "loc": "art. 4 nr. 2, s. 8"
+          "loc": "art. 4 nr. 1 og 2, s. 8"
         }
       ],
       "decisionMaker": "Europakommisjonen",
@@ -1638,6 +1645,7 @@
       "effectiveFrom": null,
       "asOf": "2026-12-21",
       "references": [
+        "assets/kjernefortelling.md",
         "references/06-grenseoverskridende-tilgang.md",
         "references/07-healthdata-eu-infrastruktur.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
@@ -1671,7 +1679,7 @@
         "references/07-healthdata-eu-infrastruktur.md",
         "references/19-arkitektur-diagrammer-og-formidling.md"
       ],
-      "note": "At SPE er utenfor omfanget, står ordrett i R9-147. At ingen helsedata går gjennom, er slutning fra meldingslisten. Art. 75 nr. 9 og 68 nr. 8 gir likevel adgang til SPE hos Kommisjonen."
+      "note": "Beskriver utgivelsen, ikke en rettsregel. At SPE er utenfor omfanget, står ordrett i R9-147. At ingen helsedata går gjennom, er slutning fra meldingslisten. Art. 75 nr. 9 og 68 nr. 8 gir likevel adgang til SPE hos Kommisjonen."
     },
     {
       "id": "EU-INFRA-206",
@@ -2026,11 +2034,11 @@
     },
     {
       "id": "EU-AKT-207",
-      "text": "Kommisjonens utkast til gjennomføringsforordning om krav til sikre behandlingsmiljøer etter art. 73 nr. 5, Ares(2026)10903532, er på høring 23.11.2026-21.12.2026.",
+      "text": "Kommisjonens utkast til gjennomføringsforordning om krav til sikre behandlingsmiljøer etter art. 73 nr. 5, Ares(2026)10903532, var på høring 23.11.2026-21.12.2026 og er ikke vedtatt.",
       "scope": "EU",
       "decisionStatus": "Forslag",
       "implementationStatus": null,
-      "actStatus": "På høring",
+      "actStatus": "Utkast",
       "evidence": "Kilde",
       "sources": [
         {
@@ -2045,12 +2053,12 @@
       "decisionMaker": "Europakommisjonen",
       "decisionDate": null,
       "effectiveFrom": null,
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "references": [
         "references/08-eu-styring-og-rettsakter.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Høringen lukkes 21.12.2026 kl. 23.59. Innholdet eies av 09-personvern-ansvar-og-sikre-miljoer.md."
+      "note": "Høringen var åpen til 21.12.2026 kl. 23.59 og sto som avsluttet 22.12.2026. Innholdet eies av 09-personvern-ansvar-og-sikre-miljoer.md."
     },
     {
       "id": "EU-AKT-208",
@@ -2146,12 +2154,12 @@
       "scope": "EU",
       "decisionStatus": "Besluttet",
       "implementationStatus": null,
-      "actStatus": "Anvendelig",
+      "actStatus": "I kraft",
       "evidence": "Kilde",
       "sources": [
         {
           "id": "EHDS",
-          "loc": "art. 92 nr. 1, 2 og 7"
+          "loc": "art. 92 nr. 1, 2 og 7; art. 105 andre ledd"
         },
         {
           "id": "GJF-2026-771",
@@ -2160,12 +2168,12 @@
       ],
       "decisionMaker": "Europaparlamentet og Rådet",
       "decisionDate": "2025-02-11",
-      "effectiveFrom": "2026-04-28",
+      "effectiveFrom": "2027-03-26",
       "asOf": "2026-12-21",
       "references": [
         "references/08-eu-styring-og-rettsakter.md"
       ],
-      "note": "Etter 2026/771 art. 6 nr. 2 regnes to tredels flertall av medlemslandene som er til stede. Eget nettsted for styret er ikke funnet per 21.12.2026."
+      "note": "Styret opprettes ved art. 92 nr. 1, som anvendes fra 26.3.2027 (art. 105 andre ledd). (EU) 2026/771 gir nærmere regler om etablering og drift og trådte i kraft 28.4.2026 (EU-AKT-201). Etter 2026/771 art. 6 nr. 2 regnes to tredels flertall av medlemslandene som er til stede, og Kommisjonens representant har ikke stemmerett. At styret er i drift, er ikke bekreftet: eget nettsted er ikke funnet per 21.12.2026."
     },
     {
       "id": "EU-STYR-202",
@@ -2196,7 +2204,7 @@
     },
     {
       "id": "EU-STYR-203",
-      "text": "Kommisjonen kan vedta delegerte rettsakter etter art. 14 nr. 2, 49 nr. 4 og 78 nr. 5. Fullmakten gjelder på ubestemt tid fra 25.3.2025, og rettsakten trer i kraft bare uten innsigelse fra Europaparlamentet eller Rådet innen tre måneder (kan forlenges med tre).",
+      "text": "Kommisjonen kan vedta delegerte rettsakter etter art. 14 nr. 2, 49 nr. 4 og 78 nr. 5. Fullmakten gjelder på ubestemt tid fra 25.3.2025, og rettsakten trer i kraft bare uten innsigelse fra Europaparlamentet eller Rådet innen tre måneder, eller tidligere når begge har meldt at de ikke vil gjøre innsigelse. Fristen forlenges med tre måneder på initiativ fra ett av organene.",
       "scope": "EU",
       "decisionStatus": "Besluttet",
       "implementationStatus": null,
@@ -2283,7 +2291,7 @@
         "references/13-norge-rettslig-status-og-lovarbeid.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": null
+      "note": "Datoen 8.6.2026 er dokumentdatoen i kilderegisteret. Høringsbrevet (HB) er ikke lest. Et tomt søk i sakslisten utelukker ikke andre forberedelser."
     },
     {
       "id": "NO-LOV-003",
@@ -2351,7 +2359,7 @@
     },
     {
       "id": "NO-DAG-001",
-      "text": "Helsedataservice i FHI avgjør søknader om tilgjengeliggjøring for 11 sentrale helseregistre i forskriften om nasjonal løsning (vedtaksmyndighet siden 15.3.2023). Befolkningsbaserte helseundersøkelser som FHI er dataansvarlig for, tas inn fra 1.1.2027.",
+      "text": "Helsedataservice i FHI avgjør søknader om tilgjengeliggjøring for 11 sentrale helseregistre i forskriften om nasjonal løsning (vedtaksmyndighet siden 15.3.2023).",
       "scope": "Norge",
       "decisionStatus": "Gjeldende",
       "implementationStatus": "I bruk",
@@ -2365,23 +2373,18 @@
         {
           "id": "HD-VEDTAK",
           "loc": "«Vedtaksmyndighet hos Helsedataservice fra 15. mars»"
-        },
-        {
-          "id": "FOR-2026-2261",
-          "loc": "vedlegg bokstav l"
         }
       ],
-      "decisionMaker": "Helse- og omsorgsdepartementet (forskriften); Folkehelseinstituttet (endringsforskriften)",
-      "decisionDate": "2026-11-03",
-      "effectiveFrom": "2027-01-01",
+      "decisionMaker": "Helse- og omsorgsdepartementet (forskriften)",
+      "decisionDate": null,
+      "effectiveFrom": "2023-03-15",
       "asOf": "2026-12-21",
       "references": [
         "assets/kjernefortelling.md",
-        "assets/presentasjonsdreiebok.md",
         "references/14-norge-dagens-ordning.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Endringsforskriften FOR-2026-11-03-2261 er besluttet og gjelder fra 1.1.2027. decisionDate og effectiveFrom gjelder endringsforskriften."
+      "note": "Utvidelsen fra 1.1.2027 står i NO-DAG-008."
     },
     {
       "id": "NO-DAG-002",
@@ -2469,7 +2472,7 @@
     },
     {
       "id": "NO-DAG-005",
-      "text": "Helseregisterloven § 19 f gir en frist på 30 virkedager, eller 60 virkedager ved sammenstilling av flere registre. Departementet skriver at fristen i praksis brytes.",
+      "text": "Helseregisterloven § 19 f gir en frist på 30 virkedager for å gjøre opplysningene tilgjengelige, eller 60 virkedager ved sammenstilling av flere registre. Fristen kan utsettes ved særlige forhold, med foreløpig svar til søkeren. Departementet skriver at fristen i praksis brytes.",
       "scope": "Norge",
       "decisionStatus": "Gjeldende",
       "implementationStatus": null,
@@ -2520,7 +2523,62 @@
         "references/14-norge-dagens-ordning.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Kunngjort på FHIs prisside (11.11.2026). Prop. 1 S begrunner økte gebyrinntekter med høyere timepris. Selve prisvedtaket er ikke lest."
+      "note": "Kunngjort på FHIs prisside (11.11.2026). Prop. 1 S begrunner økte gebyrinntekter med høyere timepris. Selve prisvedtaket er ikke lest. Prisen gjelder timer ført fra 1.1.2027, også i eldre saker."
+    },
+    {
+      "id": "NO-DAG-007",
+      "text": "helsedata.no er i bruk som søknadsportal i dagens nasjonale ordning. FHI overtok drift og vedlikehold ved den tekniske omleggingen 16.11.2026.",
+      "scope": "Norge",
+      "decisionStatus": "Gjeldende",
+      "implementationStatus": "I bruk",
+      "actStatus": null,
+      "evidence": "Kilde",
+      "sources": [
+        {
+          "id": "FHI-SOK",
+          "loc": "«Søk om data»"
+        },
+        {
+          "id": "HD-OMLEGGING",
+          "loc": "«Endringer på helsedata.no etter teknisk omlegging»"
+        }
+      ],
+      "decisionMaker": "Folkehelseinstituttet",
+      "decisionDate": null,
+      "effectiveFrom": "2026-11-16",
+      "asOf": "2026-12-21",
+      "references": [
+        "assets/presentasjonsdreiebok.md",
+        "references/14-norge-dagens-ordning.md",
+        "references/16-norge-malbilde-losninger-og-ansvar.md",
+        "references/18-apne-sporsmal-og-beslutninger.md",
+        "references/19-arkitektur-diagrammer-og-formidling.md"
+      ],
+      "note": "Den foreslåtte rollen som portal også for EHDS står i NO-LOS-001."
+    },
+    {
+      "id": "NO-DAG-008",
+      "text": "Befolkningsbaserte helseundersøkelser som FHI er dataansvarlig for, tas inn i den nasjonale løsningen fra 1.1.2027.",
+      "scope": "Norge",
+      "decisionStatus": "Besluttet",
+      "implementationStatus": null,
+      "actStatus": null,
+      "evidence": "Kilde",
+      "sources": [
+        {
+          "id": "FOR-2026-2261",
+          "loc": "vedlegg bokstav l"
+        }
+      ],
+      "decisionMaker": "Folkehelseinstituttet",
+      "decisionDate": "2026-11-03",
+      "effectiveFrom": "2027-01-01",
+      "asOf": "2026-12-21",
+      "references": [
+        "references/14-norge-dagens-ordning.md",
+        "references/18-apne-sporsmal-og-beslutninger.md"
+      ],
+      "note": "Blir Gjeldende når ikrafttredelsen er bekreftet."
     },
     {
       "id": "NO-SPOR-001",
@@ -2552,11 +2610,11 @@
         "assets/kjernefortelling.md",
         "references/15-norge-spor-kanaler-og-likebehandling.md"
       ],
-      "note": null
+      "note": "Departementets begrunnelse viser til EHDS art. 1 nr. 3 og 8. Art. 1 nr. 3 gjelder andre EU-rettsakter. Rekkevidden for nasjonale ordninger er et åpent spørsmål (EU-LOV-003)."
     },
     {
       "id": "NO-SPOR-002",
-      "text": "Det er ikke avklart om kanalen der søknaden sendes inn (helsedata.no eller HealthData@EU), avgjør hvilket regelsett søknaden behandles etter. Begge lesninger har offentlig støtte.",
+      "text": "Det er ikke avklart om kanalen der søknaden sendes inn (helsedata.no eller HealthData@EU), avgjør hvilket regelsett søknaden behandles etter. Begge lesningene er tolkninger: kildene beskriver portaler, søknadsflyt og videresending, men ikke hvordan regelsettet velges.",
       "scope": "Norge",
       "decisionStatus": "Åpent",
       "implementationStatus": null,
@@ -2659,7 +2717,7 @@
     },
     {
       "id": "NO-SPOR-005",
-      "text": "Departementet foreslår at fristen i helseregisterloven § 19 f blir tre måneder fra fullstendig søknad, med mulighet for å utsette med ytterligere tre måneder, og at det kan gis kortere frister for offentlige myndigheter og EU-organer.",
+      "text": "Departementet foreslår at fristen i helseregisterloven § 19 f for å gjøre opplysningene tilgjengelige blir tre måneder fra fullstendig søknad, med mulighet for å utsette med ytterligere tre måneder, og at det kan gis kortere frister for offentlige myndigheter og EU-organer.",
       "scope": "Norge",
       "decisionStatus": "Forslag",
       "implementationStatus": null,
@@ -2682,7 +2740,7 @@
       "references": [
         "references/15-norge-spor-kanaler-og-likebehandling.md"
       ],
-      "note": null
+      "note": "Fristen i forordningen art. 68 nr. 4 gjelder vedtaket. Levering av data kommer i tillegg (art. 60 nr. 2 og 68 nr. 7)."
     },
     {
       "id": "NO-ORG-001",
@@ -2724,7 +2782,7 @@
     },
     {
       "id": "NO-ORG-002",
-      "text": "FHI er tiltenkt og foreslått som nasjonalt kontaktpunkt for sekundærbruk (HealthData@EU), men er ikke formelt utpekt.",
+      "text": "FHI er tiltenkt og foreslått som nasjonalt kontaktpunkt for sekundærbruk (HealthData@EU). En formell utpeking er ikke funnet per 21.12.2026.",
       "scope": "Norge",
       "decisionStatus": "Forslag",
       "implementationStatus": null,
@@ -2822,7 +2880,7 @@
     },
     {
       "id": "NO-ORG-005",
-      "text": "Antallet helsedatatilgangsorganer i Norge er ikke avklart. FHIs plan forutsetter at minst ett tilgangsorgan og et nasjonalt kontaktpunkt meldes til EU innen 26.3.2027.",
+      "text": "Antallet helsedatatilgangsorganer i Norge er ikke avklart. FHIs presentasjon sier at land som er omfattet av EHDS, må melde minst ett tilgangsorgan og et nasjonalt kontaktpunkt innen 26.3.2027.",
       "scope": "Norge",
       "decisionStatus": "Åpent",
       "implementationStatus": null,
@@ -2856,7 +2914,7 @@
         "references/18-apne-sporsmal-og-beslutninger.md",
         "references/19-arkitektur-diagrammer-og-formidling.md"
       ],
-      "note": "EU-fristen binder Norge rettslig først etter EØS-innlemmelse (Tolkning)."
+      "note": "Tolkning: EU-fristen binder Norge rettslig først etter EØS-innlemmelse. At Norge vil melde uansett EØS-status, er ikke dokumentert."
     },
     {
       "id": "NO-ORG-006",
@@ -2915,17 +2973,13 @@
     },
     {
       "id": "NO-LOS-001",
-      "text": "helsedata.no er i bruk som søknadsportal og ble driftet av FHI fra den tekniske omleggingen 16.11.2026. Departementet foreslår at helsedata.no videreutvikles og driftes som nasjonal portal for fellesløsninger, også for EHDS.",
+      "text": "Departementet foreslår at helsedata.no videreutvikles og driftes som nasjonal portal for fellesløsninger, også for EHDS.",
       "scope": "Norge",
       "decisionStatus": "Forslag",
-      "implementationStatus": "I bruk",
+      "implementationStatus": "Må etableres",
       "actStatus": null,
       "evidence": "Kilde",
       "sources": [
-        {
-          "id": "HD-OMLEGGING",
-          "loc": "«Endringer på helsedata.no etter teknisk omlegging»"
-        },
         {
           "id": "HN",
           "loc": "pkt. 2.3.2.3, s. 17"
@@ -2941,17 +2995,16 @@
       "asOf": "2026-12-21",
       "references": [
         "references/16-norge-malbilde-losninger-og-ansvar.md",
-        "references/18-apne-sporsmal-og-beslutninger.md",
         "references/19-arkitektur-diagrammer-og-formidling.md"
       ],
-      "note": "Beslutningsstatus gjelder videreutviklingen for EHDS. Portalen er Gjeldende for dagens ordning. EHDS-funksjonene må etableres."
+      "note": "Portalen i dagens ordning står i NO-DAG-007. Implementasjonsstatus gjelder EHDS-funksjonene."
     },
     {
       "id": "NO-LOS-002",
       "text": "FHI har besluttet å utvikle et nytt samhandlings- og saksbehandlingssystem, Nye Søksak. Leveranse 1 skal erstatte dagens system, og leveranse 2 skal dekke EHDS-kravene.",
       "scope": "Norge",
       "decisionStatus": "Besluttet",
-      "implementationStatus": "Under utvikling",
+      "implementationStatus": "Må etableres",
       "actStatus": null,
       "evidence": "Kilde",
       "sources": [
@@ -2973,11 +3026,11 @@
         "references/16-norge-malbilde-losninger-og-ansvar.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "FHIs oversikt fra oktober 2026 viser fasen Planlegging. Det er ikke avklart om andre tilgangsorganer og dataholdere skal bruke systemet."
+      "note": "Tolkning av implementasjonsstatusen: FHIs oversikt fra oktober 2026 viser fasen Planlegging, og påbegynt utvikling er ikke dokumentert. Det er ikke avklart om andre tilgangsorganer og dataholdere skal bruke systemet."
     },
     {
       "id": "NO-LOS-003",
-      "text": "Munin er forvaltningssystemet for den nasjonale metadatakatalogen og leverer metadata til utforskerne på helsedata.no fra 16.11.2026. Dataholdere som omfattes av EHDS, skal levere metadata etter HealthDCAT-AP, og katalogen skal kobles til EUs metadatainfrastruktur.",
+      "text": "Munin er forvaltningssystemet for den nasjonale metadatakatalogen og leverer metadata til utforskerne på helsedata.no fra 16.11.2026.",
       "scope": "Norge",
       "decisionStatus": "Gjeldende",
       "implementationStatus": "I bruk",
@@ -2995,20 +3048,16 @@
         {
           "id": "HD-OMLEGGING",
           "loc": "«Ny løsning for å utforske datakilder og variabler»"
-        },
-        {
-          "id": "HDIR-VEIKART-FHI",
-          "loc": "«Metadata-tjenester, videreutvikling»"
         }
       ],
       "decisionMaker": "Folkehelseinstituttet",
       "decisionDate": null,
-      "effectiveFrom": null,
+      "effectiveFrom": "2026-11-16",
       "asOf": "2026-12-21",
       "references": [
         "references/16-norge-malbilde-losninger-og-ansvar.md"
       ],
-      "note": "Koblingen til HealthData@EU er en plan (fase Utvikling og begrenset utprøving til 26.3.2029)."
+      "note": "Koblingen til EUs metadatainfrastruktur står i NO-LOS-008."
     },
     {
       "id": "NO-LOS-004",
@@ -3077,11 +3126,11 @@
         "references/16-norge-malbilde-losninger-og-ansvar.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": null
+      "note": "Ansvaret for tjenesten er ikke fastsatt. Notatet sier at investering og drift vil gi FHI kostnader."
     },
     {
       "id": "NO-LOS-006",
-      "text": "NORTRE er en forutsetning i FHIs planlegging for sikre behandlingsmiljøer fra 2029, og departementet mener NORTRE kan få en sentral rolle. Ingen offentlig kilde fastsetter hvem som har driftsansvaret for SPE etter EHDS.",
+      "text": "NORTRE er en forutsetning i FHIs planlegging for sikre behandlingsmiljøer fra 2029, og departementet mener NORTRE kan få en sentral rolle. Hvem som har driftsansvaret for SPE etter EHDS, er ikke dokumentert i de kontrollerte kildene per 21.12.2026.",
       "scope": "Norge",
       "decisionStatus": "Forslag",
       "implementationStatus": "Under utvikling",
@@ -3145,6 +3194,33 @@
         "references/19-arkitektur-diagrammer-og-formidling.md"
       ],
       "note": "Fase Idé i oktober 2026."
+    },
+    {
+      "id": "NO-LOS-008",
+      "text": "Munin skal etter planen kobles til EUs metadatainfrastruktur, og dataholdere som omfattes av EHDS, skal levere metadata etter HealthDCAT-AP.",
+      "scope": "Norge",
+      "decisionStatus": "Plan",
+      "implementationStatus": "Under utvikling",
+      "actStatus": null,
+      "evidence": "Kilde",
+      "sources": [
+        {
+          "id": "PR-2026-10-08",
+          "loc": "sak 37/26, s. 10"
+        },
+        {
+          "id": "HDIR-VEIKART-FHI",
+          "loc": "«Metadata-tjenester, videreutvikling»"
+        }
+      ],
+      "decisionMaker": "Folkehelseinstituttet",
+      "decisionDate": null,
+      "effectiveFrom": null,
+      "asOf": "2026-12-21",
+      "references": [
+        "references/16-norge-malbilde-losninger-og-ansvar.md"
+      ],
+      "note": "Veikartet: utvikling og begrenset utprøving 1.7.2026-26.3.2029 (tentativt)."
     },
     {
       "id": "NO-INNB-001",

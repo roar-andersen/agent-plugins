@@ -7,7 +7,8 @@
     "lastSeen": "Hva kilden viste ved siste vellykkede kontroll. Sier ikke at innholdet er tatt inn i grunnlaget.",
     "lastSuccessfulCheck": "Siste dato kilden ble åpnet og lest. null betyr aldri, og kilden står for tur nå.",
     "leads": "Ledetråder: noe som bør undersøkes, men som ikke er belegg. Fjern ledetråden når den er fulgt opp, og legg funnet inn med kilde.",
-    "calendar": "Datoer der noe ventes å skje. date er ÅÅÅÅ-MM-DD, ÅÅÅÅ-MM eller null når datoen ikke er kjent. En hendelse som er passert, sjekkes og fjernes eller flyttes."
+    "calendar": "Datoer der noe ventes å skje. date er ÅÅÅÅ-MM-DD, ÅÅÅÅ-MM eller null når datoen ikke er kjent. En hendelse som er passert, sjekkes og fjernes eller flyttes. kind: frist (løper ut dagen), periode (siste dag i en planlagt periode), ikrafttredelse (gjelder fra dagen) eller hendelse. Frister og perioder regnes som passert først dagen etter.",
+    "known": "Det sjekk-eu og sjekk-stortinget sammenligner med. plannedPeriod føres for utkastene om sekundærbruk og hentes fra detaljoppslaget. Høringer om primærbruk følges i status, men får bare kalenderrad når de berører sekundærbruk."
   },
   "sources": [
     {
@@ -40,7 +41,7 @@
       ],
       "entry": "https://publications.europa.eu/webapi/rdf/sparql",
       "method": "cellar-sparql",
-      "lookFor": "Nye rettsakter som bygger på 32025R0327. Særlig sekundærbruk: hjemlene i art. 62 nr. 6, 63 nr. 7, 70, 73 nr. 5, 74 nr. 3, 75 nr. 5, 12 og 13, 77 nr. 4, 78 nr. 5 og 6, 80 og 92 nr. 11. Les tittel, hjemmel, ikrafttredelse og anvendelse.",
+      "lookFor": "Nye rettsakter som bygger på 32025R0327. Særlig sekundærbruk: hjemlene i art. 62 nr. 6, 63 nr. 7, 70, 73 nr. 5, 74 nr. 3, 75 nr. 5, 12 og 13, 77 nr. 4, 78 nr. 5 og 6, 80, 91 nr. 2 og 92 nr. 11. Les tittel, hjemmel, ikrafttredelse og anvendelse. Rettsakter etter art. 91 nr. 2 (gjensidighet med tredjeland) kan også oppheves: følg Kommisjonens offentlige liste.",
       "cadenceDays": 7,
       "lastSeen": "Fire gjennomføringsforordninger: 2026/771 (styret), 2026/2083 (MyHealth@EU), 2026/2098 (minimumsmetadata), 2026/2099 (identifikasjon).",
       "lastSuccessfulCheck": "2026-12-21"
@@ -61,8 +62,8 @@
       "method": "hys-api",
       "lookFor": "Nye EHDS-initiativer, nye utkast, høringsfrister, endret status. Les nye utkast om sekundærbruk. Initiativets og dokumentets Ares-nummer kan være ulike. For enkeltinitiativer: https://ec.europa.eu/info/law/better-regulation/brpapi/groupInitiatives/<id> (for eksempel 16155 HealthData@EU, 16712 maler, 17192 SPE). Se etter publikasjoner av typen REG_IMPL (vedtatt rettsakt) og endret plannedPeriod.",
       "cadenceDays": 7,
-      "lastSeen": "14 EHDS-initiativer. Åpne høringer om sekundærbruk: SPE (17192, frist 21.12.2026) og kvalitets- og nyttemerke (18853, frist 4.1.2027). Lukket: HealthData@EU (16155), maler (16712), datasettbeskrivelser (15673), styret (14992).",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSeen": "14 EHDS-initiativer. Åpne høringer: kvalitets- og nyttemerket (18853, frist 4.1.2027) og programvarekomponenter (18579, primærbruk, frist 20.1.2027). SPE (17192) og EEHRxF (17512) ble lukket 21.12.2026. Ingen vedtatte rettsakter vist for utkastene om sekundærbruk.",
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "EU-4",
@@ -142,7 +143,7 @@
       "lookFor": "Innlemmelse i EØS-avtalen, EØS-komitébeslutning, tilpasningstekst, konstitusjonelle forbehold.",
       "cadenceDays": 14,
       "lastSeen": "Til vurdering i EØS/EFTA-statene. Ikke innlemmet.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "EU-9",
@@ -364,8 +365,8 @@
       "method": "web",
       "lookFor": "Nytt om nasjonal gjennomføring, høringer (https://www.helsedirektoratet.no/digitalisering-og-e-helse/det-europeiske-helsedataomradet-ehds/horinger-ehds) og rapporter om sekundærbruk.",
       "cadenceDays": 30,
-      "lastSeen": "Oversikten faglig endret 31.8.2026. Høringsfristene for art. 73 og 78 er 21.12.2026 og 4.1.2027.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSeen": "Oversikten faglig endret 31.8.2026. Omtaler norsk deltakelse i pilot, HDABs-CoP, TEHDAS2, QUANTUM og SPUHiN.",
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "FH-1",
@@ -549,7 +550,7 @@
       ],
       "entry": "https://www.datatilsynet.no/regelverk-og-verktoy/lover-og-regler/hoeringsuttalelser/",
       "method": "web",
-      "lookFor": "Uttalelser om EHDS-loven, NPR/KPR og reservasjon. Veiledning om sekundærbruk.",
+      "lookFor": "Uttalelser om EHDS-loven, NPR/KPR og reservasjon. Veiledning om sekundærbruk. Se også Det europeiske personvernrådets retningslinjer om vitenskapelig forskning, i kortversjon: https://www.edpb.europa.eu/system/files/2026-11/edpb_guidelines-at-a-glance_202601_scientific-research_en.pdf",
       "cadenceDays": 60,
       "lastSeen": null,
       "lastSuccessfulCheck": null
@@ -565,7 +566,8 @@
         "NO-5",
         "RS-2",
         "FH-1"
-      ]
+      ],
+      "kind": "hendelse"
     },
     {
       "date": null,
@@ -573,7 +575,8 @@
       "check": "NO-2",
       "sources": [
         "NO-2"
-      ]
+      ],
+      "kind": "hendelse"
     },
     {
       "date": null,
@@ -582,7 +585,8 @@
       "sources": [
         "EU-8",
         "NO-1"
-      ]
+      ],
+      "kind": "hendelse"
     },
     {
       "date": null,
@@ -591,7 +595,8 @@
       "sources": [
         "EU-2",
         "EU-4"
-      ]
+      ],
+      "kind": "hendelse"
     },
     {
       "date": null,
@@ -599,7 +604,8 @@
       "check": "EU-5",
       "sources": [
         "EU-5"
-      ]
+      ],
+      "kind": "hendelse"
     },
     {
       "date": null,
@@ -607,7 +613,8 @@
       "check": "RS-2: vedtaksteksten i sak 38/26 (NO-ORG-004)",
       "sources": [
         "RS-2"
-      ]
+      ],
+      "kind": "hendelse"
     },
     {
       "date": null,
@@ -615,15 +622,18 @@
       "check": "EU-6: hvilke land som har meldt, og hvordan",
       "sources": [
         "EU-6"
-      ]
+      ],
+      "kind": "hendelse"
     },
     {
-      "date": "2026-12-21",
-      "event": "Høringsfrist for utkastet om sikre behandlingsmiljøer (Have your say 17192)",
-      "check": "EU-3: antall innspill, nytt utkast eller vedtak",
+      "date": null,
+      "event": "Gjennomføringsrettsakt om et tredjeland som gir likeverdig tilgang (art. 91 nr. 2), eller opphevelse av en slik (art. 91 nr. 3)",
+      "check": "EU-2 og EU-6: Kommisjonens offentlige liste",
       "sources": [
-        "EU-3"
-      ]
+        "EU-2",
+        "EU-6"
+      ],
+      "kind": "hendelse"
     },
     {
       "date": "2026-12-31",
@@ -632,7 +642,8 @@
       "sources": [
         "EU-2",
         "EU-3"
-      ]
+      ],
+      "kind": "periode"
     },
     {
       "date": "2027-01",
@@ -640,7 +651,8 @@
       "check": "NO-5: nye oppdrag om EHDS, utpeking av kontaktpunkt",
       "sources": [
         "NO-5"
-      ]
+      ],
+      "kind": "hendelse"
     },
     {
       "date": "2027-01",
@@ -648,7 +660,8 @@
       "check": "FH-4: erstatt tallene for 2025",
       "sources": [
         "FH-4"
-      ]
+      ],
+      "kind": "hendelse"
     },
     {
       "date": "2027-01-01",
@@ -656,7 +669,8 @@
       "check": "NO-4: ajourført vedlegg. Sett status til Gjeldende hvis ikrafttredelsen står fast",
       "sources": [
         "NO-4"
-      ]
+      ],
+      "kind": "ikrafttredelse"
     },
     {
       "date": "2027-01-01",
@@ -664,7 +678,8 @@
       "check": "FH-6",
       "sources": [
         "FH-6"
-      ]
+      ],
+      "kind": "ikrafttredelse"
     },
     {
       "date": "2027-01-01",
@@ -672,7 +687,8 @@
       "check": "FH-5",
       "sources": [
         "FH-5"
-      ]
+      ],
+      "kind": "ikrafttredelse"
     },
     {
       "date": "2027-01-04",
@@ -680,7 +696,8 @@
       "check": "EU-3",
       "sources": [
         "EU-3"
-      ]
+      ],
+      "kind": "frist"
     },
     {
       "date": "2027-01-07",
@@ -688,7 +705,8 @@
       "check": "NO-9",
       "sources": [
         "NO-9"
-      ]
+      ],
+      "kind": "frist"
     },
     {
       "date": "2027-01-20",
@@ -696,7 +714,8 @@
       "check": "EU-3: status. Gjelder primærbruk og tas bare inn der den berører sekundærbruk",
       "sources": [
         "EU-3"
-      ]
+      ],
+      "kind": "frist"
     },
     {
       "date": "2027-03-24",
@@ -705,7 +724,8 @@
       "sources": [
         "RS-3",
         "AN-2"
-      ]
+      ],
+      "kind": "periode"
     },
     {
       "date": "2027-03-26",
@@ -715,7 +735,8 @@
         "EU-2",
         "EU-6",
         "EU-8"
-      ]
+      ],
+      "kind": "ikrafttredelse"
     },
     {
       "date": "2027-03-31",
@@ -724,7 +745,8 @@
       "sources": [
         "EU-2",
         "EU-3"
-      ]
+      ],
+      "kind": "periode"
     },
     {
       "date": "2027-05",
@@ -732,7 +754,8 @@
       "check": "NO-6",
       "sources": [
         "NO-6"
-      ]
+      ],
+      "kind": "hendelse"
     },
     {
       "date": "2027-06",
@@ -740,7 +763,8 @@
       "check": "EU-5: ny utgivelse og produksjonsstatus",
       "sources": [
         "EU-5"
-      ]
+      ],
+      "kind": "hendelse"
     },
     {
       "date": "2027-06-30",
@@ -749,7 +773,8 @@
       "sources": [
         "RS-3",
         "AN-2"
-      ]
+      ],
+      "kind": "periode"
     },
     {
       "date": "2027-10",
@@ -757,7 +782,8 @@
       "check": "NO-6: bevilgninger og omtale av EHDS",
       "sources": [
         "NO-6"
-      ]
+      ],
+      "kind": "hendelse"
     },
     {
       "date": "2029-03-26",
@@ -766,7 +792,8 @@
       "sources": [
         "EU-8",
         "NO-2"
-      ]
+      ],
+      "kind": "ikrafttredelse"
     },
     {
       "date": "2031-03-26",
@@ -774,7 +801,8 @@
       "check": "Norsk tidsplan",
       "sources": [
         "NO-2"
-      ]
+      ],
+      "kind": "ikrafttredelse"
     },
     {
       "date": "2032-03-26",
@@ -782,7 +810,8 @@
       "check": "EU-6: om retningslinjene er publisert",
       "sources": [
         "EU-6"
-      ]
+      ],
+      "kind": "hendelse"
     },
     {
       "date": "2033-03-26",
@@ -790,7 +819,8 @@
       "check": "EU-6: forslag om endrede datakategorier (art. 51) eller formål (art. 53)",
       "sources": [
         "EU-6"
-      ]
+      ],
+      "kind": "hendelse"
     },
     {
       "date": "2035-03-26",
@@ -799,7 +829,8 @@
       "sources": [
         "EU-2",
         "EU-6"
-      ]
+      ],
+      "kind": "ikrafttredelse"
     }
   ],
   "leads": [
@@ -887,7 +918,9 @@
         "EHDS fees implementing act article 62",
         "EHDS opt-out article 71 guidance",
         "EHDS delegated act data quality utility label",
-        "EHDS corrigendum 2025/327"
+        "EHDS corrigendum 2025/327",
+        "EHDS implementing act data quality and utility label",
+        "EHDS third country reciprocity article 91 implementing act"
       ],
       "sites": [
         "eur-lex.europa.eu",
@@ -1021,6 +1054,19 @@
         "fhi.no",
         "lovdata.no"
       ]
+    },
+    {
+      "topic": "Personvern og forskning",
+      "queries": [
+        "EDPB guidelines scientific research personal data",
+        "EDPB EHDS secondary use health data",
+        "Personvernrådet retningslinjer forskning",
+        "Datatilsynet sekundærbruk helsedata forskning"
+      ],
+      "sites": [
+        "edpb.europa.eu",
+        "datatilsynet.no"
+      ]
     }
   ],
   "searchRules": [
@@ -1064,18 +1110,21 @@
       },
       "16155": {
         "status": "CLOSED",
-        "feedbackEnd": "2026-09-29"
+        "feedbackEnd": "2026-09-29",
+        "plannedPeriod": "Q-2026-4"
       },
       "16712": {
         "status": "CLOSED",
-        "feedbackEnd": "2026-11-13"
+        "feedbackEnd": "2026-11-13",
+        "plannedPeriod": "Q-2026-4"
       },
       "17192": {
-        "status": "OPEN",
-        "feedbackEnd": "2026-12-21"
+        "status": "CLOSED",
+        "feedbackEnd": "2026-12-21",
+        "plannedPeriod": "Q-2027-1"
       },
       "17512": {
-        "status": "OPEN",
+        "status": "CLOSED",
         "feedbackEnd": "2026-12-21"
       },
       "17513": {
@@ -1088,7 +1137,8 @@
       },
       "18853": {
         "status": "OPEN",
-        "feedbackEnd": "2027-01-04"
+        "feedbackEnd": "2027-01-04",
+        "plannedPeriod": "Q-2027-1"
       },
       "20039": {
         "status": "DISABLED",

@@ -25,7 +25,7 @@ Søkeord: EHDS, European Health Data Space, det europeiske helsedataområdet, fo
 | Ikrafttredelse | 25.3.2025, den tjuende dagen etter publiseringen | [EHDS art. 105 første ledd; EHDS-CELLAR «RESOURCE_LEGAL_DATE_ENTRY-INTO-FORCE»] | {EU-LOV-001} |
 | Anvendelse | Hovedregel 26.3.2027, deretter trinnvis. Se Tidslinje | [EHDS art. 105] | {EU-TID-001} |
 | Rettslig grunnlag | TEUV art. 16 og 114 | [EHDS innledende henvisninger] | |
-| Virkning | Bindende i alle deler og direkte anvendelig i alle medlemsstater | [EHDS art. 105 åttende ledd] | {EU-LOV-002} |
+| Virkning | Bindende i alle deler og direkte anvendelig i alle medlemsstater | [EHDS avslutningsformelen etter art. 105] | {EU-LOV-002} |
 | EØS | Merket «Text with EEA relevance». Status for innlemmelse: se `13-norge-rettslig-status-og-lovarbeid.md` | [EHDS tittel] | |
 
 **Ikrafttredelse er 25.3.2025, ikke 26.3.2025.** Publiseringen var 5.3.2025, og den tjuende dagen etter er 25.3.2025 [EHDS art. 105 første ledd]. Publikasjonskontorets juridiske metadata oppgir 2025-03-25 som ikrafttredelsesdato, beregnet som publiseringsdato pluss 20 dager [EHDS-CELLAR «RESOURCE_LEGAL_DATE_ENTRY-INTO-FORCE»]. Forordningen bruker selv 25.3.2025 som utgangspunkt for Kommisjonens delegerte myndighet og for de årlige framdriftsrapportene [EHDS art. 97 nr. 2; EHDS art. 102 nr. 4]. Kommisjonens EHDS-side oppgir 26.3.2025 [EC-EHDS «What is the timeline for the implementation of the EHDS Regulation?»]. Rettsteksten og de juridiske metadataene går foran nettsiden.
@@ -89,7 +89,7 @@ Art. 1 bruker formuleringen «without prejudice to» (berører ikke) og «shall 
 
 - Definisjonene av blant annet personopplysninger, pseudonymisering og behandlingsansvarlig er hentet fra GDPR, og definisjonene av offentlig organ og sikkert behandlingsmiljø fra DGA [EHDS art. 2 nr. 1 bokstav a og c].
 - Tilgangsorganet avgjør søknader i samsvar med kapittel IV og DGA kapittel II [EHDS art. 57 nr. 1 bokstav a].
-- Fristen for å avgjøre en søknad om datatillatelse gjelder «by way of derogation» (som unntak) fra DGA [EHDS art. 68 nr. 4]. Se `05-soknad-tillatelse-og-foresporsel.md`.
+- Fristen for å avgjøre en søknad om datatillatelse gjelder «By way of derogation» (som unntak) fra DGA [EHDS art. 68 nr. 4]. Se `05-soknad-tillatelse-og-foresporsel.md`.
 - Er dataholderen et offentlig organ, gjelder ikke DGA art. 6 for gebyret. Uenighet om gebyr går til tvisteløsning etter Data Act art. 10 [EHDS art. 62 nr. 2 og 4]. Se `11-gebyrer-klage-og-handheving.md`.
 - Tilgangsorganer kan bistå offentlige organer som får data etter Data Act art. 14 og 15 [EHDS art. 57 nr. 3 og 4].
 - Fortalen sier at helsedataformidlingsenheter utfører andre oppgaver enn dataformidlingstjenester etter DGA [EHDS fortale 59], og at tilgangsorganenes vedtaksmyndighet utfyller DGA art. 7 nr. 2 [EHDS fortale 64].

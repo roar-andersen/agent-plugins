@@ -12,6 +12,7 @@ Søkeord: søknad om tilgang, health data access application, datatillatelse, da
 - Alle frister samlet
 - Fireukersfristen: hva kildene sier
 - Felles maler (art. 70) og utkastet
+- Norge
 - Status for sentrale påstander
 
 ## Hovedpunkter

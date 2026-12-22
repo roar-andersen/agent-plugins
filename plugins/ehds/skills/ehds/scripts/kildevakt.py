@@ -37,6 +37,9 @@ EHDS_CELEX = '32025R0327'
 SPARQL = 'https://publications.europa.eu/webapi/rdf/sparql'
 HYS_SEARCH = ('https://ec.europa.eu/info/law/better-regulation/brpapi/searchInitiatives'
               '?text=European%20Health%20Data%20Space&size=100&language=EN')
+# Detaljoppslag med planlagt vedtaksperiode (plannedPeriod) per publikasjon.
+HYS_DETAILS = 'https://ec.europa.eu/info/law/better-regulation/brpapi/groupInitiatives/{id}'
+STORTINGET_SESJONER = 'https://data.stortinget.no/eksport/sesjoner'
 STORTINGET_SAKER = 'https://data.stortinget.no/eksport/saker?sesjonid={sesjon}'
 # Nettstedene avviser ofte forespørsler uten nettleserlignende User-Agent.
 USER_AGENT = 'Mozilla/5.0 (kompatibel; ehds-kildevakt)'
@@ -44,6 +47,7 @@ USER_AGENT = 'Mozilla/5.0 (kompatibel; ehds-kildevakt)'
 TIMEOUT = 60
 # Kalenderhendelser så mange dager fram vises sammen med passerte.
 CALENDAR_HORIZON_DAYS = 30
+CALENDAR_KINDS = {'frist', 'periode', 'ikrafttredelse', 'hendelse'}
 METHODS = {'cellar-sparql', 'hys-api', 'stortinget-api', 'lovdata', 'web', 'webfetch', 'search'}
 STORTINGET_TERMS = ('helsedataområde', 'helsedataforordning', 'ehds', 'helseregisterlov', 'helsedata')
 
@@ -64,8 +68,15 @@ def calendar_start(value):
     if not value:
         return None
     if re.fullmatch(r'\d{4}-\d{2}', value):
-        return date.fromisoformat(value + '-01')
+        return parse_day(value + '-01')
     return parse_day(value)
+
+
+def day_argument(value: str) -> date:
+    day = parse_day(value)
+    if day is None:
+        raise argparse.ArgumentTypeError(f'ugyldig dato {value!r}, bruk ÅÅÅÅ-MM-DD')
+    return day
 
 
 def default_state_path() -> Path:
@@ -117,18 +128,33 @@ def due_sources(watch: dict, state: dict, today: date):
     return rows
 
 
+def pending_findings(watch: dict, state: dict):
+    """Det som er sett i lokale kontroller, men ikke ført i kildevakt.json. Vises uansett takt til det er innarbeidet."""
+    rows = []
+    for source in watch['sources']:
+        local = state.get('sources', {}).get(source['id'], {})
+        seen, checked = local.get('lastSeen'), parse_day(local.get('lastSuccessfulCheck'))
+        repo = parse_day(source.get('lastSuccessfulCheck'))
+        if seen and seen != source.get('lastSeen') and checked and (repo is None or checked >= repo):
+            rows.append({'id': source['id'], 'name': source['name'], 'seen': seen, 'checkedAt': checked.isoformat()})
+    return rows
+
+
 def calendar_items(watch: dict, today: date):
+    """Gir (passert, i dag, kommer, ukjent). Frister og perioder løper ut dagen og er passert først dagen etter."""
     horizon = today + timedelta(days=CALENDAR_HORIZON_DAYS)
-    passed, coming, unknown = [], [], []
+    passed, due_today, coming, unknown = [], [], [], []
     for item in watch.get('calendar', []):
         start = calendar_start(item.get('date'))
         if start is None:
             unknown.append(item)
+        elif start == today and item.get('kind') in ('frist', 'periode'):
+            due_today.append(item)
         elif start <= today:
             passed.append(item)
         elif start <= horizon:
             coming.append(item)
-    return passed, coming, unknown
+    return passed, due_today, coming, unknown
 
 
 def knowledge_age(today: date):
@@ -147,9 +173,10 @@ def command_status(args) -> int:
     watch = read_json(WATCH_FILE)
     state_path = Path(args.tilstand) if args.tilstand else default_state_path()
     state = load_state(state_path)
-    today = parse_day(args.idag) or date.today()
+    today = args.idag or date.today()
+    pending = pending_findings(watch, state)
     due = due_sources(watch, state, today)
-    passed, coming, unknown = calendar_items(watch, today)
+    passed, due_today, coming, unknown = calendar_items(watch, today)
     age = knowledge_age(today)
     if args.json:
         print(json.dumps({
@@ -158,7 +185,8 @@ def command_status(args) -> int:
             'dueSources': [{'id': s['id'], 'name': s['name'], 'entry': s['entry'], 'method': s['method'],
                             'lookFor': s['lookFor'], 'lastSuccessfulCheck': last.isoformat() if last else None,
                             'dueSince': due.isoformat() if due else None} for s, last, due, _ in due],
-            'calendarPassed': passed, 'calendarComing': coming, 'calendarUnknown': unknown,
+            'pendingFindings': pending,
+            'calendarPassed': passed, 'calendarToday': due_today, 'calendarComing': coming, 'calendarUnknown': unknown,
             'leads': watch.get('leads', []),
         }, ensure_ascii=False, indent=2))
         return 0
@@ -175,15 +203,23 @@ def command_status(args) -> int:
         print(f"  {source['id']:<6} [{source['method']}] {source['name']} ({when}{failed})")
         print(f"         {source['entry']}")
         print(f"         Se etter: {source['lookFor']}")
-    print(f'\nKalender, passert (sjekk utfallet): {len(passed)}')
+    print(f'\nSett lokalt, ikke ført i kildevakt.json: {len(pending)}')
+    for row in pending:
+        print(f"  {row['id']} ({row['checkedAt']}): {row['seen']}")
+    print(f'\nKalender, i dag (løper ut dagen, sjekk utfallet i morgen): {len(due_today)}')
+    for item in due_today:
+        print(f"  {item['date']}: {item['event']} -> {item['check']}")
+    print(f'Kalender, passert (sjekk utfallet): {len(passed)}')
     for item in passed:
-        print(f"  {item['date']}: {item['event']} → {item['check']}")
+        print(f"  {item['date']}: {item['event']} -> {item['check']}")
     print(f'Kalender, neste {CALENDAR_HORIZON_DAYS} dager: {len(coming)}')
     for item in coming:
-        print(f"  {item['date']}: {item['event']}")
+        days = (calendar_start(item['date']) - today).days
+        warning = 'FRIST ' if item.get('kind') == 'frist' else ''
+        print(f"  {warning}{item['date']} (om {days} dager): {item['event']}")
     print(f'Kalender, ukjent dato (sjekk hver gang): {len(unknown)}')
     for item in unknown:
-        print(f"  {item['event']} → {item['check']}")
+        print(f"  {item['event']} -> {item['check']}")
     leads = watch.get('leads', [])
     print(f'\nÅpne ledetråder: {len(leads)}')
     for lead in leads:
@@ -220,15 +256,28 @@ def eu_acts():
 
 
 def hys_initiatives():
+    """Gir (initiativer, full dekning). Dekningen er ufullstendig når svaret er avkortet."""
     data = json.loads(fetch(HYS_SEARCH, 'application/json'))
     result = {}
-    for item in data['initiativeResultDtoPage']['content']:
+    page = data['initiativeResultDtoPage']
+    for item in page['content']:
         statuses = item.get('currentStatuses') or [{}]
+        # Et initiativ kan ha flere publikasjoner. En åpen høring går foran.
+        status = next((s for s in statuses if s.get('receivingFeedbackStatus') == 'OPEN'), statuses[0])
         key = str(item['id']).split('.')[0]
         result[key] = {'title': ' '.join((item.get('shortTitle') or '').split()),
-                       'status': statuses[0].get('receivingFeedbackStatus'),
-                       'feedbackEnd': (statuses[0].get('feedbackEndDate') or '')[:10].replace('/', '-') or None}
-    return result
+                       'status': status.get('receivingFeedbackStatus'),
+                       'feedbackEnd': (status.get('feedbackEndDate') or '')[:10].replace('/', '-') or None}
+    complete = page.get('last', True) and page.get('totalElements', len(result)) <= len(result)
+    return result, complete
+
+
+def hys_planned_period(initiative: str):
+    data = json.loads(fetch(HYS_DETAILS.format(id=initiative), 'application/json'))
+    return next((p['plannedPeriod'] for p in reversed(data.get('publications', [])) if p.get('plannedPeriod')), None)
+
+
+FETCH_ERRORS = (urllib.error.URLError, TimeoutError, KeyError, TypeError, json.JSONDecodeError)
 
 
 def command_sjekk_eu(args) -> int:
@@ -240,18 +289,33 @@ def command_sjekk_eu(args) -> int:
         known_acts = set(known.get('eurlexBasedOn', [])) | set(known.get('eurlexCorrigenda', []))
         report['eurLex'] = {'total': len(acts), 'new': [a for c, a in acts.items() if c not in known_acts],
                             'missing': sorted(known_acts - set(acts))}
-    except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError) as error:
+    except FETCH_ERRORS as error:
         report['errors'].append(f'Cellar SPARQL: {error}')
     try:
-        initiatives = hys_initiatives()
+        initiatives, complete = hys_initiatives()
         known_hys = known.get('hysInitiatives', {})
         new = {k: v for k, v in initiatives.items() if k not in known_hys}
         changed = {k: {'før': known_hys[k], 'nå': v} for k, v in initiatives.items()
                    if k in known_hys and (known_hys[k].get('status'), known_hys[k].get('feedbackEnd'))
                    != (v['status'], v['feedbackEnd'])}
         report['haveYourSay'] = {'total': len(initiatives), 'new': new, 'changed': changed,
+                                 'missing': sorted(set(known_hys) - set(initiatives)), 'periodChanged': {},
                                  'open': {k: v for k, v in initiatives.items() if v['status'] == 'OPEN'}}
-    except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError) as error:
+        if not initiatives:
+            report['errors'].append('Have your say: tomt svar. Ingen initiativer er kontrollert')
+        elif not complete:
+            report['errors'].append(f'Have your say: avkortet svar, bare {len(initiatives)} initiativer er kontrollert')
+        for key, item in known_hys.items():
+            if 'plannedPeriod' not in item or key not in initiatives:
+                continue
+            try:
+                period = hys_planned_period(key)
+            except FETCH_ERRORS as error:
+                report['errors'].append(f'Have your say {key}, planlagt periode: {error}')
+                continue
+            if period != item['plannedPeriod']:
+                report['haveYourSay']['periodChanged'][key] = {'før': item['plannedPeriod'], 'nå': period}
+    except FETCH_ERRORS as error:
         report['errors'].append(f'Have your say: {error}')
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
@@ -271,11 +335,16 @@ def command_sjekk_eu(args) -> int:
             for key, item in h['new'].items():
                 print(f"  NY: {key} {item['title']} ({item['status']}, frist {item['feedbackEnd']})")
             for key, item in h['changed'].items():
-                print(f"  ENDRET: {key} {item['nå']['title']}: {item['før'].get('status')} → {item['nå']['status']}, "
-                      f"frist {item['før'].get('feedbackEnd')} → {item['nå']['feedbackEnd']}")
+                print(f"  ENDRET: {key} {item['nå']['title']}: {item['før'].get('status')} -> {item['nå']['status']}, "
+                      f"frist {item['før'].get('feedbackEnd')} -> {item['nå']['feedbackEnd']}")
+            for key, item in h['periodChanged'].items():
+                print(f"  ENDRET PLAN: {key}: {item['før']} -> {item['nå']}")
+            for key in h['missing']:
+                print(f'  Kjent, men ikke i svaret: {key}')
             for key, item in h['open'].items():
                 print(f"  ÅPEN HØRING: {key} {item['title']} (frist {item['feedbackEnd']})")
-            if not h['new'] and not h['changed']:
+            hys_ok = not any(e.startswith('Have your say') for e in report['errors'])
+            if hys_ok and not any(h[k] for k in ('new', 'changed', 'missing', 'periodChanged')):
                 print('  Ingen nye eller endrede.')
         for error in report['errors']:
             print(f'IKKE SJEKKET – {error}')
@@ -292,16 +361,30 @@ def stortinget_saker(sesjon: str):
         yield fields
 
 
+def current_session() -> str:
+    root = ET.fromstring(fetch(STORTINGET_SESJONER, 'application/xml'))
+    namespace = root.tag.split('}')[0] + '}' if root.tag.startswith('{') else ''
+    session = root.findtext(f'{namespace}innevaerende_sesjon/{namespace}id')
+    if not session:
+        raise ValueError('fant ikke inneværende sesjon i sesjonslisten')
+    return session
+
+
 def command_sjekk_stortinget(args) -> int:
     watch = read_json(WATCH_FILE)
     known = set(watch.get('known', {}).get('stortingetSaker', []))
     try:
-        hits = []
-        for sak in stortinget_saker(args.sesjon):
+        sesjon = args.sesjon or current_session()
+        hits, total = [], 0
+        for sak in stortinget_saker(sesjon):
+            total += 1
             text = ' '.join([sak.get('tittel', ''), sak.get('korttittel', '')]).lower()
-            if any(term in text for term in STORTINGET_TERMS):
+            # Kjente saker følges etter ID, også når tittelen ikke har søkeordene.
+            if sak.get('id') in known or any(term in text for term in STORTINGET_TERMS):
                 hits.append(sak)
-    except (urllib.error.URLError, TimeoutError, ET.ParseError) as error:
+        if not total:
+            raise ValueError(f'tom saksliste for {sesjon}')
+    except (urllib.error.URLError, TimeoutError, ET.ParseError, ValueError) as error:
         print(f'IKKE SJEKKET – Stortingets åpne data: {error}')
         return 1
     if args.json:
@@ -309,7 +392,11 @@ def command_sjekk_stortinget(args) -> int:
                            'type': s.get('type'), 'kjent': s.get('id') in known} for s in hits],
                          ensure_ascii=False, indent=2))
         return 0
-    print(f'Stortinget {args.sesjon}: {len(hits)} saker med {", ".join(STORTINGET_TERMS)} i tittelen.')
+    missing = sorted(known - {s.get('id') for s in hits})
+    print(f'Stortinget {sesjon}: {len(hits)} av {total} saker er kjente eller har {", ".join(STORTINGET_TERMS)} i tittelen.')
+    print('  Søket ser bare på titler. Se også på høringssiden og sidene til departementet.')
+    for key in missing:
+        print(f'  Kjent, men ikke i sesjonens liste: {key}')
     for sak in hits:
         flag = '' if sak.get('id') in known else 'NY: '
         print(f"  {flag}{sak.get('id')} [{sak.get('status')}] {sak.get('korttittel') or sak.get('tittel')}")
@@ -404,7 +491,14 @@ def command_marker(args) -> int:
         return 2
     state = load_state(path)
     entry = state.setdefault('sources', {}).setdefault(args.id, {})
-    today = (parse_day(args.idag) or date.today()).isoformat()
+    today = (args.idag or date.today()).isoformat()
+    if args.innarbeidet:
+        if entry.pop('lastSeen', None) is None:
+            print(f'{args.id}: ingen ventende funn i {path}')
+            return 0
+        path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        print(f'{args.id}: funnet er merket som innarbeidet i {path}')
+        return 0
     entry['lastAttemptedAt'] = today
     if args.resultat == 'ok':
         entry['lastSuccessfulCheck'] = today
@@ -446,6 +540,8 @@ def validate_watch(watch: dict, basis_ids: set[str]) -> list[str]:
     for item in watch.get('calendar', []):
         if item.get('date') is not None and calendar_start(item['date']) is None:
             errors.append(f"Kalender: ugyldig dato {item['date']}")
+        if item.get('kind') not in CALENDAR_KINDS:
+            errors.append(f"Kalender: kind må være en av {', '.join(sorted(CALENDAR_KINDS))} i {item.get('event')}")
         for key in ('event', 'check'):
             if not item.get(key):
                 errors.append(f'Kalender: mangler {key} i {item}')
@@ -476,13 +572,13 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='command', required=True)
     status = sub.add_parser('status')
-    status.add_argument('--idag', help='Dato å regne fra (ÅÅÅÅ-MM-DD). Standard: i dag')
+    status.add_argument('--idag', type=day_argument, help='Dato å regne fra (ÅÅÅÅ-MM-DD). Standard: i dag')
     status.add_argument('--tilstand', help='Lokal tilstandsfil. Standard: ' + str(default_state_path()))
     status.add_argument('--json', action='store_true')
     eu = sub.add_parser('sjekk-eu')
     eu.add_argument('--json', action='store_true')
     storting = sub.add_parser('sjekk-stortinget')
-    storting.add_argument('--sesjon', default='2026-2027')
+    storting.add_argument('--sesjon', help='For eksempel 2026-2027. Standard: inneværende sesjon fra Stortingets sesjonsliste')
     storting.add_argument('--json', action='store_true')
     hent = sub.add_parser('hent')
     hent.add_argument('url')
@@ -492,10 +588,13 @@ def main(argv=None) -> int:
     marker.add_argument('id')
     marker.add_argument('--resultat', choices=('ok', 'feil'), default='ok')
     marker.add_argument('--sett', help='Hva som ble sett (ok) eller feilmeldingen (feil)')
-    marker.add_argument('--idag')
+    marker.add_argument('--innarbeidet', action='store_true', help='Funnet er ført i repoet og skal ikke lenger vises som ventende')
+    marker.add_argument('--idag', type=day_argument)
     marker.add_argument('--tilstand')
     sub.add_parser('valider')
     args = parser.parse_args(argv)
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(errors='replace')  # Omdirigert utskrift på Windows bruker ofte cp1252.
     handlers = {'status': command_status, 'sjekk-eu': command_sjekk_eu, 'sjekk-stortinget': command_sjekk_stortinget,
                 'hent': command_hent, 'marker': command_marker, 'valider': command_valider}
     return handlers[args.command](args)

@@ -25,13 +25,13 @@ Forordningen ble vedtatt 11.2.2025 og anvendes i EU fra 26.3.2027. Departementet
 - Etter EØS-avtalen art. 7 bokstav a skal forordningen gjennomføres «som sådan». Det betyr inkorporasjon: forordningen gjøres gjeldende som norsk lov uten omskrivninger.
 - Departementet har ikke foreslått materielle tilpasninger. Det trengs tekniske tilpasninger og en tekst som sikrer norsk deltakelse i Det europeiske helsedatarådet (EHDS Board), normalt uten stemmerett.
 
-**Følgen for Norge.** Inntil innlemmelse og ny lov gjelder ikke forordningens plikter i Norge. Dette gjelder også EU-fristen 26.3.2027 for å melde tilgangsorganer og kontaktpunkt til Kommisjonen [EHDS art. 55 nr. 6; EHDS art. 75 nr. 1]. FHI planlegger likevel etter disse fristene, se avsnittet om organisering (Tolkning).
+**Følgen for Norge.** Inntil innlemmelse og ny lov gjelder ikke forordningens plikter i Norge. Dette gjelder også EU-fristen 26.3.2027 for å melde tilgangsorganer og kontaktpunkt til Kommisjonen [EHDS art. 55 nr. 6; EHDS art. 75 nr. 1]. FHI bruker likevel datoen i planleggingen, se avsnittet om organisering (Tolkning).
 
 ## Lovarbeidet
 
 | Steg | Dato | Status per 21.12.2026 | Kilde |
 |---|---|---|---|
-| Høringsnotat med forslag til ny lov om det europeiske helsedataområdet og endringer i pasientjournalloven, helsepersonelloven, helseregisterloven mv. | 8.6.2026 | Forslag | [HN pkt. 1, s. 9] |
+| Høringsnotat med forslag til ny lov om det europeiske helsedataområdet og endringer i pasientjournalloven, helsepersonelloven, helseregisterloven mv. | 8.6.2026 | Forslag | Innhold: [HN pkt. 1, s. 9]. Datoen er dokumentdatoen i kilderegisteret. Høringsbrevet er ikke lest, fordi nettstedet avviser automatisk henting |
 | Høringsfrist | 28.9.2026 | Utløpt | [HDIR-HORINGER «Nasjonale høringer»; FHI-ROLLE «Status og tidslinje»] |
 | Lovproposisjon til Stortinget | – | Ikke funnet i Stortingets saksoversikt for sesjonen 2026–2027 | [STORTINGET] |
 | Lovvedtak og ikrafttredelse | – | Åpent. Loven skal tre i kraft når Kongen bestemmer | [HN pkt. 12, s. 171] |
@@ -72,7 +72,7 @@ Notatet oppgir at EHDS-loven var på høring fra 28. juni til 28. september 2026
 
 Brevet oppgir «Frist: 31.12.2025». FHIs senere dokumenter oppgir 31.12.2026. Se `18-apne-sporsmal-og-beslutninger.md`. {NO-ORG-006}
 
-FHI deltar i styringsgruppen for NORTRE, infrastrukturen for sensitive data [TB-FHI-2026 pkt. 5.1, s. 22]. De supplerende tildelingsbrevene nr. 4 av 2.12.2026 og 7.12.2026 (korrigert) inneholder bare budsjettendringer og ingen nye EHDS-oppdrag [STB4-FHI-2026 s. 1–3].
+FHI deltar i styringsgruppen for NORTRE, infrastrukturen for sensitive data [TB-FHI-2026 pkt. 5.1, s. 22]. Supplerende tildelingsbrev nr. 4 finnes i to utgaver: den opprinnelige av 2.12.2026 [STB4-FHI-2026 s. 1–3] og en korrigert av 7.12.2026 [STB4-FHI-2026 korrigert utgave, s. 1–3]. Begge inneholder bare budsjettendringer og ingen nye EHDS-oppdrag.
 
 **Prop. 1 S (2026–2027).** Statsbudsjettforslaget inneholder blant annet [P1S-2026 Del I pkt. 2.11–2.12, s. 31]:
 
@@ -89,7 +89,7 @@ Etter forordningen kan landene ha ett eller flere helsedatatilgangsorganer. Har 
 
 **Utpekt: FHI som koordinerende organ.** Departementet har utpekt FHI [TB-FHI-2026 pkt. 3.3.3, s. 12]. Høringsnotatet sier: «Departementet har allerede utpekt Folkehelseinstituttet som koordinerende helsedatatilgangsorgan for sekundærbruk.» [HN pkt. 2.3.2.4, s. 17]. Det samme står i HN pkt. 7.3.3.1, s. 107, og i [FHI-ROLLE «FHI er koordinerende helsedatatilgangsorgan»]. {NO-ORG-001}
 
-**Foreslått: FHI som nasjonalt kontaktpunkt.** Departementet skriver at det er mest aktuelt å utpeke FHI som nasjonalt kontaktpunkt for HealthData@EU [HN pkt. 7.6.3, s. 127; HN pkt. 11.3.1, s. 163]. Prop. 1 S sier at FHI er tiltenkt rollen [P1S-2026 Del I pkt. 2.11, s. 31]. Det betyr at FHI ikke er utpekt som kontaktpunkt. {NO-ORG-002}
+**Foreslått: FHI som nasjonalt kontaktpunkt.** Departementet skriver at det er mest aktuelt å utpeke FHI som nasjonalt kontaktpunkt for HealthData@EU [HN pkt. 7.6.3, s. 127; HN pkt. 11.3.1, s. 163]. Prop. 1 S sier at FHI er tiltenkt rollen [P1S-2026 Del I pkt. 2.11, s. 31]. En formell utpeking er ikke funnet i kildene per 21.12.2026. {NO-ORG-002}
 
 **Antall organer.** Antallet er ikke avklart [FHI-ROLLE «Organisering av helsedatatilgangsorganer (HDAB)»; PR-2026-10-08 sak 37/26, s. 9]. Det finnes to ulike forslag. {NO-ORG-005}
 
@@ -106,7 +106,7 @@ Samlede kostnader er anslått til 2–6 mrd. kr over 2027–2034. Kostnadene øk
 
 **Behandling i rådsmodellen.** Porteføljerådet støttet 8.10.2026 hovedretningen og en trinnvis overgang [PR-2026-10-08-REF sak 37/26, s. 3]. Strategirådet sluttet seg 10.12.2026 til overordnet retning og forutsetninger for innføringen på sekundærområdet [SR-2026-12-10-PRES lysbilde 75].
 
-Ifølge planen skal FHI levere anbefalingen sin til departementet i løpet av desember 2026. Planen sier også at minst ett tilgangsorgan og et nasjonalt kontaktpunkt skal meldes til EU innen 26.3.2027 [SR-2026-12-10-PRES lysbilde 74].
+Ifølge planen skal FHI levere anbefalingen sin til departementet i løpet av desember 2026. Lysbildet sier også at «Alle land som er omfattet av EHDS» må melde inn minst ett tilgangsorgan og et nasjonalt kontaktpunkt innen 26.3.2027 [SR-2026-12-10-PRES lysbilde 74]. At Norge vil melde uavhengig av EØS-status, står ikke der. Det er en slutning (Tolkning).
 
 **Eldre formulering i veikartet.** Helsedirektoratets veikartside er udatert. Der står det at FHI anbefaler en delvis sentralisering, og at Helsedataservice skal være nasjonalt kontaktpunkt [HDIR-VEIKART-FHI]. Dette avviker fra anbefalingen til Strategirådet. Veikartsiden er trolig eldre (Tolkning).
 

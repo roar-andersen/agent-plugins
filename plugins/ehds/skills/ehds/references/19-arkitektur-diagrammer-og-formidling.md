@@ -26,7 +26,7 @@ Modellen ligger i `modell/` i pluginen og er skrevet i LikeC4. `scripts/diagram.
 | `relasjoner.c4` | Flytene, med påstands-ID per relasjon |
 | `views.c4` | Visningene i diagramsettet |
 
-Hvert norsk element har nøyaktig én beslutningsstatus og én implementasjonsstatus. Beslutningsstatus gjelder elementets rolle i målbildet for EHDS, ikke om systemet finnes. helsedata.no er for eksempel i bruk, men rollen som nasjonal portal også for EHDS er et forslag. {NO-LOS-001} Hvert element og hver relasjon har `metadata { paastander '…' }` som viser til påstandene. Påstandene har kildene.
+Hvert norsk element har nøyaktig én beslutningsstatus og én implementasjonsstatus. Dagens ordning (`fhiIdag` med helsedata.no, Helsedataservice og Munin) har statusen den har nå. {NO-DAG-007} For resten gjelder beslutningsstatus elementets rolle i målbildet for EHDS. helsedata.no står derfor to ganger: som dagens portal (Gjeldende) og som utvidet portal for EHDS (Forslag). {NO-LOS-001} Hvert element og hver relasjon har `metadata { paastander '…' }` som viser til påstandene. Påstandene har kildene.
 
 ## Diagramsettet
 
@@ -36,24 +36,26 @@ Ett diagram svarer på ett spørsmål.
 |---|---|---|
 | `idag` | Hvordan søker man om helsedata i Norge nå? | 14 |
 | `kontekst` | Hvem og hva inngår i målbildet? | 13, 16 |
-| `losninger` | Hvilke løsninger skal etableres, og hvor langt er de kommet? | 16 |
+| `losninger` | Hva finnes, hva er besluttet, og hva vurderes? | 16 |
 | `soknad` | Hvordan kommer en søknad fra et annet land til Norge? | 06, 07, 16 |
+| `statistikk` | Hva får man svar på med en forespørsel om statistikk? | 05 |
 | `dataflyt` | Hvordan når dataene forskeren? | 09, 16 |
-| `innbyggertjenester` | Hvordan virker reservasjon og vesentlige funn? | 17 |
-| `tilkobling` | Hvordan er Norge koblet til HealthData@EU? | 07, 10 |
+| `innbyggertjenester` | Hvordan reserverer innbyggeren seg? | 17 |
+| `funn` | Hvem varsler hvem om vesentlige funn? | 17 |
+| `tilkobling` | Hvordan skal Norge kobles til HealthData@EU? | 07, 10 |
 
 Diagrammer som ikke passer i modellen, for eksempel en tidslinje eller to spor side om side, kan lages som Mermaid direkte fra referansene. Statusreglene under gjelder også for dem. Tidslinjen bygger på `01-ehds-oversikt-og-tidslinje.md`, sporene på `15-norge-spor-kanaler-og-likebehandling.md`.
 
 ## Regler for alle diagrammer
 
-1. **Farge viser beslutningsstatus.** Grønt for Gjeldende og Besluttet, oransje og brunt for Forslag og Plan, rødt for Åpent, grått for eksterne systemer. Implementasjonsstatus står som tekst i boksen.
+1. **Farge viser beslutningsstatus.** Grønt for Gjeldende og Besluttet, oransje og brunt for Forslag og Plan, rødt for Åpent, grått for eksterne systemer. Begge statusene står også som tekst i boksen.
 2. **Stiplet strek viser en uavklart flyt.** Det gjelder et åpent valg eller en flyt uten belegg i offentlige kilder. Eksempler er leveransen til SPE {NO-LOS-007} og kanalen for vesentlige funn {NO-INNB-004}.
 3. **Forslag tegnes aldri som besluttet.** Statusløft krever beslutningsdokument (se 00). Det nasjonale kontaktpunktet er for eksempel et forslag {NO-LOS-004}, og antallet tilgangsorganer er åpent {NO-ORG-005}.
-4. **Hvert målbildediagram har to opplysninger i undertittel eller notat.** Det ene er kunnskapsdatoen. Det andre er at forordningen ikke gjelder i Norge før EØS-innlemmelse og lov. {NO-LOV-001}
+4. **Hvert målbildediagram har to opplysninger.** Det ene er kunnskapsdatoen. Det andre er at forordningen ikke gjelder i Norge før EØS-innlemmelse og lov. `diagram.py` legger merknaden på automatisk. Behold den, og skriv den selv i diagrammer du lager for hånd. {NO-LOV-001}
 5. **Kanal og spor vises hver for seg** så lenge spørsmålet er åpent. «Via helsedata.no» er ikke det samme som «nasjonalt spor». {NO-SPOR-002}
 6. **Helsedata går ikke gjennom HealthData@EU i Release 9.** Tegn ikke helsedataflyt gjennom sentralplattformen. {EU-INFRA-205}
 7. **Høyst sju til ni bokser.** Flere bokser betyr at diagrammet svarer på to spørsmål.
-8. **Ingen teknologinavn i oversiktsdiagrammer.** AS4, eDelivery og dispatcher hører hjemme i `tilkobling`.
+8. **Ingen teknologinavn i oversiktsdiagrammer.** AS4, eDelivery og dispatcher hører hjemme i `tilkobling`. `soknad` viser bare hvem som sender og svarer.
 9. **Bruk de norske begrepene** fra `02-begreper-og-roller.md`, med engelsk i parentes der leseren trenger det.
 
 ## Slik tegner du
@@ -78,7 +80,7 @@ Mermaid vises direkte i GitHub, GitLab, mange wikier og VS Code. Tegn lokalt. Pl
 1. Endre eller legg til påstanden i `lookup/paastander.json` først, med kilde.
 2. Endre `.c4`-filene. Bruk statustaggene fra `spesifikasjon.c4` og legg påstands-ID-ene i `metadata`.
 3. Kjør `python scripts/diagram.py eksporter`. Den kjører `npx --yes likec4@<versjon> validate` og `export json`. LikeC4 lastes ned til npm-hurtigbufferen, ikke til repoet, og ingen `node_modules` legges i pluginen.
-4. Kjør `python scripts/valider.py`. Den kontrollerer at hvert norsk element har begge statusaksene og påstander, og at alle påstands-ID-ene finnes.
+4. Kjør `python scripts/valider.py`. Den kontrollerer at hvert norsk element har gyldige verdier på begge statusaksene, at de stemmer med taggene, og at alle påstands-ID-ene finnes. CI eksporterer modellen på nytt og sammenligner.
 5. Tegn de berørte visningene og se på dem før de brukes.
 
 Uten Node.js kan modellen ikke eksporteres. Da kan diagrammene fortsatt tegnes fra den sist eksporterte `modell.json`.

@@ -19,7 +19,7 @@ Departementet mener at de nasjonale reglene om tilgjengeliggjøring bør videref
 
 **Begrunnelse** [HN pkt. 7.1.3.3, s. 98–99]:
 
-- Forordningen berører ikke annet regelverk om tilgang til og sekundærbruk av helsedata. Den gjelder heller ikke deling basert på avtaler eller administrative ordninger [EHDS art. 1 nr. 3; EHDS art. 1 nr. 8]. Forholdet til annet regelverk står i `01-ehds-oversikt-og-tidslinje.md`.
+- Departementet viser til at forordningen ikke berører annet regelverk om tilgang og sekundærbruk, og at den ikke gjelder deling etter avtaler eller administrative ordninger. Selve bestemmelsene er snevrere: Art. 1 nr. 3 gjelder andre **EU-rettsakter**, og art. 1 nr. 8 gjelder nærmere angitte avtaler og administrative ordninger [EHDS art. 1 nr. 3; EHDS art. 1 nr. 8]. Hvor langt de gir rom for en norsk lovfestet ordning ved siden av kapittel IV, er departementets vurdering og et åpent spørsmål (se 18). {EU-LOV-003} Forholdet til annet regelverk står i `01-ehds-oversikt-og-tidslinje.md`.
 - Hvis de nasjonale reglene ble harmonisert med forordningen, ville det begrense nytten av helseregistrene. En reservasjonsrett kan for eksempel gi frafall som svekker analysene.
 - Gjennomføringen skal bygge mest mulig på dagens organisering. Det skal bidra til at brukerne «i stor grad vil kunne forholde seg til de samme organene som i dag», også når de søker etter forordningen.
 
@@ -35,7 +35,9 @@ Tabellen viser forslaget slik høringsnotatet beskriver det. EHDS-sporet gjelder
 |---|---|---|---|
 | Rettsgrunnlag | Helseregisterloven §§ 19–20, helsepersonelloven § 29 e | Forordningen kap. IV og ny lov | [HN pkt. 7.1.3.3, s. 98]; [HN pkt. 12, s. 168] |
 | Reservasjon | Som hovedregel ingen. Unntak: registre etter HRL §§ 9–10 og enkelte dispensasjonsvedtak | Rett til å reservere seg etter art. 71. Gjelder ikke innsamling eller tilgjengeliggjøring etter nasjonale regler | [HN pkt. 7.5.2, s. 120]; [PR-2026-10-08 sak 37/26, s. 10]. Se 17 |
-| Saksbehandlingsfrist | 30 eller 60 virkedager. Forslag: tre måneder pluss inntil tre måneder | Tre måneder pluss inntil tre måneder | [HRL § 19 f]; [HN pkt. 7.5.3.2, s. 122]. Se 05 |
+| Frist for vedtak | Ingen egen vedtaksfrist i § 19 f. Fristen gjelder når dataene skal være tilgjengelige | Tre måneder fra komplett søknad, pluss inntil tre måneder. For offentlige organer og EU-organer med lovfestet mandat innen folkehelse: to måneder pluss inntil én | [HRL § 19 f]; [EHDS art. 68 nr. 4; art. 68 nr. 6]. Se 05 |
+| Frist for data | 30 eller 60 virkedager fra fullstendig søknad. Forslag: tre måneder pluss inntil tre måneder | Kommer i tillegg til vedtaksfristen: Dataholderen leverer innen tre måneder, pluss inntil tre. Tilgangsorganet gir tilgang innen to måneder etter mottak | [HRL § 19 f]; [HN pkt. 12, s. 174]; [EHDS art. 60 nr. 2; art. 68 nr. 7]. Se 05 |
+| Form på dataene | Uten navn, fødselsnummer og andre direkte kjennetegn, med mindre særlige grunner gjør det nødvendig | Anonymiserte data når formålet kan nås med det, ellers pseudonymiserte data på vilkår | [HRL § 19 a andre ledd]; [HN pkt. 7.1.3.3, s. 98–99]; [EHDS art. 66 nr. 1–3]. Se 09 |
 | Betaling | Faktiske utgifter. Forslag: samme betaling som etter forordningen | Gebyrer etter art. 62 | [HRL § 19 g]; [HN pkt. 7.4.3.2, s. 114]. Se 11 |
 | Organ | Helsedataservice og registerforvaltere | Helsedatatilgangsorgan (health data access body, HDAB), med FHI som koordinerende organ | [HN pkt. 7.3.3.1, s. 107]. Se 13 |
 
@@ -48,10 +50,12 @@ Begrepene betyr forskjellige ting:
 
 Ingen offentlig kilde sier uttrykkelig om kanalen avgjør sporet. Spørsmålet er Åpent per 21.12.2026. {NO-SPOR-002} Svaret avgjør blant annet om saksbehandlingssystemet må registrere sporet for hver sak, og om reservasjonsfilteret skal brukes (se 16 og 17).
 
-| Lesning | Innhold | Offentlig støtte |
+Begge lesningene er **Tolkning**. Kildene beskriver portaler, søknadsflyt og videresending. Ingen av dem sier at brukeren fritt kan velge regelsett ved begge innganger.
+
+| Lesning | Innhold | Det kildene beskriver |
 |---|---|---|
-| 1. Kanalen avgjør sporet | Søknader via HealthData@EU behandles etter forordningen. Søknader via helsedata.no behandles etter nasjonale regler | FHIs notat beskriver at brukere fra EU skal søke via HealthData@EU, og at søknadene går via kontaktpunktet til det koordinerende organet [PR-2026-10-08 sak 37/26, s. 11]. Notatet sier ikke at norske søkere er avskåret fra EHDS-sporet (Tolkning) |
-| 2. Sporet velges uavhengig av kanalen | helsedata.no blir portal også for EHDS. En søker kan velge regelsett uansett inngang | «Helsedata.no skal videreutvikles og driftes som nasjonal portal for fellesløsninger» [HN pkt. 2.3.2.3, s. 17]. Brukerne skal forholde seg til de samme organene også etter forordningen [HN pkt. 7.1.3.3, s. 99]. Sporene er alternativer for brukerne, og FHI kan videresende søknader [HN pkt. 2.3.2.2, s. 16] |
+| 1. Kanalen avgjør sporet (Tolkning) | Søknader via HealthData@EU behandles etter forordningen. Søknader via helsedata.no behandles etter nasjonale regler | FHIs notat beskriver at brukere fra EU skal søke via HealthData@EU, og at søknadene går via kontaktpunktet til det koordinerende organet [PR-2026-10-08 sak 37/26, s. 11]. Notatet sier ikke at norske søkere er avskåret fra EHDS-sporet (Tolkning) |
+| 2. Sporet velges uavhengig av kanalen (Tolkning) | helsedata.no blir portal også for EHDS. En søker kan velge regelsett uansett inngang | «Helsedata.no skal videreutvikles og driftes som nasjonal portal for fellesløsninger» [HN pkt. 2.3.2.3, s. 17]. Brukerne skal forholde seg til de samme organene også etter forordningen [HN pkt. 7.1.3.3, s. 99]. Brukerne har «alternative, parallelle juridiske spor», og FHI kan videresende søknader [HN pkt. 2.3.2.2, s. 16]. Notatet sier ikke hvordan valget gjøres |
 
 Til diagrammer og formidling: Inntil saken er avklart, bør kanal og spor vises hver for seg. «Via helsedata.no» bør ikke brukes som forkortelse for «nasjonalt spor» (Tolkning). Se `19-arkitektur-diagrammer-og-formidling.md`.
 
@@ -80,9 +84,11 @@ Dagens satser og fakturering står i `14-norge-dagens-ordning.md`.
 
 Departementet foreslår å harmonisere fristene i helseregisterloven med forordningen [HN pkt. 7.5.3.2, s. 122–123]:
 
-- Ny HRL § 19 f: tre måneder fra fullstendig søknad, med mulighet for å utsette med ytterligere tre måneder ved særlige forhold [HN pkt. 12, s. 174].
+- Ny HRL § 19 f: Opplysningene skal gjøres tilgjengelige innen tre måneder fra fullstendig søknad. Fristen kan utsettes med ytterligere tre måneder når særlige forhold gjør den uforholdsmessig vanskelig å holde. Søkeren skal da få et foreløpig svar med grunnen og sannsynlig tidspunkt [HN pkt. 12, s. 174].
 - Departementet kan gi forskrift om kortere frister når offentlige myndigheter eller EU-organer søker [HN pkt. 12, s. 174].
 - Saker etter helsepersonelloven § 29 e får ingen nye frister.
+
+**Fristene måler ikke det samme.** § 19 f gjelder når dataene skal være *tilgjengelige*, også i forslaget. Tremånedersfristen i forordningen gjelder *vedtaket* [EHDS art. 68 nr. 4]. Etter vedtaket kommer dataholderens leveringsfrist [EHDS art. 60 nr. 2] og tilgangsorganets frist på to måneder etter mottak [EHDS art. 68 nr. 7]. «Tre pluss tre måneder» er derfor ikke maksimal ventetid for data etter EHDS.
 
 {NO-SPOR-005}
 
@@ -94,4 +100,4 @@ Departementet foreslår å harmonisere fristene i helseregisterloven med forordn
 | Om kanalen (helsedata.no eller HealthData@EU) avgjør sporet | Åpent | [HN pkt. 2.3.2.2–2.3.2.3, s. 16–17]; [PR-2026-10-08 sak 37/26, s. 11] | {NO-SPOR-002} |
 | Ingen forskjell på søkere fra Norge og andre EU/EØS-land, men mulige satser per brukergruppe | Forslag | [HN pkt. 7.4.3.2, s. 114–115] | {NO-SPOR-003} |
 | Samme betaling i nasjonalt spor og EHDS-spor | Forslag | [HN pkt. 7.4.3.2, s. 114] | {NO-SPOR-004} |
-| Fristen i HRL § 19 f blir tre måneder pluss inntil tre måneder | Forslag | [HN pkt. 7.5.3.2, s. 122]; [HN pkt. 12, s. 174] | {NO-SPOR-005} |
+| Fristen i HRL § 19 f for å gjøre data tilgjengelige blir tre måneder pluss inntil tre måneder | Forslag | [HN pkt. 7.5.3.2, s. 122]; [HN pkt. 12, s. 174] | {NO-SPOR-005} |

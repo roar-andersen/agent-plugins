@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: '25\.\s?3\.\s?2025|25\.\s?mars\s?2025'
+pattern: '(?<!\d)25\.\s?(?:0?3\.|mars)\s?2025(?!\d)'
 match: contains
 ---

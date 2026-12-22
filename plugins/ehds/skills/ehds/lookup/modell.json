@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedBy": "scripts/diagram.py eksporter (likec4 1.62.0). Ikke rediger for hånd.",
-  "sourceHash": "aae7748bacb30c8e0fedae3424588db7111c52bd7452ee1a42a2447ac8d9b5fe",
+  "sourceHash": "a46802200a63d42fdd273f0daf3032d1f6970277f21ef99292f50c86fec2a0f4",
   "sourceFiles": [
     "modell/eu.c4",
     "modell/likec4.config.json",
@@ -82,47 +82,26 @@
       ]
     },
     {
-      "id": "fhi.hds",
-      "parent": "fhi",
-      "kind": "container",
-      "title": "Helsedataservice",
-      "summary": "Avgjør i dag søknader for 11 sentrale helseregistre i den nasjonale løsningen.",
-      "description": "Vedtaksmyndighet etter forskrift om nasjonal løsning siden 15.3.2023. Fra 1.1.2027 inngår også befolkningsbaserte helseundersøkelser som FHI er dataansvarlig for.",
-      "technology": null,
-      "external": false,
-      "scope": "Norge",
-      "decisionStatus": "Gjeldende",
-      "implementationStatus": "I bruk",
-      "claims": [
-        "NO-DAG-001",
-        "NO-DAG-004"
-      ],
-      "tags": [
-        "norge",
-        "gjeldende",
-        "iBruk"
-      ]
-    },
-    {
       "id": "fhi.katalog",
       "parent": "fhi",
       "kind": "container",
-      "title": "Munin, nasjonal metadatakatalog",
-      "summary": "Første versjon i bruk. Kobling til EUs metadatainfrastruktur er planlagt.",
-      "description": "Forvaltningssystem for den nasjonale metadatakatalogen etter HealthDCAT-AP. Leverer metadata til utforskerne på helsedata.no fra 16.11.2026.",
+      "title": "Munin koblet til EU-katalogen",
+      "summary": "Første versjon av Munin er i bruk nasjonalt. Koblingen til EUs metadatainfrastruktur er en plan.",
+      "description": "Dataholderne skal levere metadata etter HealthDCAT-AP, og katalogen skal kobles til EU. Dagens bruk står i fhiIdag.katalog.",
       "technology": null,
       "external": false,
       "scope": "Norge",
-      "decisionStatus": "Gjeldende",
-      "implementationStatus": "Delvis innført",
+      "decisionStatus": "Plan",
+      "implementationStatus": "Under utvikling",
       "claims": [
+        "NO-LOS-008",
         "NO-LOS-003",
         "EU-META-201"
       ],
       "tags": [
         "norge",
-        "gjeldende",
-        "delvisInnfort"
+        "plan",
+        "underUtvikling"
       ]
     },
     {
@@ -130,7 +109,7 @@
       "parent": "fhi",
       "kind": "container",
       "title": "Nasjonalt kontaktpunkt for sekundærbruk",
-      "summary": "Teknisk bro til HealthData@EU. FHI er tiltenkt rollen, ikke utpekt.",
+      "summary": "Teknisk bro til HealthData@EU. FHI er tiltenkt rollen. Formell utpeking er ikke funnet.",
       "description": "Etter forslaget skal det koordinerende organet etablere og drifte kontaktpunktet. Programvaren utvikles av Kommisjonen og må installeres og integreres nasjonalt. Kontaktpunktet kan være det koordinerende tilgangsorganet (EHDS art. 75 nr. 1).",
       "technology": null,
       "external": false,
@@ -149,20 +128,20 @@
       ]
     },
     {
-      "id": "fhi.nokkel",
+      "id": "fhi.portal",
       "parent": "fhi",
-      "kind": "container",
-      "title": "Sentral tjeneste for koblingsnøkler",
-      "summary": "Lager løpenumre, filtrerer bort reservasjoner og registrerer brukte løpenumre. Anbefalt, ikke besluttet.",
-      "description": "FHI anbefaler tjenesten. Reverseringsinformasjon skal bare være tilgjengelig for tilgangsorganet eller en betrodd tredjepart (EHDS art. 66 nr. 3).",
+      "kind": "nettflate",
+      "title": "helsedata.no utvidet for EHDS",
+      "summary": "Foreslått videreutvikling som nasjonal portal også for EHDS. Dagens portal er i bruk.",
+      "description": "Departementet foreslår at helsedata.no videreutvikles og driftes som nasjonal portal for fellesløsninger. Portalen er i bruk i dagens ordning (fhiIdag.portal).",
       "technology": null,
       "external": false,
       "scope": "Norge",
       "decisionStatus": "Forslag",
       "implementationStatus": "Må etableres",
       "claims": [
-        "NO-LOS-005",
-        "EU-PERS-004"
+        "NO-LOS-001",
+        "NO-DAG-007"
       ],
       "tags": [
         "norge",
@@ -171,55 +150,121 @@
       ]
     },
     {
-      "id": "fhi.portal",
-      "parent": "fhi",
-      "kind": "nettflate",
-      "title": "helsedata.no",
-      "summary": "Søknadsportal i bruk. Videreutvikling som nasjonal portal også for EHDS er foreslått.",
-      "description": "I bruk som søknadsportal med kilde- og variabelutforsker. Ny teknisk løsning og innlogging med ID-porten fra 16.11.2026. Departementet foreslår at helsedata.no videreutvikles som nasjonal portal for fellesløsninger.",
-      "technology": null,
-      "external": false,
-      "scope": "Norge",
-      "decisionStatus": "Forslag",
-      "implementationStatus": "Delvis innført",
-      "claims": [
-        "NO-LOS-001",
-        "NO-DAG-002"
-      ],
-      "tags": [
-        "norge",
-        "forslag",
-        "delvisInnfort"
-      ]
-    },
-    {
       "id": "fhi.sak",
       "parent": "fhi",
       "kind": "container",
       "title": "Nye Søksak",
       "summary": "Saksbehandlings- og samhandlingssystem. Leveranse 2 skal dekke EHDS-kravene.",
-      "description": "FHI har besluttet å utvikle systemet. Om andre tilgangsorganer og dataholdere skal bruke det, er ikke avklart.",
+      "description": "FHI har besluttet å utvikle systemet. Fasen var Planlegging i oktober 2026. Om andre tilgangsorganer og dataholdere skal bruke det, er ikke avklart.",
       "technology": null,
       "external": false,
       "scope": "Norge",
       "decisionStatus": "Besluttet",
-      "implementationStatus": "Under utvikling",
+      "implementationStatus": "Må etableres",
       "claims": [
         "NO-LOS-002"
       ],
       "tags": [
         "norge",
         "besluttet",
-        "underUtvikling"
+        "maEtableres"
+      ]
+    },
+    {
+      "id": "fhiIdag",
+      "parent": null,
+      "kind": "system",
+      "title": "Folkehelseinstituttet (FHI)",
+      "summary": "Forvalter den nasjonale løsningen for tilgjengeliggjøring av helsedata.",
+      "description": "Forskrift om nasjonal løsning legger løsningen til FHI under navnet Helsedataservice. Rollen etter EHDS står i elementet fhi.",
+      "technology": null,
+      "external": false,
+      "scope": "Norge",
+      "decisionStatus": "Gjeldende",
+      "implementationStatus": "I bruk",
+      "claims": [
+        "NO-DAG-001",
+        "NO-DAG-007"
+      ],
+      "tags": [
+        "norge",
+        "gjeldende",
+        "iBruk"
+      ]
+    },
+    {
+      "id": "fhiIdag.hds",
+      "parent": "fhiIdag",
+      "kind": "container",
+      "title": "Helsedataservice",
+      "summary": "Avgjør søknader for 11 sentrale helseregistre i den nasjonale løsningen.",
+      "description": "Vedtaksmyndighet etter forskrift om nasjonal løsning siden 15.3.2023. Fra 1.1.2027 inngår også befolkningsbaserte helseundersøkelser som FHI er dataansvarlig for.",
+      "technology": null,
+      "external": false,
+      "scope": "Norge",
+      "decisionStatus": "Gjeldende",
+      "implementationStatus": "I bruk",
+      "claims": [
+        "NO-DAG-001",
+        "NO-DAG-004",
+        "NO-DAG-008"
+      ],
+      "tags": [
+        "norge",
+        "gjeldende",
+        "iBruk"
+      ]
+    },
+    {
+      "id": "fhiIdag.katalog",
+      "parent": "fhiIdag",
+      "kind": "container",
+      "title": "Munin, nasjonal metadatakatalog",
+      "summary": "Leverer metadata til utforskerne på helsedata.no.",
+      "description": "Forvaltningssystem for den nasjonale metadatakatalogen. I bruk for utforskerne på helsedata.no fra 16.11.2026.",
+      "technology": null,
+      "external": false,
+      "scope": "Norge",
+      "decisionStatus": "Gjeldende",
+      "implementationStatus": "I bruk",
+      "claims": [
+        "NO-LOS-003"
+      ],
+      "tags": [
+        "norge",
+        "gjeldende",
+        "iBruk"
+      ]
+    },
+    {
+      "id": "fhiIdag.portal",
+      "parent": "fhiIdag",
+      "kind": "nettflate",
+      "title": "helsedata.no",
+      "summary": "Søknadsportal med kilde- og variabelutforsker.",
+      "description": "Søknadsportalen i dagens ordning. Ny teknisk løsning, drift hos FHI og innlogging med ID-porten fra 16.11.2026.",
+      "technology": null,
+      "external": false,
+      "scope": "Norge",
+      "decisionStatus": "Gjeldende",
+      "implementationStatus": "I bruk",
+      "claims": [
+        "NO-DAG-007",
+        "NO-DAG-002"
+      ],
+      "tags": [
+        "norge",
+        "gjeldende",
+        "iBruk"
       ]
     },
     {
       "id": "funn",
       "parent": null,
       "kind": "system",
-      "title": "Varsling om vesentlige funn",
+      "title": "Norsk løsning for varsling om vesentlige funn",
       "summary": "Kanal ikke avklart. Retten til ikke å bli informert foreslås håndtert som reservasjonen.",
-      "description": "Databrukeren skal melde vesentlige funn til tilgangsorganet (art. 61 nr. 5), og den registrerte kan be om ikke å bli informert (art. 58 nr. 3).",
+      "description": "Databrukeren melder funn til tilgangsorganet (art. 61 nr. 5). Tilgangsorganet informerer dataholderen, som informerer personen eller behandlende helsepersonell etter nasjonale regler. Den registrerte kan be om ikke å bli informert (art. 58 nr. 3).",
       "technology": null,
       "external": false,
       "scope": "Norge",
@@ -318,6 +363,28 @@
       "tags": [
         "eu",
         "ekstern"
+      ]
+    },
+    {
+      "id": "nokkel",
+      "parent": null,
+      "kind": "system",
+      "title": "Sentral tjeneste for koblingsnøkler",
+      "summary": "Lager løpenumre, filtrerer bort reservasjoner og registrerer brukte løpenumre. Anbefalt, ikke besluttet. Ansvaret er ikke fastsatt.",
+      "description": "FHI anbefaler tjenesten. Reverseringsinformasjon skal bare være tilgjengelig for tilgangsorganet eller en betrodd tredjepart (EHDS art. 66 nr. 3).",
+      "technology": null,
+      "external": false,
+      "scope": "Norge",
+      "decisionStatus": "Forslag",
+      "implementationStatus": "Må etableres",
+      "claims": [
+        "NO-LOS-005",
+        "EU-PERS-004"
+      ],
+      "tags": [
+        "norge",
+        "forslag",
+        "maEtableres"
       ]
     },
     {
@@ -448,8 +515,8 @@
       "parent": null,
       "kind": "system",
       "title": "Sikre behandlingsmiljøer (NORTRE: TSD, SAFE, HUNT Cloud)",
-      "summary": "NORTRE er en forutsetning i FHIs planlegging. Driftsansvaret etter EHDS er ikke fastsatt.",
-      "description": "Datatillatelser gir tilgang bare i et sikkert behandlingsmiljø, og bare ikke-personlige resultater kan tas ut (EHDS art. 73). Dagens analyseinfrastrukturer tilpasses kravene. Ingen offentlig kilde fastsetter hvem som har driftsansvaret.",
+      "summary": "NORTRE er en forutsetning i FHIs planlegging. Driftsansvaret etter EHDS er ikke dokumentert.",
+      "description": "Datatillatelser gir tilgang bare i et sikkert behandlingsmiljø, og bare ikke-personlige data kan lastes ned (EHDS art. 73). Dagens analyseinfrastrukturer tilpasses kravene. Hvem som har driftsansvaret, er ikke dokumentert i de kontrollerte kildene per 21.12.2026.",
       "technology": null,
       "external": true,
       "scope": "Norge",
@@ -490,21 +557,35 @@
   ],
   "relations": [
     {
-      "id": "qnxcpo",
+      "id": "r8af6cbf360",
       "source": "dataholdere",
       "target": "fhi.katalog",
       "kind": "metadataflyt",
-      "title": "Datasettbeskrivelser (HealthDCAT-AP)",
+      "title": "Datasettbeskrivelser",
       "description": null,
       "technology": null,
       "uncertain": false,
       "claims": [
         "EU-ACCESS-007",
-        "NO-LOS-003"
+        "NO-LOS-008"
       ]
     },
     {
-      "id": "13vjney",
+      "id": "r13752bfdb1",
+      "source": "dataholdere",
+      "target": "funn",
+      "kind": "uavklart",
+      "title": "Informerer personen eller behandleren",
+      "description": null,
+      "technology": null,
+      "uncertain": true,
+      "claims": [
+        "EU-ACCESS-009",
+        "NO-INNB-004"
+      ]
+    },
+    {
+      "id": "rf05fe4ded7",
       "source": "dataholdere",
       "target": "utlevering",
       "kind": "uavklart",
@@ -517,20 +598,34 @@
       ]
     },
     {
-      "id": "btxt4e",
-      "source": "fhi.hds",
+      "id": "rc6c48a3302",
+      "source": "fhi",
       "target": "dataholdere",
       "kind": "sak",
-      "title": "Vedtak og bestilling av data",
+      "title": "Informerer om funnet",
       "description": null,
       "technology": null,
       "uncertain": false,
       "claims": [
-        "NO-DAG-001"
+        "EU-ACCESS-009"
       ]
     },
     {
-      "id": "1o33l50",
+      "id": "rb399bed955",
+      "source": "fhi",
+      "target": "soker",
+      "kind": "sak",
+      "title": "Svar i anonymisert statistisk form",
+      "description": null,
+      "technology": null,
+      "uncertain": false,
+      "claims": [
+        "EU-ACCESS-107",
+        "EU-ACCESS-108"
+      ]
+    },
+    {
+      "id": "recae14193f",
       "source": "fhi.katalog",
       "target": "fhi.ncp",
       "kind": "metadataflyt",
@@ -539,12 +634,12 @@
       "technology": null,
       "uncertain": false,
       "claims": [
-        "NO-LOS-003",
+        "NO-LOS-008",
         "EU-META-201"
       ]
     },
     {
-      "id": "3g7gxv",
+      "id": "re95457ef28",
       "source": "fhi.ncp",
       "target": "fhi.sak",
       "kind": "sak",
@@ -558,7 +653,7 @@
       ]
     },
     {
-      "id": "rzk06s",
+      "id": "r39be1e385b",
       "source": "fhi.ncp",
       "target": "sentralInfra",
       "kind": "metadataflyt",
@@ -572,7 +667,7 @@
       ]
     },
     {
-      "id": "1gtce2z",
+      "id": "r9cbacf17c9",
       "source": "fhi.ncp",
       "target": "sentralInfra",
       "kind": "sak",
@@ -586,46 +681,21 @@
       ]
     },
     {
-      "id": "bxy5dv",
-      "source": "fhi.nokkel",
-      "target": "dataholdere",
-      "kind": "nokkelflyt",
-      "title": "Løpenumre for populasjonen, reservasjoner filtrert bort",
-      "description": null,
-      "technology": null,
-      "uncertain": false,
-      "claims": [
-        "NO-LOS-005"
-      ]
-    },
-    {
-      "id": "rz69bz",
-      "source": "fhi.portal",
-      "target": "fhi.hds",
+      "id": "r6c5d65b0a0",
+      "source": "fhi.ncp",
+      "target": "sentralplattform",
       "kind": "sak",
-      "title": "Søknad",
+      "title": "Vedtak og status",
       "description": null,
       "technology": null,
       "uncertain": false,
       "claims": [
-        "NO-DAG-001"
+        "EU-ACCESS-203",
+        "NO-LOS-004"
       ]
     },
     {
-      "id": "167lsd9",
-      "source": "fhi.portal",
-      "target": "fhi.katalog",
-      "kind": "metadataflyt",
-      "title": "Henter metadata til kilde- og variabelutforsker",
-      "description": null,
-      "technology": null,
-      "uncertain": false,
-      "claims": [
-        "NO-LOS-003"
-      ]
-    },
-    {
-      "id": "1i7ccr",
+      "id": "rc8c9627a1b",
       "source": "fhi.portal",
       "target": "fhi.sak",
       "kind": "sak",
@@ -639,20 +709,7 @@
       ]
     },
     {
-      "id": "101nzlh",
-      "source": "fhi.portal",
-      "target": "idporten",
-      "kind": null,
-      "title": "Innlogging",
-      "description": null,
-      "technology": null,
-      "uncertain": false,
-      "claims": [
-        "NO-DAG-002"
-      ]
-    },
-    {
-      "id": "ba1cwt",
+      "id": "r1496cbaf44",
       "source": "fhi.sak",
       "target": "dataholdere",
       "kind": "sak",
@@ -665,21 +722,7 @@
       ]
     },
     {
-      "id": "1dprdfk",
-      "source": "fhi.sak",
-      "target": "funn",
-      "kind": "uavklart",
-      "title": "Vesentlige funn meldt av databrukeren",
-      "description": null,
-      "technology": null,
-      "uncertain": true,
-      "claims": [
-        "EU-ACCESS-009",
-        "NO-INNB-004"
-      ]
-    },
-    {
-      "id": "sw4fqy",
+      "id": "re975d725e5",
       "source": "fhi.sak",
       "target": "ovrigeHdab",
       "kind": "uavklart",
@@ -693,7 +736,7 @@
       ]
     },
     {
-      "id": "6mjpeb",
+      "id": "rb0c2abcd70",
       "source": "fhi.sak",
       "target": "spe",
       "kind": "uavklart",
@@ -707,7 +750,59 @@
       ]
     },
     {
-      "id": "vo93g9",
+      "id": "r3f74f98519",
+      "source": "fhiIdag.hds",
+      "target": "dataholdere",
+      "kind": "sak",
+      "title": "Vedtak og bestilling av data",
+      "description": null,
+      "technology": null,
+      "uncertain": false,
+      "claims": [
+        "NO-DAG-001"
+      ]
+    },
+    {
+      "id": "r651dbb7424",
+      "source": "fhiIdag.portal",
+      "target": "fhiIdag.hds",
+      "kind": "sak",
+      "title": "Søknad",
+      "description": null,
+      "technology": null,
+      "uncertain": false,
+      "claims": [
+        "NO-DAG-001"
+      ]
+    },
+    {
+      "id": "rb8f1421da9",
+      "source": "fhiIdag.portal",
+      "target": "fhiIdag.katalog",
+      "kind": "metadataflyt",
+      "title": "Henter metadata til kilde- og variabelutforsker",
+      "description": null,
+      "technology": null,
+      "uncertain": false,
+      "claims": [
+        "NO-LOS-003"
+      ]
+    },
+    {
+      "id": "r395dc2234b",
+      "source": "fhiIdag.portal",
+      "target": "idporten",
+      "kind": null,
+      "title": "Innlogging",
+      "description": null,
+      "technology": null,
+      "uncertain": false,
+      "claims": [
+        "NO-DAG-002"
+      ]
+    },
+    {
+      "id": "rf9937431a5",
       "source": "funn",
       "target": "helsenorge",
       "kind": "uavklart",
@@ -720,7 +815,20 @@
       ]
     },
     {
-      "id": "1lb8lke",
+      "id": "rf3025a5621",
+      "source": "innbygger",
+      "target": "funn",
+      "kind": "uavklart",
+      "title": "Kan be om ikke å bli informert",
+      "description": null,
+      "technology": null,
+      "uncertain": true,
+      "claims": [
+        "NO-INNB-002"
+      ]
+    },
+    {
+      "id": "recfe699d4a",
       "source": "innbygger",
       "target": "helsenorge",
       "kind": null,
@@ -733,7 +841,7 @@
       ]
     },
     {
-      "id": "xted6h",
+      "id": "r057c9b5e48",
       "source": "innbygger",
       "target": "reservasjon",
       "kind": null,
@@ -746,21 +854,20 @@
       ]
     },
     {
-      "id": "dbg9tr",
-      "source": "reservasjon",
-      "target": "fhi.nokkel",
+      "id": "rba233c59cd",
+      "source": "nokkel",
+      "target": "dataholdere",
       "kind": "nokkelflyt",
-      "title": "Reservasjonsstatus",
+      "title": "Løpenumre for populasjonen, reservasjoner filtrert bort",
       "description": null,
       "technology": null,
       "uncertain": false,
       "claims": [
-        "NO-LOS-005",
-        "NO-INNB-001"
+        "NO-LOS-005"
       ]
     },
     {
-      "id": "22vnff",
+      "id": "ra0cc291763",
       "source": "reservasjon",
       "target": "helsenorge",
       "kind": "uavklart",
@@ -773,7 +880,21 @@
       ]
     },
     {
-      "id": "8vgla9",
+      "id": "rda755d1d21",
+      "source": "reservasjon",
+      "target": "nokkel",
+      "kind": "nokkelflyt",
+      "title": "Reservasjonsstatus",
+      "description": null,
+      "technology": null,
+      "uncertain": false,
+      "claims": [
+        "NO-LOS-005",
+        "NO-INNB-001"
+      ]
+    },
+    {
+      "id": "rd6cb1008eb",
       "source": "saksbehandler",
       "target": "fhi.sak",
       "kind": null,
@@ -787,7 +908,7 @@
       ]
     },
     {
-      "id": "lm8kx1",
+      "id": "r9a0b0c6d01",
       "source": "sentralInfra",
       "target": "andreLand",
       "kind": "sak",
@@ -800,7 +921,7 @@
       ]
     },
     {
-      "id": "j3zr1g",
+      "id": "r594937cdff",
       "source": "sentralInfra",
       "target": "fhi.ncp",
       "kind": "sak",
@@ -814,7 +935,35 @@
       ]
     },
     {
-      "id": "1h5sft8",
+      "id": "ra4125fccaf",
+      "source": "sentralplattform",
+      "target": "andreLand",
+      "kind": "sak",
+      "title": "Videresender søknaden",
+      "description": null,
+      "technology": null,
+      "uncertain": false,
+      "claims": [
+        "EU-ACCESS-202",
+        "EU-ACCESS-203"
+      ]
+    },
+    {
+      "id": "r5ff8f8aa41",
+      "source": "sentralplattform",
+      "target": "fhi.ncp",
+      "kind": "sak",
+      "title": "Videresender søknaden",
+      "description": null,
+      "technology": null,
+      "uncertain": false,
+      "claims": [
+        "EU-ACCESS-202",
+        "NO-LOS-004"
+      ]
+    },
+    {
+      "id": "r5e43557a58",
       "source": "sentralplattform",
       "target": "kommisjonSpe",
       "kind": "uavklart",
@@ -827,7 +976,7 @@
       ]
     },
     {
-      "id": "vxqk89",
+      "id": "r9350352ac6",
       "source": "sentralplattform",
       "target": "sentralInfra",
       "kind": "sak",
@@ -840,21 +989,48 @@
       ]
     },
     {
-      "id": "1ri33fv",
+      "id": "red3ea46bad",
       "source": "soker",
-      "target": "fhi.portal",
+      "target": "fhi",
+      "kind": "sak",
+      "title": "Forespørsel om helsedata",
+      "description": null,
+      "technology": null,
+      "uncertain": false,
+      "claims": [
+        "EU-ACCESS-107",
+        "EU-ACCESS-108"
+      ]
+    },
+    {
+      "id": "ra8cdd42809",
+      "source": "soker",
+      "target": "fhi",
+      "kind": "sak",
+      "title": "Melder vesentlige funn",
+      "description": null,
+      "technology": null,
+      "uncertain": false,
+      "claims": [
+        "EU-ACCESS-009"
+      ]
+    },
+    {
+      "id": "r51239b9c21",
+      "source": "soker",
+      "target": "fhiIdag.portal",
       "kind": null,
       "title": "Søker om data etter nasjonale regler",
       "description": null,
       "technology": null,
       "uncertain": false,
       "claims": [
-        "NO-LOS-001",
+        "NO-DAG-007",
         "NO-DAG-002"
       ]
     },
     {
-      "id": "tgktij",
+      "id": "r9ce090a2d5",
       "source": "soker",
       "target": "sentralplattform",
       "kind": "sak",
@@ -868,11 +1044,11 @@
       ]
     },
     {
-      "id": "xh4lk0",
+      "id": "rcddf385086",
       "source": "soker",
       "target": "spe",
       "kind": null,
-      "title": "Analyserer og tar ut godkjente resultater",
+      "title": "Analyserer og laster ned ikke-personlige resultater",
       "description": null,
       "technology": null,
       "uncertain": false,
@@ -881,7 +1057,7 @@
       ]
     },
     {
-      "id": "1u9k623",
+      "id": "rea42b37c17",
       "source": "utlevering",
       "target": "spe",
       "kind": "uavklart",
@@ -902,6 +1078,15 @@
       "description": "Hvordan data skal nå forskeren. Leveransevei og driftsansvar for SPE er åpne, derfor stiplet.",
       "nodes": [
         {
+          "id": "fhi",
+          "element": "fhi",
+          "title": "Koordinerende tilgangsorgan (FHI)",
+          "parent": null,
+          "children": [
+            "fhi.sak"
+          ]
+        },
+        {
           "id": "reservasjon",
           "element": "reservasjon",
           "title": "Reservasjonsløsning for sekundærbruk",
@@ -916,16 +1101,6 @@
           "children": []
         },
         {
-          "id": "fhi",
-          "element": "fhi",
-          "title": "Koordinerende tilgangsorgan (FHI)",
-          "parent": null,
-          "children": [
-            "fhi.sak",
-            "fhi.nokkel"
-          ]
-        },
-        {
           "id": "fhi.sak",
           "element": "fhi.sak",
           "title": "Nye Søksak",
@@ -933,10 +1108,10 @@
           "children": []
         },
         {
-          "id": "fhi.nokkel",
-          "element": "fhi.nokkel",
+          "id": "nokkel",
+          "element": "nokkel",
           "title": "Sentral tjeneste for koblingsnøkler",
-          "parent": "fhi",
+          "parent": null,
           "children": []
         },
         {
@@ -970,18 +1145,18 @@
           "kind": "sak",
           "technology": null,
           "relations": [
-            "ba1cwt"
+            "r1496cbaf44"
           ]
         },
         {
-          "id": "1pbatgm",
-          "source": "fhi.nokkel",
+          "id": "1h11or3",
+          "source": "nokkel",
           "target": "dataholdere",
           "label": "Løpenumre for populasjonen, reservasjoner filtrert bort",
           "kind": "nokkelflyt",
           "technology": null,
           "relations": [
-            "bxy5dv"
+            "rba233c59cd"
           ]
         },
         {
@@ -992,7 +1167,7 @@
           "kind": "uavklart",
           "technology": null,
           "relations": [
-            "13vjney"
+            "rf05fe4ded7"
           ]
         },
         {
@@ -1003,7 +1178,7 @@
           "kind": "uavklart",
           "technology": null,
           "relations": [
-            "6mjpeb"
+            "rb0c2abcd70"
           ]
         },
         {
@@ -1014,29 +1189,135 @@
           "kind": "uavklart",
           "technology": null,
           "relations": [
-            "1u9k623"
+            "rea42b37c17"
           ]
         },
         {
-          "id": "sy22qf",
+          "id": "1msauf2",
           "source": "reservasjon",
-          "target": "fhi.nokkel",
+          "target": "nokkel",
           "label": "Reservasjonsstatus",
           "kind": "nokkelflyt",
           "technology": null,
           "relations": [
-            "dbg9tr"
+            "rda755d1d21"
           ]
         },
         {
           "id": "3ly0p8",
           "source": "soker",
           "target": "spe",
-          "label": "Analyserer og tar ut godkjente resultater",
+          "label": "Analyserer og laster ned ikke-personlige resultater",
           "kind": null,
           "technology": null,
           "relations": [
-            "xh4lk0"
+            "rcddf385086"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funn",
+      "title": "Varsling om vesentlige funn",
+      "description": "Kjeden fra databruker via tilgangsorgan til dataholder følger av art. 61 nr. 5 og 58 nr. 3. Hvordan personen skal varsles i Norge, er åpent, derfor stiplet. Dette er en annen rettighet enn reservasjonen mot sekundærbruk.",
+      "nodes": [
+        {
+          "id": "soker",
+          "element": "soker",
+          "title": "Helsedatasøker og databruker",
+          "parent": null,
+          "children": []
+        },
+        {
+          "id": "innbygger",
+          "element": "innbygger",
+          "title": "Innbygger (registrert)",
+          "parent": null,
+          "children": []
+        },
+        {
+          "id": "fhi",
+          "element": "fhi",
+          "title": "Koordinerende tilgangsorgan (FHI)",
+          "parent": null,
+          "children": []
+        },
+        {
+          "id": "dataholdere",
+          "element": "dataholdere",
+          "title": "Dataholdere (helseregistre og andre)",
+          "parent": null,
+          "children": []
+        },
+        {
+          "id": "funn",
+          "element": "funn",
+          "title": "Norsk løsning for varsling om vesentlige funn",
+          "parent": null,
+          "children": []
+        },
+        {
+          "id": "helsenorge",
+          "element": "helsenorge",
+          "title": "Helsenorge (Norsk helsenett)",
+          "parent": null,
+          "children": []
+        }
+      ],
+      "edges": [
+        {
+          "id": "3lxrm5",
+          "source": "soker",
+          "target": "fhi",
+          "label": "Melder vesentlige funn",
+          "kind": "sak",
+          "technology": null,
+          "relations": [
+            "ra8cdd42809"
+          ]
+        },
+        {
+          "id": "ml9f34",
+          "source": "fhi",
+          "target": "dataholdere",
+          "label": "Informerer om funnet",
+          "kind": "sak",
+          "technology": null,
+          "relations": [
+            "rc6c48a3302"
+          ]
+        },
+        {
+          "id": "xusegk",
+          "source": "dataholdere",
+          "target": "funn",
+          "label": "Informerer personen eller behandleren",
+          "kind": "uavklart",
+          "technology": null,
+          "relations": [
+            "r13752bfdb1"
+          ]
+        },
+        {
+          "id": "dh88wv",
+          "source": "funn",
+          "target": "helsenorge",
+          "label": "Mulig kanal",
+          "kind": "uavklart",
+          "technology": null,
+          "relations": [
+            "rf9937431a5"
+          ]
+        },
+        {
+          "id": "1e9gkyk",
+          "source": "innbygger",
+          "target": "funn",
+          "label": "Kan be om ikke å bli informert",
+          "kind": "uavklart",
+          "technology": null,
+          "relations": [
+            "rf3025a5621"
           ]
         }
       ]
@@ -1054,28 +1335,35 @@
           "children": []
         },
         {
-          "id": "fhi",
-          "element": "fhi",
-          "title": "Koordinerende tilgangsorgan (FHI)",
+          "id": "fhiIdag",
+          "element": "fhiIdag",
+          "title": "Folkehelseinstituttet (FHI)",
           "parent": null,
           "children": [
-            "fhi.portal",
-            "fhi.hds",
-            "fhi.katalog"
+            "fhiIdag.portal",
+            "fhiIdag.hds",
+            "fhiIdag.katalog"
           ]
         },
         {
-          "id": "fhi.portal",
-          "element": "fhi.portal",
+          "id": "fhiIdag.portal",
+          "element": "fhiIdag.portal",
           "title": "helsedata.no",
-          "parent": "fhi",
+          "parent": "fhiIdag",
           "children": []
         },
         {
-          "id": "fhi.hds",
-          "element": "fhi.hds",
+          "id": "fhiIdag.hds",
+          "element": "fhiIdag.hds",
           "title": "Helsedataservice",
-          "parent": "fhi",
+          "parent": "fhiIdag",
+          "children": []
+        },
+        {
+          "id": "fhiIdag.katalog",
+          "element": "fhiIdag.katalog",
+          "title": "Munin, nasjonal metadatakatalog",
+          "parent": "fhiIdag",
           "children": []
         },
         {
@@ -1091,88 +1379,70 @@
           "title": "Dataholdere (helseregistre og andre)",
           "parent": null,
           "children": []
-        },
-        {
-          "id": "fhi.katalog",
-          "element": "fhi.katalog",
-          "title": "Munin, nasjonal metadatakatalog",
-          "parent": "fhi",
-          "children": []
         }
       ],
       "edges": [
         {
-          "id": "1i5zzg7",
+          "id": "taawos",
           "source": "soker",
-          "target": "fhi.portal",
+          "target": "fhiIdag.portal",
           "label": "Søker om data etter nasjonale regler",
           "kind": null,
           "technology": null,
           "relations": [
-            "1ri33fv"
+            "r51239b9c21"
           ]
         },
         {
-          "id": "qq8zc1",
-          "source": "fhi.portal",
-          "target": "fhi.hds",
+          "id": "18fa6v5",
+          "source": "fhiIdag.portal",
+          "target": "fhiIdag.hds",
           "label": "Søknad",
           "kind": "sak",
           "technology": null,
           "relations": [
-            "rz69bz"
+            "r651dbb7424"
           ]
         },
         {
-          "id": "2uall1",
-          "source": "fhi.portal",
-          "target": "fhi.katalog",
+          "id": "3uvllx",
+          "source": "fhiIdag.portal",
+          "target": "fhiIdag.katalog",
           "label": "Henter metadata til kilde- og variabelutforsker",
           "kind": "metadataflyt",
           "technology": null,
           "relations": [
-            "167lsd9"
+            "rb8f1421da9"
           ]
         },
         {
-          "id": "1080vxk",
-          "source": "fhi.portal",
+          "id": "1igz5qb",
+          "source": "fhiIdag.portal",
           "target": "idporten",
           "label": "Innlogging",
           "kind": null,
           "technology": null,
           "relations": [
-            "101nzlh"
+            "r395dc2234b"
           ]
         },
         {
-          "id": "1a46l4h",
-          "source": "fhi.hds",
+          "id": "1i8fndm",
+          "source": "fhiIdag.hds",
           "target": "dataholdere",
           "label": "Vedtak og bestilling av data",
           "kind": "sak",
           "technology": null,
           "relations": [
-            "btxt4e"
-          ]
-        },
-        {
-          "id": "k6upxx",
-          "source": "dataholdere",
-          "target": "fhi.katalog",
-          "label": "Datasettbeskrivelser (HealthDCAT-AP)",
-          "kind": "metadataflyt",
-          "technology": null,
-          "relations": [
-            "qnxcpo"
+            "r3f74f98519"
           ]
         }
       ]
     },
     {
       "id": "innbyggertjenester",
-      "title": "Innbyggertjenester: reservasjon og vesentlige funn",
-      "description": "Løsningsvalgene er åpne. Reservasjon mot sekundærbruk (art. 71) og retten til ikke å bli informert om funn (art. 58 nr. 3) er ulike rettigheter.",
+      "title": "Innbyggertjenester: reservasjon mot sekundærbruk",
+      "description": "Retten til å reservere seg følger av art. 71. Den norske løsningen er åpen.",
       "nodes": [
         {
           "id": "innbygger",
@@ -1189,40 +1459,16 @@
           "children": []
         },
         {
-          "id": "fhi",
-          "element": "fhi",
-          "title": "Koordinerende tilgangsorgan (FHI)",
-          "parent": null,
-          "children": [
-            "fhi.nokkel",
-            "fhi.sak"
-          ]
-        },
-        {
-          "id": "fhi.nokkel",
-          "element": "fhi.nokkel",
-          "title": "Sentral tjeneste for koblingsnøkler",
-          "parent": "fhi",
-          "children": []
-        },
-        {
-          "id": "fhi.sak",
-          "element": "fhi.sak",
-          "title": "Nye Søksak",
-          "parent": "fhi",
-          "children": []
-        },
-        {
-          "id": "funn",
-          "element": "funn",
-          "title": "Varsling om vesentlige funn",
-          "parent": null,
-          "children": []
-        },
-        {
           "id": "helsenorge",
           "element": "helsenorge",
           "title": "Helsenorge (Norsk helsenett)",
+          "parent": null,
+          "children": []
+        },
+        {
+          "id": "nokkel",
+          "element": "nokkel",
+          "title": "Sentral tjeneste for koblingsnøkler",
           "parent": null,
           "children": []
         }
@@ -1236,7 +1482,7 @@
           "kind": null,
           "technology": null,
           "relations": [
-            "xted6h"
+            "r057c9b5e48"
           ]
         },
         {
@@ -1247,7 +1493,7 @@
           "kind": null,
           "technology": null,
           "relations": [
-            "1lb8lke"
+            "recfe699d4a"
           ]
         },
         {
@@ -1258,40 +1504,18 @@
           "kind": "uavklart",
           "technology": null,
           "relations": [
-            "22vnff"
+            "ra0cc291763"
           ]
         },
         {
-          "id": "dh88wv",
-          "source": "funn",
-          "target": "helsenorge",
-          "label": "Mulig kanal",
-          "kind": "uavklart",
-          "technology": null,
-          "relations": [
-            "vo93g9"
-          ]
-        },
-        {
-          "id": "sy22qf",
+          "id": "1msauf2",
           "source": "reservasjon",
-          "target": "fhi.nokkel",
+          "target": "nokkel",
           "label": "Reservasjonsstatus",
           "kind": "nokkelflyt",
           "technology": null,
           "relations": [
-            "dbg9tr"
-          ]
-        },
-        {
-          "id": "rydmtl",
-          "source": "fhi.sak",
-          "target": "funn",
-          "label": "Vesentlige funn meldt av databrukeren",
-          "kind": "uavklart",
-          "technology": null,
-          "relations": [
-            "1dprdfk"
+            "rda755d1d21"
           ]
         }
       ]
@@ -1309,6 +1533,13 @@
           "children": []
         },
         {
+          "id": "fhi",
+          "element": "fhi",
+          "title": "Koordinerende tilgangsorgan (FHI)",
+          "parent": null,
+          "children": []
+        },
+        {
           "id": "innbygger",
           "element": "innbygger",
           "title": "Innbygger (registrert)",
@@ -1319,27 +1550,6 @@
           "id": "sentralplattform",
           "element": "sentralplattform",
           "title": "HealthData@EU sentralplattform",
-          "parent": null,
-          "children": []
-        },
-        {
-          "id": "andreLand",
-          "element": "andreLand",
-          "title": "Andre lands kontaktpunkter og tilgangsorganer",
-          "parent": null,
-          "children": []
-        },
-        {
-          "id": "reservasjon",
-          "element": "reservasjon",
-          "title": "Reservasjonsløsning for sekundærbruk",
-          "parent": null,
-          "children": []
-        },
-        {
-          "id": "fhi",
-          "element": "fhi",
-          "title": "Koordinerende tilgangsorgan (FHI)",
           "parent": null,
           "children": []
         },
@@ -1363,20 +1573,23 @@
           "title": "Eventuelle øvrige tilgangsorganer",
           "parent": null,
           "children": []
+        },
+        {
+          "id": "reservasjon",
+          "element": "reservasjon",
+          "title": "Reservasjonsløsning for sekundærbruk",
+          "parent": null,
+          "children": []
+        },
+        {
+          "id": "andreLand",
+          "element": "andreLand",
+          "title": "Andre lands kontaktpunkter og tilgangsorganer",
+          "parent": null,
+          "children": []
         }
       ],
       "edges": [
-        {
-          "id": "3lxrm5",
-          "source": "soker",
-          "target": "fhi",
-          "label": "Søker om data etter nasjonale regler",
-          "kind": null,
-          "technology": null,
-          "relations": [
-            "1ri33fv"
-          ]
-        },
         {
           "id": "16u77ma",
           "source": "soker",
@@ -1385,42 +1598,73 @@
           "kind": "sak",
           "technology": null,
           "relations": [
-            "tgktij"
+            "r9ce090a2d5"
+          ]
+        },
+        {
+          "id": "18pdfzp",
+          "source": "fhi",
+          "target": "sentralplattform",
+          "label": "Vedtak og status",
+          "kind": "sak",
+          "technology": null,
+          "relations": [
+            "r6c5d65b0a0"
+          ]
+        },
+        {
+          "id": "16rleol",
+          "source": "sentralplattform",
+          "target": "fhi",
+          "label": "Videresender søknaden",
+          "kind": "sak",
+          "technology": null,
+          "relations": [
+            "r5ff8f8aa41"
+          ]
+        },
+        {
+          "id": "1ls4xux",
+          "source": "sentralplattform",
+          "target": "andreLand",
+          "label": "Videresender søknaden",
+          "kind": "sak",
+          "technology": null,
+          "relations": [
+            "ra4125fccaf"
           ]
         },
         {
           "id": "ml9f34",
           "source": "fhi",
           "target": "dataholdere",
-          "label": "Vedtak og bestilling av data / Ber om data etter tillatelse / Løpenumre for populasjonen, reservasjoner filtrert bort",
-          "kind": null,
+          "label": "Ber om data etter tillatelse",
+          "kind": "sak",
           "technology": null,
           "relations": [
-            "btxt4e",
-            "ba1cwt",
-            "bxy5dv"
+            "r1496cbaf44"
           ]
         },
         {
           "id": "182p4rk",
           "source": "dataholdere",
           "target": "fhi",
-          "label": "Datasettbeskrivelser (HealthDCAT-AP)",
+          "label": "Datasettbeskrivelser",
           "kind": "metadataflyt",
           "technology": null,
           "relations": [
-            "qnxcpo"
+            "r8af6cbf360"
           ]
         },
         {
           "id": "3ly0p8",
           "source": "soker",
           "target": "spe",
-          "label": "Analyserer og tar ut godkjente resultater",
+          "label": "Analyserer og laster ned ikke-personlige resultater",
           "kind": null,
           "technology": null,
           "relations": [
-            "xh4lk0"
+            "rcddf385086"
           ]
         },
         {
@@ -1431,7 +1675,7 @@
           "kind": "uavklart",
           "technology": null,
           "relations": [
-            "6mjpeb"
+            "rb0c2abcd70"
           ]
         },
         {
@@ -1442,18 +1686,7 @@
           "kind": null,
           "technology": null,
           "relations": [
-            "xted6h"
-          ]
-        },
-        {
-          "id": "17hh1ch",
-          "source": "reservasjon",
-          "target": "fhi",
-          "label": "Reservasjonsstatus",
-          "kind": "nokkelflyt",
-          "technology": null,
-          "relations": [
-            "dbg9tr"
+            "r057c9b5e48"
           ]
         },
         {
@@ -1464,16 +1697,28 @@
           "kind": "uavklart",
           "technology": null,
           "relations": [
-            "sw4fqy"
+            "re975d725e5"
           ]
         }
       ]
     },
     {
       "id": "losninger",
-      "title": "Løsningene som skal etableres",
-      "description": "FHIs løsninger og de andre byggeklossene, med beslutningsstatus (farge) og implementasjonsstatus (tekst).",
+      "title": "Hva finnes, hva er besluttet, og hva vurderes?",
+      "description": "Løsningene i målbildet, med beslutningsstatus og implementasjonsstatus i teksten. Et forslag er ikke en beslutning.",
       "nodes": [
+        {
+          "id": "fhi",
+          "element": "fhi",
+          "title": "Koordinerende tilgangsorgan (FHI)",
+          "parent": null,
+          "children": [
+            "fhi.portal",
+            "fhi.katalog",
+            "fhi.ncp",
+            "fhi.sak"
+          ]
+        },
         {
           "id": "utlevering",
           "element": "utlevering",
@@ -1489,37 +1734,24 @@
           "children": []
         },
         {
-          "id": "fhi",
-          "element": "fhi",
-          "title": "Koordinerende tilgangsorgan (FHI)",
-          "parent": null,
-          "children": [
-            "fhi.portal",
-            "fhi.nokkel",
-            "fhi.katalog",
-            "fhi.ncp",
-            "fhi.sak"
-          ]
-        },
-        {
           "id": "fhi.portal",
           "element": "fhi.portal",
-          "title": "helsedata.no",
-          "parent": "fhi",
-          "children": []
-        },
-        {
-          "id": "fhi.nokkel",
-          "element": "fhi.nokkel",
-          "title": "Sentral tjeneste for koblingsnøkler",
+          "title": "helsedata.no utvidet for EHDS",
           "parent": "fhi",
           "children": []
         },
         {
           "id": "fhi.katalog",
           "element": "fhi.katalog",
-          "title": "Munin, nasjonal metadatakatalog",
+          "title": "Munin koblet til EU-katalogen",
           "parent": "fhi",
+          "children": []
+        },
+        {
+          "id": "nokkel",
+          "element": "nokkel",
+          "title": "Sentral tjeneste for koblingsnøkler",
+          "parent": null,
           "children": []
         },
         {
@@ -1553,18 +1785,7 @@
           "kind": "sak",
           "technology": null,
           "relations": [
-            "1i7ccr"
-          ]
-        },
-        {
-          "id": "2uall1",
-          "source": "fhi.portal",
-          "target": "fhi.katalog",
-          "label": "Henter metadata til kilde- og variabelutforsker",
-          "kind": "metadataflyt",
-          "technology": null,
-          "relations": [
-            "167lsd9"
+            "rc8c9627a1b"
           ]
         },
         {
@@ -1575,7 +1796,7 @@
           "kind": "metadataflyt",
           "technology": null,
           "relations": [
-            "1o33l50"
+            "recae14193f"
           ]
         },
         {
@@ -1586,7 +1807,7 @@
           "kind": "sak",
           "technology": null,
           "relations": [
-            "3g7gxv"
+            "re95457ef28"
           ]
         },
         {
@@ -1597,7 +1818,7 @@
           "kind": "uavklart",
           "technology": null,
           "relations": [
-            "6mjpeb"
+            "rb0c2abcd70"
           ]
         },
         {
@@ -1608,18 +1829,18 @@
           "kind": "uavklart",
           "technology": null,
           "relations": [
-            "1u9k623"
+            "rea42b37c17"
           ]
         },
         {
-          "id": "sy22qf",
+          "id": "1msauf2",
           "source": "reservasjon",
-          "target": "fhi.nokkel",
+          "target": "nokkel",
           "label": "Reservasjonsstatus",
           "kind": "nokkelflyt",
           "technology": null,
           "relations": [
-            "dbg9tr"
+            "rda755d1d21"
           ]
         }
       ]
@@ -1627,7 +1848,7 @@
     {
       "id": "soknad",
       "title": "Søknad fra et annet land",
-      "description": "Flerlandssøknad gjennom HealthData@EU til Norge, slik FHI beskriver flyten. Forutsetter at forordningen gjelder i Norge og at kontaktpunktet er utpekt.",
+      "description": "Flerlandssøknad gjennom HealthData@EU til Norge, slik FHI beskriver flyten. Forutsetter at forordningen gjelder i Norge og at kontaktpunktet er utpekt. Transportleddene står i visningen tilkobling.",
       "nodes": [
         {
           "id": "soker",
@@ -1647,13 +1868,6 @@
           "id": "sentralplattform",
           "element": "sentralplattform",
           "title": "HealthData@EU sentralplattform",
-          "parent": null,
-          "children": []
-        },
-        {
-          "id": "sentralInfra",
-          "element": "sentralInfra",
-          "title": "Sentral dispatcher og eDelivery-tilgangspunkt",
           "parent": null,
           "children": []
         },
@@ -1705,41 +1919,29 @@
           "kind": "sak",
           "technology": null,
           "relations": [
-            "tgktij"
+            "r9ce090a2d5"
           ]
         },
         {
-          "id": "1bhgelv",
+          "id": "ba76qu",
           "source": "sentralplattform",
-          "target": "sentralInfra",
-          "label": "Søknader og meldinger",
-          "kind": "sak",
-          "technology": null,
-          "relations": [
-            "vxqk89"
-          ]
-        },
-        {
-          "id": "4hao9r",
-          "source": "sentralInfra",
           "target": "fhi.ncp",
-          "label": "Søknader og søkerens svar (AS4)",
+          "label": "Videresender søknaden",
           "kind": "sak",
           "technology": null,
           "relations": [
-            "j3zr1g"
+            "r5ff8f8aa41"
           ]
         },
         {
-          "id": "r1cxy7",
+          "id": "175tb6u",
           "source": "fhi.ncp",
-          "target": "sentralInfra",
-          "label": "Status, vedtak, tillatelser og rapporter / Datasettposter",
-          "kind": null,
+          "target": "sentralplattform",
+          "label": "Vedtak og status",
+          "kind": "sak",
           "technology": null,
           "relations": [
-            "1gtce2z",
-            "rzk06s"
+            "r6c5d65b0a0"
           ]
         },
         {
@@ -1750,7 +1952,7 @@
           "kind": "sak",
           "technology": null,
           "relations": [
-            "3g7gxv"
+            "re95457ef28"
           ]
         },
         {
@@ -1761,18 +1963,18 @@
           "kind": "uavklart",
           "technology": null,
           "relations": [
-            "sw4fqy"
+            "re975d725e5"
           ]
         },
         {
-          "id": "1w6igpc",
-          "source": "sentralInfra",
+          "id": "1ls4xux",
+          "source": "sentralplattform",
           "target": "andreLand",
-          "label": "Videresending til andre lands kontaktpunkter",
+          "label": "Videresender søknaden",
           "kind": "sak",
           "technology": null,
           "relations": [
-            "lm8kx1"
+            "ra4125fccaf"
           ]
         },
         {
@@ -1783,7 +1985,52 @@
           "kind": null,
           "technology": null,
           "relations": [
-            "8vgla9"
+            "rd6cb1008eb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statistikk",
+      "title": "Forespørsel om statistikk",
+      "description": "Etter art. 69 får databrukeren bare et anonymisert statistisk svar, ikke tilgang til dataene bak. Visningen viser ingen teknisk rute.",
+      "nodes": [
+        {
+          "id": "soker",
+          "element": "soker",
+          "title": "Helsedatasøker og databruker",
+          "parent": null,
+          "children": []
+        },
+        {
+          "id": "fhi",
+          "element": "fhi",
+          "title": "Koordinerende tilgangsorgan (FHI)",
+          "parent": null,
+          "children": []
+        }
+      ],
+      "edges": [
+        {
+          "id": "3lxrm5",
+          "source": "soker",
+          "target": "fhi",
+          "label": "Forespørsel om helsedata",
+          "kind": "sak",
+          "technology": null,
+          "relations": [
+            "red3ea46bad"
+          ]
+        },
+        {
+          "id": "wit4el",
+          "source": "fhi",
+          "target": "soker",
+          "label": "Svar i anonymisert statistisk form",
+          "kind": "sak",
+          "technology": null,
+          "relations": [
+            "rb399bed955"
           ]
         }
       ]
@@ -1814,7 +2061,7 @@
         {
           "id": "fhi.katalog",
           "element": "fhi.katalog",
-          "title": "Munin, nasjonal metadatakatalog",
+          "title": "Munin koblet til EU-katalogen",
           "parent": "fhi",
           "children": []
         },
@@ -1863,7 +2110,7 @@
           "kind": "metadataflyt",
           "technology": null,
           "relations": [
-            "1o33l50"
+            "recae14193f"
           ]
         },
         {
@@ -1874,19 +2121,19 @@
           "kind": "sak",
           "technology": null,
           "relations": [
-            "3g7gxv"
+            "re95457ef28"
           ]
         },
         {
           "id": "r1cxy7",
           "source": "fhi.ncp",
           "target": "sentralInfra",
-          "label": "Status, vedtak, tillatelser og rapporter / Datasettposter",
+          "label": "Datasettposter / Status, vedtak, tillatelser og rapporter",
           "kind": null,
           "technology": null,
           "relations": [
-            "1gtce2z",
-            "rzk06s"
+            "r39be1e385b",
+            "r9cbacf17c9"
           ]
         },
         {
@@ -1897,7 +2144,7 @@
           "kind": "sak",
           "technology": null,
           "relations": [
-            "j3zr1g"
+            "r594937cdff"
           ]
         },
         {
@@ -1908,7 +2155,7 @@
           "kind": "sak",
           "technology": null,
           "relations": [
-            "vxqk89"
+            "r9350352ac6"
           ]
         },
         {
@@ -1919,7 +2166,7 @@
           "kind": "sak",
           "technology": null,
           "relations": [
-            "lm8kx1"
+            "r9a0b0c6d01"
           ]
         },
         {
@@ -1930,7 +2177,7 @@
           "kind": "uavklart",
           "technology": null,
           "relations": [
-            "1h5sft8"
+            "r5e43557a58"
           ]
         }
       ]

@@ -37,7 +37,7 @@ specification {
   tag ekstern
 
   // Beslutningsstatus (se references/00-kilder-merking-og-deling.md). Nøyaktig én per norsk element.
-  // Gjelder elementets rolle i målbildet for EHDS, ikke om systemet finnes.
+  // Gjelder elementets rolle i målbildet for EHDS. For fhiIdag og det under gjelder den dagens ordning.
   tag gjeldende
   tag besluttet
   tag forslag
@@ -50,6 +50,11 @@ specification {
   tag underUtvikling
   tag maEtableres
   tag ikkeAvklart
+
+  // Tagger på relasjoner som bare hører hjemme i enkelte visninger.
+  tag oversikt
+  tag funnkjede
+  tag statistikk
 
   // Relasjonstyper. «metadata» er et reservert ord i LikeC4, derfor heter typen metadataflyt.
   // Relasjoner uten type er brukerinteraksjon og innlogging.

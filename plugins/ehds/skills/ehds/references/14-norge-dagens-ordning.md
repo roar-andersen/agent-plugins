@@ -21,7 +21,7 @@ Helseregisterloven (HRL) regulerer tilgjengeliggjøring av helseopplysninger fra
 |---|---|---|
 | HRL § 19 a | Den dataansvarlige skal etter søknad tilgjengeliggjøre opplysninger når vilkårene er oppfylt: formål, rettslig grunnlag etter personvernforordningen art. 6 og 9, samtykker og reservasjoner respekteres, informasjonssikkerhet | [HRL § 19 a første ledd] |
 | HRL § 19 e | Dispensasjon fra taushetsplikten etter søknad | [HRL § 19 e første ledd] |
-| HRL § 19 f | Frist 30 virkedager fra fullstendig søknad, 60 virkedager ved sammenstilling av flere registre. Fristen kan utsettes ved særlige forhold | [HRL § 19 f] |
+| HRL § 19 f | Opplysningene skal gjøres tilgjengelige innen 30 virkedager fra fullstendig søknad, 60 virkedager ved sammenstilling av flere registre. Fristen kan utsettes når særlige forhold gjør den uforholdsmessig vanskelig å holde. Søkeren skal da få et foreløpig svar med grunnen og sannsynlig tidspunkt | [HRL § 19 f] |
 | HRL § 19 g | Betalingen kan ikke overstige de faktiske utgiftene | [HRL § 19 g] |
 | HRL § 19 h | Den dataansvarlige skal føre oversikt over tilgjengeliggjøringer og oppbevare den i minst ti år | [HRL § 19 h] |
 | HRL § 20 | Hjemmel for en nasjonal organisatorisk og teknisk løsning, lagt til et organ under departementet | [HRL § 20] |
@@ -35,7 +35,11 @@ Departementet beskriver ordningen slik: som hovedregel kan data tilgjengeliggjø
 - FHI avgjør søknader for registrene som er tatt inn i løsningen [FOR-NASJ-LOSNING § 4 første ledd].
 - Data gis som anonyme opplysninger eller i en lukket og sikker analyseinfrastruktur. Andre måter er bare tillatt når formålet gjør det nødvendig [FOR-NASJ-LOSNING § 4 andre ledd].
 - Ved sammenstilling kan FHI tildele særskilte løpenumre [FOR-NASJ-LOSNING § 5].
-- Registerforvalterne kan selv tilgjengeliggjøre data for egne lovpålagte oppgaver og for egen forskning som ikke skal sammenstilles med andre registre [FOR-NASJ-LOSNING § 10 tredje ledd].
+- Registerforvalterne kan selv tilgjengeliggjøre data i to tilfeller [FOR-NASJ-LOSNING § 10 tredje ledd]:
+  - *Bokstav a:* til registerforvalterens egne eller andre offentlige oppgaver, for eksempel statistikk, analyse, kvalitetsforbedring, planlegging, styring og beredskap.
+  - *Bokstav b:* til egen forskning, men bare når **begge** vilkårene er oppfylt: Forskningen krever forhåndsgodkjenning fra REK, og opplysningene skal ikke sammenstilles med andre registre.
+
+**Uavklart om bokstav b etter 1.11.2026.** Fra denne datoen trenger forskning som bare bruker registerdata, ikke forhåndsgodkjenning fra REK (se neste del). Slik forskning oppfyller da etter ordlyden ikke vilkåret i bokstav b, og søknaden hører under FHI (Tolkning). Forskriften viser til helseforskningsloven § 33, og forholdet til dagens lovtekst er ikke avklart i kildene. Si ikke at en registerforvalter kan avgjøre egen registerforskning uten å nevne dette.
 
 **Registrene.** Helsedataservice har hatt vedtaksmyndighet for 11 sentrale helseregistre siden 15.3.2023 [HD-VEDTAK «Vedtaksmyndighet hos Helsedataservice fra 15. mars»; FHI-HDS]. Registrene er:
 
@@ -47,17 +51,17 @@ Departementet beskriver ordningen slik: som hovedregel kan data tilgjengeliggjø
 
 [FOR-NASJ-LOSNING vedlegg bokstav a–k]
 
-FHI fastsatte 3.11.2026 en endringsforskrift. Den tar inn befolkningsbaserte helseundersøkelser som FHI er dataansvarlig for, som ny bokstav l, fra 1.1.2027 [FOR-2026-2261]. {NO-DAG-001}
+FHI fastsatte 3.11.2026 en endringsforskrift. Den tar inn befolkningsbaserte helseundersøkelser som FHI er dataansvarlig for, som ny bokstav l, fra 1.1.2027 [FOR-2026-2261]. {NO-DAG-001} {NO-DAG-008}
 
 Registerforvalterne tilrettelegger og leverer fortsatt dataene selv [HD-VEDTAK «Registerforvalterne vil fortsatt stå for tilgjengeliggjøring av data»]. Helsedataservice gir også dispensasjon fra taushetsplikten for disse registrene. Tjenesten behandler dessuten søknader om data fra pasientjournaler når de skal sammenstilles med registrene [HD-VEDTAK «Vedtak og søknad om dispensasjon fra taushetsplikt»].
 
 **Utdaterte navn.** Helsedata.no-siden og forskriften § 11 nevner fortsatt Direktoratet for e-helse. Etter § 1 er det FHI som forvalter løsningen [HD-VEDTAK; FOR-NASJ-LOSNING § 11].
 
-**helsedata.no.** Søknader om data fra helseregistre og helseundersøkelser som FHI har ansvar for, sendes via søknadsskjemaet på helsedata.no [FHI-SOK «Søk om data»]. Nettstedet fikk ny teknisk løsning 16.11.2026, og FHI overtok drift og vedlikehold fra en ekstern leverandør [HD-OMLEGGING «Endringer på helsedata.no etter teknisk omlegging»]. Andre endringer:
+**helsedata.no.** Søknader om data fra helseregistre og helseundersøkelser som FHI har ansvar for, sendes via søknadsskjemaet på helsedata.no [FHI-SOK «Søk om data»]. {NO-DAG-007} Nettstedet fikk ny teknisk løsning 16.11.2026, og FHI overtok drift og vedlikehold fra en ekstern leverandør [HD-OMLEGGING «Endringer på helsedata.no etter teknisk omlegging»]. Andre endringer:
 
 - Innloggingen gikk fra HelseID til ID-porten [HD-OMLEGGING «Få tilgang til eksisterende søknader»].
 - Kildeutforsker og Variabelutforsker bygger nå på metadata fra Munin, den nasjonale løsningen for metadata om helsedata [HD-OMLEGGING «Ny løsning for å utforske datakilder og variabler»].
-- Fra 1.1.2027 går kommunikasjon med søkere via e-post i stedet for Mine sider [HD-FORSIDE].
+- For søknader som sendes inn fra og med 1.1.2027, går kommunikasjonen via e-post i stedet for meldinger på Mine sider. Endringen gjelder ikke søknader sendt inn tidligere [HD-FORSIDE].
 
 ## Forskningsetisk godkjenning og pasientjournaldata
 
@@ -67,7 +71,7 @@ Registerforvalterne tilrettelegger og leverer fortsatt dataene selv [HD-VEDTAK �
 
 ## Frister, priser og tall
 
-**Frister.** Lovfristen er 30 eller 60 virkedager [HRL § 19 f]. Departementet skriver at 30-dagersfristen «i praksis brytes» [HN pkt. 7.5.3.2, s. 123]. Forslaget om tre måneders frist står i `15-norge-spor-kanaler-og-likebehandling.md`. {NO-DAG-005}
+**Frister.** Lovfristen for å gjøre opplysningene tilgjengelige er 30 eller 60 virkedager [HRL § 19 f]. Den gjelder altså utleveringen, ikke bare vedtaket. Departementet skriver at 30-dagersfristen «i praksis brytes» [HN pkt. 7.5.3.2, s. 123]. Forslaget om tre måneders frist står i `15-norge-spor-kanaler-og-likebehandling.md`. {NO-DAG-005}
 
 **Tall for 2025** [FHI-NYHET-2026-01-23 «I 2025 har ventetiden på helsedata gått ned»; «Økt etterspørsel etter helsedata»]:
 
@@ -83,7 +87,7 @@ Prop. 1 S oppgir de samme saksbehandlingstidene [P1S-2026 kap. 745, s. 176]. {NO
 | Element | Pris eller regel |
 |---|---|
 | Grunnpris | 1 500 kr for én datakilde, 3 000 kr for flere (eks. mva.) |
-| Timepris | 1 155 kr. «Fra 1. januar 2027 øker FHI timeprisen til 1800 kroner.» |
+| Timepris | 1 155 kr. «Fra 1. januar 2027 øker FHI timeprisen til 1800 kroner.» Den nye prisen gjelder timer som føres fra denne datoen, også i saker som er sendt inn tidligere |
 | Gratis | Klagesaker. Studenter på masternivå eller lavere som søker om anonyme data, opptil seks timer teknisk saksbehandling |
 | Fakturering | Hver virksomhet fakturerer sin del. Det vurderes å samle faktureringen hos Helsedataservice |
 
@@ -100,15 +104,17 @@ Den rettslige adgangen og den tekniske muligheten er to forskjellige ting.
 
 {NO-DAG-002}
 
-Når EHDS gjelder i Norge, kan søkere fra andre land søke gjennom HealthData@EU og sitt eget nasjonale kontaktpunkt. Se `06-grenseoverskridende-tilgang.md` og `16-norge-malbilde-losninger-og-ansvar.md`.
+Når EHDS gjelder i Norge, kan den som trenger data fra flere land, sende én søknad. Den sendes til tilgangsorganet i landet der søkeren har hovedetablering, til tilgangsorganet i et land der en av dataholderne er etablert, eller gjennom Kommisjonens tjeneste i HealthData@EU [EHDS art. 67 nr. 3]. {EU-ACCESS-201} Kontaktpunktet er en organisatorisk og teknisk port mellom landet og HealthData@EU [EHDS art. 75 nr. 1]. Det er ikke stedet søkeren sender søknaden. Se `06-grenseoverskridende-tilgang.md` og `16-norge-malbilde-losninger-og-ansvar.md`.
 
 ## Statustabell
 
 | Påstand | Status | Kilde | ID |
 |---|---|---|---|
-| Helsedataservice i FHI avgjør søknader for 11 sentrale helseregistre. Befolkningsbaserte helseundersøkelser i FHI kommer med fra 1.1.2027 | Gjeldende; endringen Besluttet | [FOR-NASJ-LOSNING § 4; vedlegg]; [FOR-2026-2261] | {NO-DAG-001} |
+| Helsedataservice i FHI avgjør søknader for 11 sentrale helseregistre | Gjeldende | [FOR-NASJ-LOSNING § 4; vedlegg] | {NO-DAG-001} |
+| Befolkningsbaserte helseundersøkelser som FHI er dataansvarlig for, tas inn fra 1.1.2027 | Besluttet | [FOR-2026-2261] | {NO-DAG-008} |
+| helsedata.no er søknadsportalen i dagens ordning, driftet av FHI | Gjeldende | [FHI-SOK «Søk om data»]; [HD-OMLEGGING «Endringer på helsedata.no etter teknisk omlegging»] | {NO-DAG-007} |
 | Søkere fra hele EU/EØS har samme rettslige adgang, men uten norsk e-ID kan man ikke sende inn søknad på helsedata.no (per 21.12.2026) | Gjeldende | [HN pkt. 7.1.2, s. 94]; [HD-OMLEGGING «Midlertidige begrensninger for søkere uten norsk e-ID»] | {NO-DAG-002} |
 | Forskning som bare bruker data fra helseregistre, trenger ikke REK-forhåndsgodkjenning fra 1.11.2026 | Gjeldende | [HFL § 9 andre ledd] | {NO-DAG-003} |
 | 2025: 3–6 måneder fra fullstendig søknad til utlevering, 523 vedtak, rundt 30 prosent flere søknader | Gjeldende | [FHI-NYHET-2026-01-23] | {NO-DAG-004} |
-| Lovfristen er 30 eller 60 virkedager og brytes i praksis | Gjeldende | [HRL § 19 f]; [HN pkt. 7.5.3.2, s. 123] | {NO-DAG-005} |
+| Lovfristen for å gjøre data tilgjengelige er 30 eller 60 virkedager og brytes i praksis | Gjeldende | [HRL § 19 f]; [HN pkt. 7.5.3.2, s. 123] | {NO-DAG-005} |
 | Timeprisen hos FHI øker til 1 800 kr fra 1.1.2027 | Besluttet | [HD-PRISER «Timepris»] | {NO-DAG-006} |

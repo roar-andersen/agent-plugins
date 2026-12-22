@@ -1,6 +1,6 @@
 # Innbyggerrettigheter og tjenester ved sekundærbruk
 
-Fila dekker innbyggerens rettigheter ved sekundærbruk etter EHDS og de norske tjenestene som planlegges for dem. Rettighetene er retten til å reservere seg (art. 71), retten til informasjon om vesentlige funn og retten til ikke å bli informert (art. 58 nr. 3) og tilgangsorganets informasjonsplikt (art. 58). Fila viser også grenseflaten mot reservasjon ved primærbruk. Rettighetene gjelder i EU. I Norge gjelder de først etter EØS-innlemmelse og norsk gjennomføring (se `13-norge-rettslig-status-og-lovarbeid.md`).
+Fila dekker innbyggerens rettigheter ved sekundærbruk etter EHDS og de norske tjenestene som planlegges for dem. Rettighetene er retten til å reservere seg (art. 71), retten til informasjon om vesentlige funn og retten til ikke å bli informert (art. 58 nr. 3) og tilgangsorganets informasjonsplikt (art. 58). Fila viser også grenseflaten mot reservasjon ved primærbruk. Rettighetene er vedtatt, men anvendes i EU først fra 26.3.2029 [EHDS art. 105]. I Norge gjelder de først etter EØS-innlemmelse og norsk gjennomføring (se `13-norge-rettslig-status-og-lovarbeid.md`).
 
 Søkeord: reservasjon, reservasjonsrett, opt-out, right to opt out, art. 71, art. 71 nr. 3, art. 71 nr. 4, unntak fra reservasjonsretten, lovforslaget § 14, vesentlige funn, significant finding, art. 58 nr. 3, art. 61 nr. 5, rett til ikke å bli informert, right to request not to be informed, innsyn, Helsenorge, reservasjonsregister, felles reservasjonsregister, art. 8, art. 10, KPR-forskriften § 2-2, helseforskningsloven § 28
 
@@ -18,7 +18,7 @@ Søkeord: reservasjon, reservasjonsrett, opt-out, right to opt out, art. 71, art
 
 **Forordningen.** Fysiske personer kan når som helst og uten å oppgi grunn reservere seg mot at personlige elektroniske helsedata om dem behandles for sekundærbruk (right to opt out). Reservasjonen kan trekkes tilbake [EHDS art. 71 nr. 1]. Statene skal tilby en tilgjengelig og lettfattelig ordning for å reservere seg [EHDS art. 71 nr. 2].
 
-**Tidspunktet.** Reservasjonen gjelder datatillatelser og forespørsler som gis eller godkjennes etter at personen har reservert seg. Behandling etter tillatelser som allerede var gitt, berøres ikke [EHDS art. 71 nr. 3].
+**Tidspunktet.** Reservasjonen gjelder datatillatelser og forespørsler som gis eller godkjennes etter at personen har reservert seg. Behandling etter tillatelser som allerede var gitt, berøres ikke. Reservasjonen virker bare når dataene kan knyttes til personen i datasettet [EHDS art. 71 nr. 3].
 
 **Hva reservasjonen omfatter etter høringsnotatet** [HN pkt. 7.5.3.3, s. 123–124]:
 
@@ -26,7 +26,7 @@ Søkeord: reservasjon, reservasjonsrett, opt-out, right to opt out, art. 71, art
 - Den gjelder tilgjengeliggjøringen. Den berører ikke innsamling og lagring hos dataholderen.
 - Data om en person som har reservert seg, kan heller ikke anonymiseres med sikte på tilgjengeliggjøring.
 
-Dataholderen trenger ikke å beholde eller skaffe opplysninger bare for å kunne identifisere personer som har reservert seg [EHDS art. 71 nr. 8].
+Når formålet med dataholderens behandling ikke eller ikke lenger krever at personen identifiseres, trenger dataholderen ikke å beholde eller skaffe opplysninger bare for å kunne oppfylle reservasjonsretten [EHDS art. 71 nr. 8].
 
 **Bare EHDS-sporet.** Reservasjonen gjelder ikke tilgjengeliggjøring etter nasjonale regler [PR-2026-10-08 sak 37/26, s. 10; HN pkt. 7.1.3.3, s. 98]. Se `15-norge-spor-kanaler-og-likebehandling.md`.
 
@@ -34,13 +34,12 @@ Dataholderen trenger ikke å beholde eller skaffe opplysninger bare for å kunne
 
 ## Unntak fra reservasjonsretten (art. 71 nr. 4)
 
-Staten kan i nasjonal lov gi en ordning som gjør data tilgjengelige selv om personen har reservert seg. Alle disse vilkårene må være oppfylt [EHDS art. 71 nr. 4]:
+Staten kan i nasjonal lov gi en ordning som gjør data tilgjengelige selv om personen har reservert seg. Unntaket finnes altså ikke uten nasjonal hjemmel. Alle radene i tabellen må være oppfylt. For formålet holder det med **ett** av alternativene i eller ii [EHDS art. 71 nr. 4]:
 
 | Vilkår | Innhold |
 |---|---|
 | Bokstav a, søker | Offentlig organ eller EU-organ med mandat innen folkehelse, eller en annen enhet som utfører offentlige oppgaver innen folkehelse eller handler på vegne av en offentlig myndighet |
-| Bokstav a i, formål | Formålene i art. 53 nr. 1 bokstav a–c |
-| Bokstav a ii, formål | Vitenskapelig forskning av viktige grunner av allmenn interesse |
+| Bokstav a, formål | Behandlingen er nødvendig for **enten** (i) formålene i art. 53 nr. 1 bokstav a–c, **eller** (ii) vitenskapelig forskning av viktige grunner av allmenn interesse |
 | Bokstav b | Dataene kan ikke skaffes på annen måte i tide og like effektivt |
 | Bokstav c | Søkeren har gitt begrunnelsen etter art. 68 nr. 1 bokstav g eller art. 69 nr. 2 bokstav g |
 
@@ -92,9 +91,14 @@ FHI planlegger at den sentrale tjenesten for koblingsnøkler skal gi grunnlag fo
 
 ## Grenseflaten mot primærbruk
 
-Forordningen gir også en rett til å reservere seg mot deling ved primærbruk (art. 8), og statene kan ha egne regler om det (art. 10). Primærbruk står i `01-ehds-oversikt-og-tidslinje.md`.
+To ordninger ved primærbruk må holdes fra hverandre:
 
-Høringsnotatet sier om primærbruk: «Det kan være hensiktsmessig å vurdere om det bør etableres et felles reservasjonsregister». Departementet vil se dette i sammenheng med reservasjonen mot sekundærbruk [HN pkt. 5.2.3.7, s. 46]. Et felles register vil være en teknisk samordning. De to reservasjonene har forskjellig rettsgrunnlag (art. 8 og art. 71) og forskjellig virkning (Tolkning). Høringsnotatet nevner også at en kobling til reservasjonen mot primærbruk kan gi tilleggsgevinst [HN pkt. 7.5.3.3, s. 124].
+- **Begrense tilgangen (art. 8):** Pasienten har rett til å begrense helsepersonells og tjenesteyteres tilgang til hele eller deler av opplysningene [EHDS art. 8].
+- **Reservere seg (art. 10):** Statene *kan* i nasjonal rett gi en rett til å reservere seg mot tilgang gjennom de angitte tjenestene [EHDS art. 10 nr. 1]. Ordningen er valgfri for staten.
+
+Reservasjonen mot sekundærbruk i art. 71 er derimot noe alle landene må tilby. Primærbruk står i `01-ehds-oversikt-og-tidslinje.md`.
+
+Høringsnotatet sier om primærbruk: «Det kan være hensiktsmessig å vurdere om det bør etableres et felles reservasjonsregister». Departementet vil se dette i sammenheng med reservasjonen mot sekundærbruk [HN pkt. 5.2.3.7, s. 46]. Et felles register vil være en teknisk samordning. En reservasjon mot primærbruk vil bygge på nasjonale regler etter art. 10, og reservasjonen mot sekundærbruk på art. 71. Virkningene er forskjellige. Skal registeret også dekke begrensning av tilgang etter art. 8, er det et tredje valg (Tolkning). Høringsnotatet nevner også at en kobling til reservasjonen mot primærbruk kan gi tilleggsgevinst [HN pkt. 7.5.3.3, s. 124].
 
 ## Norske tjenester og løsningsvalg
 

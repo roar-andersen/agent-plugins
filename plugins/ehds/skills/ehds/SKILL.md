@@ -1,6 +1,6 @@
 ---
 name: ehds
-description: Gives source-based knowledge about the European Health Data Space (EHDS, Regulation (EU) 2025/327), mainly secondary use of electronic health data across borders and its implementation in Norway. Covers health data access bodies, data permits and data requests, multi-country applications through HealthData@EU, secure processing environments, metadata and HealthDCAT-AP, fees and penalties, implementing acts, the Norwegian legislative work, FHI's role, the two proposed legal tracks, planned national solutions and citizen rights such as opt-out. Each claim is marked with decision status, implementation status and source. Includes an architecture model with diagram scripts (Mermaid, C4-PlantUML), presentation material and a source watch (modes status, sjekk, oppdater). Use whenever the user asks about EHDS, the European health data space, secondary use of health data, HealthData@EU, helsedatatilgangsorgan or HDAB, the Norwegian EHDS law, or wants diagrams, presentations or a freshness check of this knowledge.
+description: Source-based knowledge about the European Health Data Space (EHDS, helsedataforordningen, Regulation (EU) 2025/327), mainly secondary use of health data (sekundærbruk av helsedata) and implementation in Norway. Covers health data access bodies (HDAB, helsedatatilgangsorgan), data permits and requests, multi-country applications via HealthData@EU, secure processing environments, HealthDCAT-AP metadata, fees, implementing acts, the Norwegian bill, FHI's role, the two proposed legal tracks, national solutions, opt-out (reservasjon) and significant findings. Claims carry source and decision status, and implementation status where relevant. Includes an architecture model with diagram scripts, presentation material and a source watch (status, sjekk, oppdater). Use when the user asks about EHDS, det europeiske helsedataområdet, secondary use of health data in the EU or Norway, or wants EHDS diagrams, presentations or a freshness check.
 ---
 
 # EHDS: sekundærbruk av helsedata i EU og Norge
@@ -14,7 +14,7 @@ Svar på norsk bokmål med mindre brukeren ber om noe annet.
 Les `knowledgeDate` og `staleAfterDays` i `lookup/knowledge-basis.json`. Kunnskapsdatoen er datoen da grunnlaget sist ble kontrollert mot kildene.
 
 - Er det gått mer enn `staleAfterDays` dager siden kunnskapsdatoen, si det i svaret. Tilby da `status` eller `sjekk` (se under).
-- Spørsmål om hva som er besluttet, vedtatt eller på høring, besvares «per <kunnskapsdato>». Nye rettsakter, norske beslutninger og frister endrer seg raskt.
+- Spørsmål om hva som er besluttet, vedtatt eller på høring, besvares «per <kunnskapsdato>». Kjør `kildevakt.py status` når svaret avhenger av en frist, og si fra om en frist er nær eller en nøkkelkilde står for tur. Nye rettsakter, norske beslutninger og frister endrer seg raskt.
 
 ## Slik svarer du
 
@@ -22,7 +22,7 @@ Les `knowledgeDate` og `staleAfterDays` i `lookup/knowledge-basis.json`. Kunnska
 2. Hold deg til det referansene sier. Oppgi kildemerket, for eksempel `[EHDS art. 67 nr. 3]` eller `[HN pkt. 7.1.3.3, s. 98]`. Kildene er forklart i `lookup/knowledge-basis.json`.
 3. Vis status når svaret gjelder noe som ikke er gjeldende rett eller i bruk. Skriv for eksempel «foreslått, ikke besluttet» eller «åpent».
 4. Skill mellom hva forordningen krever i EU og hva som gjelder i Norge. Forordningen gjelder ikke i Norge før den er innlemmet i EØS-avtalen og gjennomført i norsk lov.
-5. Merk egne vurderinger som tolkning. Finn aldri på artikkelnumre, datoer eller beslutninger. Mangler grunnlaget svar, si det og pek på `18-apne-sporsmal-og-beslutninger.md` eller på søk i kildene.
+5. Merk egne vurderinger som tolkning. Finn aldri på artikkelnumre, datoer eller beslutninger. Mangler grunnlaget svar, si det og pek på `references/18-apne-sporsmal-og-beslutninger.md` eller på søk i kildene.
 
 ## Kart over referansene
 
@@ -67,10 +67,11 @@ Regler:
 
 Typiske feller:
 
-- Forordningen trådte i kraft 25.3.2025. Sekundærbruk gjelder i EU fra 26.3.2029, med unntak.
+- Forordningen trådte i kraft 25.3.2025. Sekundærbruk, også reservasjonsretten og tilgangsorganenes plikter, anvendes i EU først fra 26.3.2029, med unntak. Oppgi datoen for den konkrete regelen.
 - FHI er utpekt som koordinerende tilgangsorgan. FHI er bare foreslått som nasjonalt kontaktpunkt, og antallet tilgangsorganer er åpent.
 - Kanal og spor er ulike ting. Kanalen er stedet søknaden sendes inn, sporet er regelverket den behandles etter. Om kanalen avgjør sporet, er åpent (se 15).
-- Release 9 av HealthData@EU sender metadata og saksopplysninger, ikke helsedata.
+- Release 9 av HealthData@EU sender metadata og saksopplysninger, ikke helsedata. Det beskriver utgivelsen og er ikke en regel.
+- helsedata.no er portalen i dagens ordning. At den også skal brukes for EHDS, er et forslag.
 
 ## Diagrammer og presentasjoner
 
@@ -83,14 +84,14 @@ python scripts/diagram.py plantuml soknad       # C4-PlantUML, valgfritt
 python scripts/diagram.py forklaring soknad     # status, påstander og kilder per boks
 ```
 
-Bruk `python3` der `python` ikke finnes. Lever Mermaid-koden sammen med forklaringstabellen. Følg diagramreglene i 19. Tegn aldri via eksterne nettjenester som gjør diagramkode om til bilde.
+Bruk `python3` der `python` ikke finnes. Lever Mermaid-koden sammen med forklaringstabellen. Følg diagramreglene i `references/19-arkitektur-diagrammer-og-formidling.md`. Tegn aldri via eksterne nettjenester som gjør diagramkode om til bilde.
 
 Til presentasjoner: `assets/kjernefortelling.md` er fortellingen i klarspråk med status per punkt. `assets/presentasjonsdreiebok.md` har lysbilder med en gjennomgående sak.
 
 ## Deling
 
 - Grunnlaget i skillen er offentlig og bygger bare på offentlige kilder.
-- Interne opplysninger brukes bare når brukeren selv peker på et privat tillegg i økten (se 00). De legges aldri inn i pluginen.
+- Interne opplysninger brukes bare når brukeren selv peker på et privat tillegg i økten (se `references/00-kilder-merking-og-deling.md`). De legges aldri inn i pluginen.
 - Interne navn og opplysninger sendes aldri til nettsøk, eksterne diagramtjenester eller offentlige CI-jobber.
 - Ber brukeren deg legge inn en intern opplysning i grunnlaget, avslå det og forklar ordningen med privat tillegg. Merking som «foreløpig» gjør ikke internt materiale delbart.
 

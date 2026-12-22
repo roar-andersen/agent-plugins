@@ -31,7 +31,7 @@ Release 9-dokumentene sier selv at dokumentasjonen er «without prejudice to the
 
 ## Release 9: dokumentene
 
-Kommisjonen (DG SANTE, Directorate R, IT-enheten) publiserte i desember 2026 «HealthData@EU Central Platform and infrastructure, and DG SANTE Test Portal – Open-source Release 9» [R9-149 s. 1–4]. Utgivelsen omfatter tre leveranser: sentralplattformen (Central Platform), infrastrukturen som kobler de tilkoblede enhetene til plattformen (HealthData@EU Infrastructure), og en testportal som bare skal brukes til ende-til-ende-testing (DG SANTE Test Portal) [R9-149 s. 1; kap. 2.1, s. 9]. Programvaren og dokumentasjonen publiseres på code.europa.eu [R9-152 kap. 1, s. 8].
+Kommisjonen (DG SANTE, Directorate R, IT-enheten) publiserte i desember 2026 «HealthData@EU Central Platform and infrastructure, and DG SANTE Test Portal Open-source Release 9» [R9-149 s. 1–4]. Utgivelsen omfatter tre leveranser: sentralplattformen (Central Platform), infrastrukturen som kobler de tilkoblede enhetene til plattformen (HealthData@EU Infrastructure), og en testportal som bare skal brukes til ende-til-ende-testing (DG SANTE Test Portal) [R9-149 s. 1; kap. 2.1, s. 9]. Programvaren og dokumentasjonen publiseres på code.europa.eu [R9-152 kap. 1, s. 8].
 
 | Kilde-ID | Dokument | Katalognr. | DOI | Publisert |
 |---|---|---|---|---|
@@ -154,6 +154,12 @@ Per 21.12.2026 er det ikke bekreftet at Release 9 er satt i produksjon {EU-INFRA
 - Kildekoden på code.europa.eu har commits med tittelen «Release 9» fra 11.12.2026. Prosjektene har ingen versjonsmerker (tags) [HDEU-CODE].
 - Kommisjonens EHDS-side sier ikke når HealthData@EU settes i drift [EC-EHDS].
 - Kapittel IV anvendes først fra 26.3.2029 [EHDS art. 105]. Før det har en søknad gjennom plattformen ingen virkning etter EHDS (Tolkning).
+
+## Norsk deltakelse i pilot og samarbeid
+
+Helsedirektoratet skriver at Norge deltar i en pilot og i utviklingen av infrastrukturen. For sekundærbruk nevner siden at FHI og Helsedirektoratet deltar i praksisfellesskapet for tilgangsorganer (HDABs-CoP) og i TEHDAS2, QUANTUM og SPUHiN [HDIR-EHDS «Infrastruktur»; listen «sentrale myndighetssamarbeid på sekundærbruk av helsedata»]. Siden er sist faglig endret 31.8.2026 og lest 22.12.2026.
+
+Deltakelse i pilot og prosjekter betyr ikke at Norge er formelt tilknyttet HealthData@EU, at noe er i produksjon, eller at noen har fått driftsansvaret for SPE i Norge (Tolkning). Tilknytning forutsetter EØS-innlemmelse og et utpekt kontaktpunkt. Se `13-norge-rettslig-status-og-lovarbeid.md`.
 
 ## Status
 

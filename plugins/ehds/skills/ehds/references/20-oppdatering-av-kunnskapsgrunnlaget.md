@@ -29,7 +29,7 @@ Er det uklart hva brukeren vil, kjør `sjekk` og spør før `oppdater`. Kjører 
 1. **Les kilden selv.** Søketreff, sammendrag og hjelpeagentens parafrase er ledetråder, ikke belegg. En endring krever at dokumentet eller siden er åpnet og lest. Det en hjelpeagent har åpnet og sitert ordrett med adresse og dato, regnes som lest.
 2. **Ingen hukommelse som kilde.** Det modellen husker om EHDS eller norske forhold, kan være utdatert.
 3. **Statusløft krever beslutningsdokument.** Se `00-kilder-merking-og-deling.md`. Noe vedtatt som ikke er trådt i kraft, får Besluttet med `effectiveFrom` og en rad i kalenderen. Når datoen er passert og ikrafttredelsen står fast, blir det Gjeldende.
-4. **Aldri ny dato på noe som ikke er kontrollert.** `checkedAt` og `lastSuccessfulCheck` endres bare for kilder som faktisk er lest. En mislykket henting registreres som forsøk (`kildevakt.py marker ID --resultat feil`) og gjør ikke grunnlaget nyere. `knowledgeDate` settes bare etter full gjennomgang.
+4. **Aldri ny dato på noe som ikke er kontrollert.** `checkedAt` og `lastSuccessfulCheck` endres bare for kilder som faktisk er lest. En mislykket henting registreres som forsøk (`kildevakt.py marker ID --resultat feil`) og gjør ikke grunnlaget nyere. `knowledgeDate` settes bare etter full gjennomgang. Derfor kan `checkedAt` for en enkeltkilde være nyere enn `knowledgeDate`, men aldri fram i tid.
 5. **Ingenting forsvinner sporløst.** Fjernet eller endret innhold beskrives i PR-en med før og etter. Git har historikken.
 6. **Bare offentlige kilder i repoet.** Ingen kildekopier, ingen lokale stier, ingen opplysninger fra et privat tillegg. Nedlastinger legges i en ny midlertidig mappe utenfor repoet (`kildevakt.py hent` gjør det).
 7. **Diskresjon.** Ingen personnavn. Send ikke interne navn eller opplysninger fra et privat tillegg i nettsøk.
@@ -49,7 +49,7 @@ Er det uklart hva brukeren vil, kjør `sjekk` og spør før `oppdater`. Kjører 
 
 Skriptene i tabellen kjøres fra skillmappen (`skills/ehds` i pluginen). `scripts/plugin_versions.py` og testene (`python -m unittest discover -s tests -v`) kjøres fra repoets rot. Bruk `python3` der `python` ikke finnes.
 
-Den lokale tilstandsfila ligger som standard i `~/.local/state/ehds-plugin/kildevakt-status.json` (Windows: `%LOCALAPPDATA%\ehds-plugin\`). Den holder kontroller gjort i `sjekk`-modus, så `status` vet hva som er sjekket siden siste PR. Skriptet nekter å legge den i repoet.
+Den lokale tilstandsfila ligger som standard i `~/.local/state/ehds-plugin/kildevakt-status.json` (på Windows i `ehds-plugin` under brukerens lokale programdata). Den holder kontroller gjort i `sjekk`-modus, så `status` vet hva som er sjekket siden siste PR. Det som er ført med `--sett`, vises i `status` helt til det er innarbeidet, også når kilden ikke står for tur. Skriv aldri privat innhold der. Skriptet nekter å legge den i repoet.
 
 Henting: EUR-Lex svarer ofte med tomt innhold til skript. Bruk Cellar: `python scripts/kildevakt.py hent http://publications.europa.eu/resource/celex/<CELEX> --accept application/xhtml+xml`. regjeringen.no, efta.int og komitologiregisteret avviser ofte enkle klienter (metoden `webfetch` i kildevakten): bruk agentens nettverktøy eller en nettleser. PDF-tekst krever pypdf, for eksempel med `uvx --with pypdf python -I scripts/kildevakt.py hent <url>`.
 
@@ -59,11 +59,11 @@ Henting: EUR-Lex svarer ofte med tomt innhold til skript. Bruk Cellar: `python s
 
 **Steg 1: Oversikt.** Kjør `python scripts/kildevakt.py status`. Les `SKILL.md`, de referansene funnene kan gjelde, og `18-apne-sporsmal-og-beslutninger.md`. Søk omtrent 30 dager lenger bakover enn forrige kontroll: dokumenter legges ofte ut senere enn datoen de bærer.
 
-**Steg 2: Kalenderen.** For hver passert hendelse: finn ut hva som skjedde, fra kilden raden viser til. En rad med bare måned regnes som passert når måneden har begynt. Rader uten dato sjekkes hver gang. Søk også i referansene etter formuleringer som kan være passert: «fra 1.1.2027», «ventes», «planlagt», «per <dato>».
+**Steg 2: Kalenderen.** For hver passert hendelse: finn ut hva som skjedde, fra kilden raden viser til. En rad med bare måned regnes som passert når måneden har begynt. Frister og perioder (`kind`) løper ut dagen og står som «i dag» på selve datoen. Kontroller utfallet på nytt dagen etter. Rader uten dato sjekkes hver gang. Søk også i referansene etter formuleringer som kan være passert: «fra 1.1.2027», «ventes», «planlagt», «per <dato>».
 
-**Steg 3: Maskinelle sjekker.** `python scripts/kildevakt.py sjekk-eu` og `python scripts/kildevakt.py sjekk-stortinget`. Nye rettsakter, rettelser, initiativer og endrede høringsfrister leses i kilden før de brukes.
+**Steg 3: Maskinelle sjekker.** `python scripts/kildevakt.py sjekk-eu` og `python scripts/kildevakt.py sjekk-stortinget`. Nye rettsakter, rettelser, initiativer, endrede høringsfrister og endrede planperioder leses i kilden før de brukes. «IKKE SJEKKET» eller «Kjent, men ikke i svaret» betyr at dekningen ikke er full. Skriv da ikke «ingen endringer». Stortingssjekken bruker inneværende sesjon og søker bare i titler, så åpne også departementets og Stortingets sider.
 
-**Steg 4: Kildene som står for tur.** For hver: åpne inngangen, sammenlign med `lastSeen` og se etter det `lookFor` beskriver. Sammenlign også med grunnlaget: står det noe i kilden som mangler eller motsier referansene? Les nytt innhold. Lange dokumenter: les innholdsfortegnelsen og alle deler om sekundærbruk, og si hva du ikke leste. Prøv en annen vei ved feil, og skill en lest arkivkopi fra en fungerende direktelenke. Uavhengige oppslag kan gjøres parallelt av hjelpeagenter: gi dem inngangen og hva de skal se etter, og be om korte ordrette sitater med adresse og dato.
+**Steg 4: Kildene som står for tur.** Begynn med det `status` viser som sett lokalt, men ikke ført. For hver kilde: åpne inngangen, sammenlign med `lastSeen` og se etter det `lookFor` beskriver. Sammenlign også med grunnlaget: står det noe i kilden som mangler eller motsier referansene? Les nytt innhold. Lange dokumenter: les innholdsfortegnelsen og alle deler om sekundærbruk, og si hva du ikke leste. Prøv en annen vei ved feil, og skill en lest arkivkopi fra en fungerende direktelenke. Uavhengige oppslag kan gjøres parallelt av hjelpeagenter: gi dem inngangen og hva de skal se etter, og be om korte ordrette sitater med adresse og dato.
 
 **Steg 5: Åpne spørsmål og ledetråder.** Gjør et eget søk etter svar på hvert åpent spørsmål i `18-apne-sporsmal-og-beslutninger.md`. Et åpent spørsmål som har fått svar, er det viktigste funnet en kontroll kan gjøre. Følg opp ledetrådene i kildevakten.
 
@@ -76,9 +76,10 @@ Henting: EUR-Lex svarer ofte med tomt innhold til skript. Bruk Cellar: `python s
 **Steg 9: Oppdater registrene.**
 - `knowledge-basis.json`: nye kilder med alle felt. For hver kilde som er lest: `checkedAt`, og `sha256` (`sha256sum <fil>`) og `documentDate` for dokumenter. Avvikende hash betyr at dokumentet er endret: kontroller kildemerkene i referansene som bruker det.
 - `kildevakt.json`: `lastSeen` og `lastSuccessfulCheck` for kilder som er lest, nye og fjernede kilder, kalenderen (passerte hendelser ut eller ny dato, nye inn), ledetråder, søketemaer (nye navn på løsninger og organer), og `known` (nye CELEX-numre og initiativer med status).
-- `knowledgeDate` settes til dagens dato bare når alle kildene er kontrollert. Ellers står den, og PR-en sier hva som er kontrollert.
+- Kjør `python scripts/kildevakt.py marker <ID> --innarbeidet` for funn fra `sjekk` som nå er ført i repoet.
+- `knowledgeDate` settes til dagens dato bare ved **full gjennomgang**. Den krever begge deler: alle overvåkingspunktene i `kildevakt.json` er kontrollert, også de som ikke sto for tur, og alle postene i `knowledge-basis.json` med innhold i `usedIn` er åpnet og sammenlignet med påstandene og referansene som bruker dem. Steg 4 alene er ikke nok. Ellers står datoen, og PR-en sier hva som er kontrollert.
 
-**Steg 10: Modell og kontroller.** Har endringen gjort modellen feil, rett `.c4`-filene i `modell/` og kjør `python scripts/diagram.py eksporter` (krever Node.js). Kjør `python scripts/valider.py skriv` og deretter `python scripts/valider.py`. Øk versjonen: `python scripts/plugin_versions.py --plugin ehds --bump patch` for rettelser og kontroller, `minor` for nytt innhold eller nye kilder. Før endringen i `CHANGELOG.md`. Kjør `python scripts/plugin_versions.py` og `python -m unittest discover -s tests -v`.
+**Steg 10: Modell og kontroller.** Har endringen gjort modellen feil, rett `.c4`-filene i `modell/` og kjør `python scripts/diagram.py eksporter` (krever Node.js). Kjør `python scripts/valider.py skriv` og deretter `python scripts/valider.py`. Øk versjonen: `python scripts/plugin_versions.py --plugin ehds --bump patch` for rettelser og kontroller, `minor` for nytt innhold eller nye kilder. Før endringen i `CHANGELOG.md`. Kjør `python scripts/plugin_versions.py` og `python -m unittest discover -s tests -v`. `valider.py` har også delingskontrollen. Kjør den **før** du pusher: CI reagerer først når innholdet allerede ligger på GitHub.
 
 **Steg 11: PR og egen vurdering.** Commit og opprett PR til `main` bare når brukeren har bedt om det. Ikke merge. Beskriv funnene etter rapportformatet. Har kontrollen vist at denne rutinen, søketemaene eller en adresse ikke stemmer, rett det i samme PR og si det. Prinsippene i «Regler som alltid gjelder» kan gjøres tydeligere, men ikke svekkes uten eierens beslutning.
 
@@ -104,6 +105,7 @@ En endring ett sted har nesten alltid følger andre steder. Søk etter nøkkelor
 - `13`–`17` (norsk status) og `18-apne-sporsmal-og-beslutninger.md` (beslutninger og åpne spørsmål)
 - `paastander.json` og modellelementene som viser til påstanden (`grep -rn "<påstands-ID>" modell/`)
 - `assets/kjernefortelling.md` og `assets/presentasjonsdreiebok.md`: skal fortsatt stemme med tabellene
+- `references/00-kilder-merking-og-deling.md`: eksemplene på kildemerker skal vise til steder som finnes
 - `SKILL.md`: kunnskapsdatoen og kortversjonen av status
 
 ## Rapporten

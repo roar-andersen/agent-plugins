@@ -25,13 +25,13 @@ Fasene i FHIs oversikt fra oktober 2026 er gjengitt i tabellen [PR-2026-10-08-PR
 
 | Løsning | Hva den gjør | Ansvar | Beslutningsstatus | Implementasjonsstatus | Fase okt. 2026 | ID |
 |---|---|---|---|---|---|---|
-| helsedata.no | Søknadsportal, veiledning, felles søknadsskjema, kilde- og variabelutforsker | FHI | Gjeldende som portal for dagens ordning. Videreutvikling som nasjonal portal også for EHDS: Forslag | I bruk. EHDS-funksjonene må etableres | – | {NO-LOS-001} |
-| Nye Søksak | Saksbehandlings- og samhandlingssystem. Leveranse 1 erstatter dagens system, leveranse 2 dekker EHDS-kravene | FHI | Besluttet av FHI | Under utvikling | Planlegging | {NO-LOS-002} |
-| Munin | Forvaltningssystem for den nasjonale metadatakatalogen (HealthDCAT-AP) | FHI | Gjeldende. Kobling til EUs metadatainfrastruktur: Plan | I bruk (første versjon). EU-koblingen er under utvikling | Gjennomføring | {NO-LOS-003} |
+| helsedata.no | Søknadsportal, veiledning, felles søknadsskjema, kilde- og variabelutforsker | FHI | Gjeldende som portal for dagens ordning. Videreutvikling som nasjonal portal også for EHDS: Forslag | I bruk. EHDS-funksjonene må etableres | – | {NO-DAG-007}; {NO-LOS-001} |
+| Nye Søksak | Saksbehandlings- og samhandlingssystem. Leveranse 1 erstatter dagens system, leveranse 2 dekker EHDS-kravene | FHI | Besluttet av FHI at systemet skal utvikles | Må etableres (Tolkning av fasen). Påbegynt utvikling er ikke dokumentert | Planlegging | {NO-LOS-002} |
+| Munin | Forvaltningssystem for den nasjonale metadatakatalogen (HealthDCAT-AP) | FHI | Gjeldende. Kobling til EUs metadatainfrastruktur: Plan | I bruk (første versjon). EU-koblingen er under utvikling | Gjennomføring | {NO-LOS-003}; {NO-LOS-008} |
 | Nasjonalt kontaktpunkt | Teknisk bro til HealthData@EU: metadata ut, søknader inn, sikker transport | Koordinerende organ etter forslag fra departementet | Forslag | Må etableres | Planlegging | {NO-LOS-004} |
-| Sentral tjeneste for koblingsnøkler | Lager løpenumre, filtrerer bort reservasjoner og registrerer brukte løpenumre | FHI etter anbefalingen | Forslag («anbefalt, ikke besluttet») | Må etableres | Planlegging | {NO-LOS-005} |
+| Sentral tjeneste for koblingsnøkler | Lager løpenumre, filtrerer bort reservasjoner og registrerer brukte løpenumre | Ikke fastsatt. FHI anbefaler tjenesten og regner med egne kostnader til investering og drift | Forslag («anbefalt, ikke besluttet») | Må etableres | Planlegging | {NO-LOS-005} |
 | Reservasjonsløsning | Innbyggeren reserverer seg mot tilgjengeliggjøring etter EHDS | Åpent. Se 17 | Åpent | Må etableres | Konsept | {NO-INNB-001} |
-| Sikre behandlingsmiljøer (SPE) | Lukket analysemiljø der bare godkjente aggregerte resultater kan tas ut | Ikke dokumentert i offentlige kilder | Forslag. NORTRE er en forutsetning i FHIs planlegging | Under utvikling (tilpasning til EHDS) | EHDS-tilpasninger | {NO-LOS-006} |
+| Sikre behandlingsmiljøer (SPE) | Lukket analysemiljø. Forordningen tillater bare nedlasting av ikke-personlige data, blant annet anonymisert statistikk [EHDS art. 73 nr. 2]. FHI beskriver det snevrere: bare godkjente aggregerte resultater [PR-2026-10-08-PRES lysbilde 28] | Ikke dokumentert i offentlige kilder | Forslag. NORTRE er en forutsetning i FHIs planlegging | Under utvikling (tilpasning til EHDS) | EHDS-tilpasninger | {NO-LOS-006} |
 | Utlevering til SPE | Felles utleveringssentral eller direkte levering fra dataholder eller tilgangsorgan | Åpent | Åpent | Uavklart | Idé | {NO-LOS-007} |
 
 ## Merknader per løsning
@@ -63,7 +63,7 @@ Presentasjonen sier: «Sentral koblingsnøkkeltjeneste er anbefalt, ikke beslutt
 - Dagens analyseinfrastrukturer oppfyller ikke kravene i forordningen, og tilpasningen pågår [HN pkt. 7.5.3.5, s. 125].
 - FHIs notat: «det forutsettes at alle aktører bruker NORTRE-infrastrukturene som SPE fra 2029» [PR-2026-10-08 sak 37/26, s. 10].
 
-Ingen offentlig kilde sier at NORTRE skal drifte SPE som tjeneste for tilgangsorganene, eller hvem som har driftsansvaret etter EHDS. Driftsansvaret er Åpent per 21.12.2026. {NO-LOS-006} Kravene til SPE står i `09-personvern-ansvar-og-sikre-miljoer.md`.
+I kildene som er kontrollert per 21.12.2026, er det ikke dokumentert at NORTRE skal drifte SPE som tjeneste for tilgangsorganene, eller hvem som har driftsansvaret etter EHDS. Driftsansvaret er Åpent per 21.12.2026. {NO-LOS-006} Kravene til SPE står i `09-personvern-ansvar-og-sikre-miljoer.md`.
 
 **Utlevering til SPE.** FHI vurderer en felles utleveringssentral opp mot direkte levering fra dataholder eller tilgangsorgan. FHI vil drøfte dette med berørte aktører før det kommer en anbefaling [PR-2026-10-08 sak 37/26, s. 11]. {NO-LOS-007}
 

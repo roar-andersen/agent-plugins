@@ -50,7 +50,7 @@ Innhold [GJF-2026-771 art. 2–10]:
 - Ved avstemning kreves to tredels flertall av medlemslandene som er til stede. Et fraværende land kan delegere stemmen sin (art. 6 nr. 2 og 3).
 - Kommisjonen publiserer medlemmenes myndigheter, forretningsorden, møtedatoer, dagsordener, referater, retningslinjer og aktivitetsrapporter på et eget, åpent nettsted (art. 10).
 
-Fortalen sier at styret skal samarbeide med eHelsenettverket (eHealth Network) til det opphører 26.3.2031, og gradvis overta oppgavene [GJF-2026-771 fortale 2]. Styret skal også samarbeide med andre fora, blant annet et praksisfellesskap for HDAB-er (Community of Practice of Health Data Access Bodies) [GJF-2026-771 fortale 5].
+Fortalen sier at styret skal samarbeide med eHelsenettverket (eHealth Network) til det opphører 26.3.2031, og gradvis overta oppgavene [GJF-2026-771 fortale 2]. Styret skal også samarbeide med andre fora, blant annet et praksisfellesskap for HDAB-er (Community of Practice of Health Data Access Bodies) [GJF-2026-771 fortale 5]. FHI og Helsedirektoratet deltar i dette fellesskapet [HDIR-EHDS «sentrale myndighetssamarbeid på sekundærbruk av helsedata»]. Se `07-healthdata-eu-infrastruktur.md`.
 
 Per 21.12.2026 er det ikke funnet et eget nettsted for EHDS-styret med forretningsorden, arbeidsplan eller referater. Noen av Kommisjonens sider svarte ikke ved kontrollen, så dette bør sjekkes på nytt. Komiteen etter art. 98 (Committee on the European Health Data Space) har en offentlig forretningsorden datert 6.10.2025, Ares(2025)8426069 [KOMITE-EHDS-FO].
 
@@ -74,7 +74,7 @@ Tjenestene skal leveres i samsvar med styringsgruppenes operative beslutninger [
 - **Gjennomføringsrettsakter** vedtas etter undersøkelsesprosedyren (examination procedure) i art. 5 i forordning (EU) nr. 182/2011. Kommisjonen bistås av en komité [EHDS art. 98]. Vedtatte rettsakter viser til at tiltakene er i samsvar med komiteens uttalelse, for eksempel [GJF-2026-2098 fortale 7].
 - **Delegerte rettsakter** kan vedtas etter art. 14 nr. 2 (prioriterte datakategorier), art. 49 nr. 4 (registrering av EPJ-systemer) og art. 78 nr. 5 (elementer i kvalitets- og nyttemerket). Fullmakten gjelder på ubestemt tid fra 25.3.2025 og kan kalles tilbake av Europaparlamentet eller Rådet [EHDS art. 97 nr. 2 og 3] {EU-STYR-203}.
 - Kommisjonen skal rådføre seg med eksperter fra hvert medlemsland før en delegert rettsakt vedtas [EHDS art. 97 nr. 4].
-- En delegert rettsakt trer i kraft bare hvis verken Europaparlamentet eller Rådet protesterer innen tre måneder etter varsling. Fristen kan forlenges med tre måneder [EHDS art. 97 nr. 6].
+- En delegert rettsakt trer i kraft bare hvis verken Europaparlamentet eller Rådet gjør innsigelse innen tre måneder etter varsling. Den kan tre i kraft tidligere når begge har meldt Kommisjonen at de ikke vil gjøre innsigelse. Fristen forlenges med tre måneder på initiativ fra ett av organene [EHDS art. 97 nr. 6].
 
 ## Evaluering og rapportering (art. 102)
 
@@ -123,7 +123,7 @@ Hjemlene for gjennomføringsrettsakter («by means of implementing acts») i kap
 | Art. 63 nr. 7 | IT-verktøy for håndhevingstiltak i HealthData@EU | Skal | Ingen frist | Med i utkastet om HealthData@EU [UTK-HDEU art. 1 bokstav g] | `11-gebyrer-klage-og-handheving.md` |
 | Art. 68 nr. 14 | Logo som anerkjenner bidrag fra EHDS | Kan | Ingen frist | Ikke funnet [HYS] | `05-soknad-tillatelse-og-foresporsel.md` |
 | Art. 70 | Maler for søknad, datatillatelse og dataforespørsel | Skal | Innen 26.3.2027, anvendes 26.3.2029 | Utkast 16.10.2026 [UTK-MALER] {EU-AKT-206} | `05-soknad-tillatelse-og-foresporsel.md` |
-| Art. 73 nr. 5 | Krav til sikre behandlingsmiljøer (SPE) | Skal | Innen 26.3.2027, anvendes 26.3.2029 | Utkast 23.11.2026 [UTK-SPE] {EU-AKT-207} | `09-personvern-ansvar-og-sikre-miljoer.md` |
+| Art. 73 nr. 5 | Krav til sikre behandlingsmiljøer (SPE) | Skal | Innen 26.3.2027, anvendes 26.3.2029 | Utkast 23.11.2026, høring avsluttet 21.12.2026 [UTK-SPE] {EU-AKT-207} | `09-personvern-ansvar-og-sikre-miljoer.md` |
 | Art. 74 nr. 3 | Mal for avtaler mellom behandlingsansvarlig og databehandler | Kan | Ingen frist | Ikke funnet [HYS] | `09-personvern-ansvar-og-sikre-miljoer.md` |
 | Art. 75 nr. 5 | Tredjeland og internasjonale organisasjoner som oppfyller kravene | Kan | Art. 75 nr. 5 anvendes fra 26.3.2035 | Ikke aktuelt ennå | `12-internasjonal-tilgang-og-tredjeland.md` |
 | Art. 75 nr. 12 | Krav, spesifikasjoner og arkitektur for HealthData@EU | Skal | Innen 26.3.2027, anvendes 26.3.2029 | Utkast 1.9.2026 [UTK-HDEU] {EU-AKT-205} | `06-grenseoverskridende-tilgang.md` |
@@ -131,10 +131,11 @@ Hjemlene for gjennomføringsrettsakter («by means of implementing acts») i kap
 | Art. 77 nr. 4 | Minimumselementer i datasettbeskrivelser | Skal | Innen 26.3.2027, anvendes 26.3.2029 | Vedtatt: (EU) 2026/2098 {EU-AKT-202} | `10-metadata-kataloger-og-kvalitet.md` |
 | Art. 78 nr. 6 | Utseende og spesifikasjoner for kvalitets- og nyttemerket | Skal | Innen 26.3.2027, anvendes 26.3.2029 | Utkast 2.12.2026 [UTK-MERKE] {EU-AKT-208} | `10-metadata-kataloger-og-kvalitet.md` |
 | Art. 80 | Minimumsspesifikasjoner for datasett med stor betydning | Kan | Ingen frist | Ikke funnet [HYS] | `10-metadata-kataloger-og-kvalitet.md` |
-| Art. 92 nr. 11 | Etablering og drift av EHDS-styret | Skal | Ingen frist | Vedtatt: (EU) 2026/771 {EU-AKT-201} | Denne fila |
+| Art. 91 nr. 2 | Fastslå at et tredjeland gir søkere fra EU likeverdig tilgang (gjensidighet) | Kan. Etter nr. 3 skal rettsakten oppheves når landet ikke lenger oppfyller vilkåret | Ingen frist. Anvendes fra 26.3.2027 (Tolkning, se 12) | Ikke funnet [HYS] {EU-ACCESS-121} | `12-internasjonal-tilgang-og-tredjeland.md` |
+| Art. 92 nr. 11 | Tiltak som er nødvendige for etablering og drift av EHDS-styret | Skal | Ingen frist | Vedtatt: (EU) 2026/771 {EU-AKT-201} | Denne fila |
 | Art. 78 nr. 5 (delegert) | Endring av elementene i kvalitets- og nyttemerket | Kan | Ingen frist | Ikke funnet [HYS] {EU-META-204} | `10-metadata-kataloger-og-kvalitet.md` |
 
-Kilder for hjemlene: [EHDS art. 62 nr. 6; art. 63 nr. 7; art. 68 nr. 14; art. 70; art. 73 nr. 5; art. 74 nr. 3; art. 75 nr. 5, 12 og 13; art. 77 nr. 4; art. 78 nr. 5 og 6; art. 80; art. 92 nr. 11]. Fristene og anvendelsesdatoene: [EHDS art. 105]. «Ikke funnet» betyr at verken Cellar eller «Have your say» viste en rettsakt eller et initiativ 21.12.2026.
+Kilder for hjemlene: [EHDS art. 62 nr. 6; art. 63 nr. 7; art. 68 nr. 14; art. 70; art. 73 nr. 5; art. 74 nr. 3; art. 75 nr. 5, 12 og 13; art. 77 nr. 4; art. 78 nr. 5 og 6; art. 80; art. 91 nr. 2 og 3; art. 92 nr. 11]. Fristene og anvendelsesdatoene: [EHDS art. 105]. «Ikke funnet» betyr at verken Cellar eller «Have your say» viste en rettsakt eller et initiativ 21.12.2026.
 
 ## Initiativer på «Have your say»
 
@@ -149,8 +150,8 @@ Søket i Kommisjonens API for «Have your say» ga 14 initiativer for «European
 | 15673 | Dataset descriptions | Gjennomføringsforordning | Art. 77 nr. 4 | Ares(2025)9620025 / Ares(2026)3843449 | 14.4.2026–12.5.2026 | Vedtatt | 32026R2098 (Tolkning) |
 | 16155 | HealthData@EU requirements | Gjennomføringsforordning | Art. 63 nr. 7 og 75 nr. 12 | Ares(2025)11255713 / Ares(2026)8339104 | 1.9.2026–29.9.2026 | Utkast. Planlagt 4. kvartal 2026 | – |
 | 16712 | Templates (maler etter art. 70) | Gjennomføringsforordning | Art. 70 | Ares(2026)1211139 / Ares(2026)9764418 | 16.10.2026–13.11.2026 | Utkast. Planlagt 4. kvartal 2026 | – |
-| 17192 | Requirements for Secure Processing Environments | Gjennomføringsforordning | Art. 73 nr. 5 | Ares(2026)2342306 / Ares(2026)10903532 | 23.11.2026–21.12.2026 | Høring åpen. Planlagt 1. kvartal 2027 | – |
-| 17512 | EEHRxF specifications | Gjennomføringsforordning | Art. 15 nr. 1 | Ares(2026)3142472 / Ares(2026)10884928 | 23.11.2026–21.12.2026 | Høring åpen. Planlagt 4. kvartal 2026 | – |
+| 17192 | Requirements for Secure Processing Environments | Gjennomføringsforordning | Art. 73 nr. 5 | Ares(2026)2342306 / Ares(2026)10903532 | 23.11.2026–21.12.2026 | Utkast. Høring avsluttet (kontrollert 22.12.2026). Planlagt 1. kvartal 2027 | – |
+| 17512 | EEHRxF specifications | Gjennomføringsforordning | Art. 15 nr. 1 | Ares(2026)3142472 / Ares(2026)10884928 | 23.11.2026–21.12.2026 | Utkast. Høring avsluttet (kontrollert 22.12.2026). Planlagt 4. kvartal 2026 | – |
 | 17513 | European digital testing environment | Gjennomføringsforordning | Art. 40 nr. 4 | Ares(2026)3142512 / Ares(2026)10805685 | 19.11.2026–17.12.2026 | Høring avsluttet. Planlagt 1. kvartal 2027 | – |
 | 18579 | Harmonised software components of EHR systems | Gjennomføringsforordning | Art. 36 nr. 1 | Ares(2026)6383199 / Ares(2026)11533642 | 9.12.2026–20.1.2027 | Høring åpen. Planlagt 4. kvartal 2026 | – |
 | 18853 | Data Quality and Utility Label | Gjennomføringsforordning | Art. 78 nr. 6 | Ares(2026)7185588 / Ares(2026)11261333 | 2.12.2026–4.1.2027 | Høring åpen. Planlagt 1. kvartal 2027 | – |
@@ -206,9 +207,9 @@ Bakgrunnsteksten sier at Kommisjonens åpne moduler, «such as dataset catalogue
 
 | Påstand | Status | Kilde | ID |
 |---|---|---|---|
-| EHDS-styret: to representanter og én stemme per land, konsensus eller to tredels flertall | Vedtatt i EU. Styret er etablert ved (EU) 2026/771 | [EHDS art. 92; GJF-2026-771] | EU-STYR-201 |
+| EHDS-styret: to representanter og én stemme per land, konsensus eller to tredels flertall | Vedtatt i EU, anvendes fra 26.3.2027. Styret opprettes ved art. 92 nr. 1. (EU) 2026/771 gir nærmere regler | [EHDS art. 92 nr. 1, 2 og 7; art. 105] | EU-STYR-201 |
 | Styringsgruppen for HealthData@EU tar operative beslutninger om utvikling og drift | Vedtatt i EU | [EHDS art. 95 nr. 2] | EU-STYR-202 |
-| Delegerte rettsakter: art. 14 nr. 2, 49 nr. 4 og 78 nr. 5, med tre måneders innsigelsesfrist | Vedtatt i EU. Ingen delegert rettsakt vedtatt per 21.12.2026 | [EHDS art. 97] | EU-STYR-203 |
+| Delegerte rettsakter: art. 14 nr. 2, 49 nr. 4 og 78 nr. 5, med tre måneders innsigelsesfrist (tidligere ikrafttredelse er mulig) | Vedtatt i EU. Ingen delegert rettsakt vedtatt per 21.12.2026 | [EHDS art. 97] | EU-STYR-203 |
 | (EU) 2026/771 om EHDS-styret | Vedtatt 7.4.2026, i kraft 28.4.2026 | [GJF-2026-771] | EU-AKT-201 |
 | (EU) 2026/2098 om minimumsmetadata | Vedtatt 18.9.2026, i kraft 11.10.2026, anvendes 26.3.2029 | [GJF-2026-2098] | EU-AKT-202 |
 | (EU) 2026/2083 om MyHealth@EU | Vedtatt 18.9.2026, i kraft 11.10.2026, anvendes 26.3.2027 | [GJF-2026-2083] | EU-AKT-203 |

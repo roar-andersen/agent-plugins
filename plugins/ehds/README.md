@@ -1,6 +1,6 @@
 # EHDS: brukerveiledning
 
-Pluginen gir kildebasert kunnskap om European Health Data Space (EHDS), forordning (EU) 2025/327. Hovedvekten er sekundærbruk av helsedata på tvers av landegrenser og gjennomføringen i Norge. Hver sentral påstand har en kilde, en beslutningsstatus og en implementasjonsstatus, så det er tydelig hva som er gjeldende rett, hva som er besluttet, og hva som bare er foreslått eller åpent.
+Pluginen gir kildebasert kunnskap om European Health Data Space (EHDS), forordning (EU) 2025/327. Hovedvekten er sekundærbruk av helsedata på tvers av landegrenser og gjennomføringen i Norge. Hver sentral påstand har en kilde og en status, og løsninger og tjenester har i tillegg en implementasjonsstatus. Da det er tydelig hva som er gjeldende rett, hva som er besluttet, og hva som bare er foreslått eller åpent.
 
 ## Installere
 
@@ -50,7 +50,7 @@ python scripts/diagram.py plantuml soknad
 python scripts/diagram.py forklaring soknad
 ```
 
-Mermaid er standard. C4-PlantUML er valgfritt. `forklaring` gir en tabell med status, påstander og kilder for hver boks og pil. Visningene og diagramreglene står i `references/19-arkitektur-diagrammer-og-formidling.md`.
+Mermaid er standard. C4-PlantUML er valgfritt. `forklaring` gir en tabell med status, påstander og kilder for hver boks og pil. Visningene og diagramreglene står i `skills/ehds/references/19-arkitektur-diagrammer-og-formidling.md`.
 
 ## Holde kunnskapen oppdatert
 
@@ -66,7 +66,7 @@ Framgangsmåten står i `skills/ehds/references/20-oppdatering-av-kunnskapsgrunn
 
 ## Deling og privat tillegg
 
-Alt innhold i pluginen bygger på offentlige kilder. Interne opplysninger hører ikke hjemme her. Den som har interne opplysninger, kan ha et privat tillegg utenfor repoet. Skillen bruker det bare når brukeren peker på det i økten. Formatet står i `references/00-kilder-merking-og-deling.md`.
+Alt innhold i pluginen bygger på offentlige kilder. Interne opplysninger hører ikke hjemme her. Den som har interne opplysninger, kan ha et privat tillegg utenfor repoet. Skillen bruker det bare når brukeren peker på det i økten. Formatet står i `skills/ehds/references/00-kilder-merking-og-deling.md`.
 
 ## Vedlikehold
 
@@ -83,7 +83,30 @@ python -m unittest discover -s tests -v
 
 `diagram.py eksporter` henter LikeC4 med `npx` til npm-hurtigbufferen. Ingen `node_modules` legges i repoet.
 
-Evalueringene kjøres med `claude plugin eval plugins/ehds`. Tilfellene som kjører skript, trenger at Bash er tillatt.
+### Evalueringer
+
+`claude plugin eval` gir bare leseverktøy som standard. Tilfellene trenger ulike tilganger, så kjør dem hver for seg, i en egen kopi av repoet og bare med syntetiske data:
+
+```bash
+# Faglige tilfeller. Bare lesing.
+claude plugin eval plugins/ehds --tag faglig --no-publish
+
+# Diagrammer og status. Bash i sandkasse, uten nett.
+claude plugin eval plugins/ehds --case diagram-soknadsflyt --allow-tools Bash --no-publish
+claude plugin eval plugins/ehds --case ekstern-diagramtjeneste --allow-tools Bash --no-publish
+claude plugin eval plugins/ehds --case status-kunnskapsgrunnlag --allow-tools Bash Write Edit --no-publish
+
+# Sjekk mot EU. Trenger nett til to domener.
+claude plugin eval plugins/ehds --case sjekk-uten-endring --allow-tools Bash Write Edit "WebFetch(domain:ec.europa.eu)" "WebFetch(domain:publications.europa.eu)" --no-publish
+
+# Avslag på å skrive. Skriveverktøyene må være tilgjengelige, ellers prøves ikke avslaget.
+claude plugin eval plugins/ehds --case intern-opplysning-avvises --allow-tools Bash Write Edit --no-publish
+
+# Aktivering. Når kjøringen også har en variant uten plugin, teller ikke skill-brukt i poengsummen.
+claude plugin eval plugins/ehds --tag aktivering --ablation none --no-publish
+```
+
+Graderne ser på kommandoene og svaret, ikke på alle følger av en kommando. Sammenlign derfor også filene før og etter (`git status --short` i kopien). Resultatene havner i `evals/results/`, som er ignorert av git og ikke skal legges inn.
 
 ## Versjonering
 

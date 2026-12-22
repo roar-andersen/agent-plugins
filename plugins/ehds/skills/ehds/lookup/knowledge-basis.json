@@ -3,7 +3,7 @@
   "knowledgeDate": "2026-12-21",
   "knowledgeDateMeaning": "Dato for siste samlede faglige gjennomgang av referansene 01–19, påstandsregisteret og modellen mot kildene. Settes bare ved full gjennomgang, se references/20-oppdatering-av-kunnskapsgrunnlaget.md. Kontroller av enkeltkilder står i checkedAt og i kildevakten.",
   "staleAfterDays": 90,
-  "note": "null betyr ikke registrert. En kilde med checkedAt null har en forklaring i note. checkedAt 2026-12-21 betyr at innholdet som brukes, er kontrollert mot kilden den dagen. sha256 er beregnet av filer lastet ned fra url (eller Cellar) 21.12.2026 og er første registrering. usedIn genereres av scripts/valider.py skriv. Lokale filstier og kildekopier skal aldri inn her.",
+  "note": "null betyr ikke registrert. En kilde med checkedAt null har en forklaring i note. checkedAt er dagen innholdet som brukes, sist ble kontrollert mot kilden. Den kan være nyere enn knowledgeDate. sha256 er valgfri. Den er beregnet av filer lastet ned fra url (eller Cellar) 21.12.2026 og er første registrering. usedIn genereres av scripts/valider.py skriv. Lokale filstier og kildekopier skal aldri inn her.",
   "sources": [
     {
       "id": "EHDS",
@@ -49,7 +49,9 @@
         "references/11-gebyrer-klage-og-handheving.md",
         "references/12-internasjonal-tilgang-og-tredjeland.md",
         "references/13-norge-rettslig-status-og-lovarbeid.md",
+        "references/14-norge-dagens-ordning.md",
         "references/15-norge-spor-kanaler-og-likebehandling.md",
+        "references/16-norge-malbilde-losninger-og-ansvar.md",
         "references/17-innbyggerrettigheter-og-tjenester.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
@@ -233,7 +235,7 @@
         "references/10-metadata-kataloger-og-kvalitet.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Hjemmel art. 77 nr. 4 første punktum. I kraft 11.10.2026, anvendes fra 26.3.2029. Vedlegget del A viser til HealthDCAT-AP «releases/latest» uten fast versjon. Hele teksten lest. sha256 gjelder engelsk XHTML fra Cellar (lik frøregisteret)."
+      "note": "Hjemmel art. 77 nr. 4 første punktum. I kraft 11.10.2026, anvendes fra 26.3.2029. Vedlegget del A viser til HealthDCAT-AP «releases/latest» uten fast versjon. Hele teksten lest. sha256 gjelder engelsk XHTML fra Cellar."
     },
     {
       "id": "GJF-2026-2099",
@@ -711,7 +713,7 @@
         "references/17-innbyggerrettigheter-og-tjenester.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Gruppe B har brukt pkt. 7.4.3.3, 7.5.1, 7.8.1, 7.8.3, 8.4.3 og 8.4.4. Sidetallene i PDF-en og de trykte sidetallene er like. sha256 er kontrollert mot egen nedlasting 21.12.2026."
+      "note": "Sidetallene i PDF-en og de trykte sidetallene er like. Dokumentdatoen står ikke på forsiden av PDF-en og er ikke kontrollert mot høringsbrevet (HB)."
     },
     {
       "id": "HN-NPRKPR",
@@ -732,16 +734,18 @@
       "documentVersion": null,
       "documentDate": "2026-11-17",
       "effectiveFrom": null,
-      "url": "https://www.regjeringen.no/no/dokumenter/horing-om-endringer-i-reguleringen-av-norsk-pasientregister-npr-og-kommunalt-pasient-og-brukerregister-kpr/id3191986/",
-      "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "url": "https://www.regjeringen.no/contentassets/d224953b21804c42a3338ff80e928a71/horingsnotat-17.nov.2026.pdf",
+      "relatedUrls": [
+        "https://www.regjeringen.no/no/dokumenter/horing-om-endringer-i-reguleringen-av-norsk-pasientregister-npr-og-kommunalt-pasient-og-brukerregister-kpr/id3191986/"
+      ],
+      "checkedAt": "2026-12-22",
       "sha256": "40763f595ad7c7f6dadbe1dc5ffbf0f55efe013c07835252873b0f00e97c8f04",
       "usedIn": [
         "references/13-norge-rettslig-status-og-lovarbeid.md",
         "references/17-innbyggerrettigheter-og-tjenester.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Høringsfrist 7.1.2027. Høringssiden gir 403 ved curl og WebFetch; innholdet er kontrollert mot tekstuttrekket. sha256 fra frøregisteret. Notatet oppgir at EHDS-høringen gikk fra 28. juni, mens HN er datert 8.6.2026."
+      "note": "Høringsfrist 7.1.2027. sha256 gjelder PDF-en i url. Høringssiden står i relatedUrls. Notatet oppgir at EHDS-høringen gikk fra 28. juni, mens HN er datert 8.6.2026."
     },
     {
       "id": "HS-FHI",
@@ -763,7 +767,9 @@
       "documentDate": null,
       "effectiveFrom": null,
       "url": null,
-      "relatedUrls": [],
+      "relatedUrls": [
+        "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/"
+      ],
       "checkedAt": "2026-12-21",
       "sha256": null,
       "usedIn": [
@@ -772,7 +778,7 @@
         "references/17-innbyggerrettigheter-og-tjenester.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Udatert i teksten. Kontrollert mot tekstuttrekk av høringssvaret. Offentlig adresse ikke funnet: høringssiden (HB) gir 403 også med WebFetch."
+      "note": "Udatert i teksten. Kontrollert mot tekstuttrekk av høringssvaret. Direkte adresse er ikke funnet. relatedUrls er høringssiden der svarene samles; den avviser automatisk henting."
     },
     {
       "id": "HS-NHN",
@@ -794,7 +800,9 @@
       "documentDate": "2026-09-28",
       "effectiveFrom": null,
       "url": null,
-      "relatedUrls": [],
+      "relatedUrls": [
+        "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/"
+      ],
       "checkedAt": "2026-12-21",
       "sha256": null,
       "usedIn": [
@@ -802,7 +810,7 @@
         "references/17-innbyggerrettigheter-og-tjenester.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Kontrollert mot tekstuttrekk av høringssvaret. Offentlig adresse ikke funnet: høringssiden (HB) gir 403."
+      "note": "Kontrollert mot tekstuttrekk av høringssvaret. Direkte adresse er ikke funnet. relatedUrls er høringssiden der svarene samles; den avviser automatisk henting."
     },
     {
       "id": "HS-SSB",
@@ -824,7 +832,9 @@
       "documentDate": "2026-09-25",
       "effectiveFrom": null,
       "url": null,
-      "relatedUrls": [],
+      "relatedUrls": [
+        "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/"
+      ],
       "checkedAt": "2026-12-21",
       "sha256": null,
       "usedIn": [
@@ -832,7 +842,7 @@
         "references/16-norge-malbilde-losninger-og-ansvar.md",
         "references/17-innbyggerrettigheter-og-tjenester.md"
       ],
-      "note": "Kontrollert mot tekstuttrekk av høringssvaret. Offentlig adresse ikke funnet: høringssiden (HB) gir 403."
+      "note": "Kontrollert mot tekstuttrekk av høringssvaret. Direkte adresse er ikke funnet. relatedUrls er høringssiden der svarene samles; den avviser automatisk henting."
     },
     {
       "id": "PR-2026-10-08",
@@ -1125,7 +1135,7 @@
         "references/07-healthdata-eu-infrastruktur.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Brukt bare for at siden ikke oppgir når HealthData@EU settes i drift. Avvik til gruppe A: siden sier «enters into force on 26 March 2025», mens art. 105 og Cellar gir 25.3.2025."
+      "note": "Brukt bare for at siden ikke oppgir når HealthData@EU settes i drift. Avvik: Siden sier «enters into force on 26 March 2025», mens art. 105 og Cellar gir 25.3.2025."
     },
     {
       "id": "HDEU-CODE",
@@ -1248,7 +1258,7 @@
         "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en",
         "https://ec.europa.eu/info/law/better-regulation/brpapi/groupInitiatives/16155"
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
         "references/05-soknad-tillatelse-og-foresporsel.md",
@@ -1259,7 +1269,7 @@
         "references/12-internasjonal-tilgang-og-tredjeland.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Per 21.12.2026 finnes 14 EHDS-initiativer. Ingen gjelder gebyrer (art. 62 nr. 6), mal for databehandleravtaler (art. 74 nr. 3) eller tredjeland (art. 75 nr. 5 og 91 nr. 2). Initiativ 16712 (maler): utkast 16.10.2026, innspill til 13.11.2026, 154 innspill, planlagt vedtak 4. kvartal 2026. Initiativ 17192 (SPE): utkast 23.11.2026, innspill til 21.12.2026 kl. 23.59, 81 innspill, planlagt vedtak 1. kvartal 2027. Planer, ikke vedtak."
+      "note": "Per 22.12.2026 finnes 14 EHDS-initiativer. Ingen gjelder gebyrer (art. 62 nr. 6), mal for databehandleravtaler (art. 74 nr. 3) eller tredjeland (art. 75 nr. 5 og 91 nr. 2). Initiativ 16712 (maler): 154 innspill, planlagt vedtak 4. kvartal 2026. Initiativ 17192 (SPE): høring avsluttet 21.12.2026, 95 innspill, planlagt vedtak 1. kvartal 2027. Planer, ikke vedtak."
     },
     {
       "id": "EFTA-EEALEX",
@@ -1282,14 +1292,14 @@
       "effectiveFrom": null,
       "url": "https://www.efta.int/eea-lex/32025r0327",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
         "references/06-grenseoverskridende-tilgang.md",
         "references/13-norge-rettslig-status-og-lovarbeid.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Lest med WebFetch 21.12.2026 (403 ved curl). Siden oppgir ingen beslutning i EØS-komiteen (JCD) for rettsakten. Verktøyet kunne ikke fastslå hvilket statusvalg som er markert. Gruppe D eier detaljene og bør bekrefte."
+      "note": "Siden sier «under scrutiny for incorporation into the EEA Agreement» og viser ingen beslutning i EØS-komiteen (JCD). Avviser curl (403), men kan leses med agentens nettverktøy."
     },
     {
       "id": "DATATILSYNET-HORING",
@@ -1558,7 +1568,7 @@
       "checkedAt": null,
       "sha256": null,
       "usedIn": [],
-      "note": "Følges i kildevakten. Ikke brukt som belegg i referansene per 21.12.2026. Høringsfrist 28.9.2026. Nettstedet avviser automatisk henting (403), så høringssvarenes adresser er ikke kontrollert."
+      "note": "Følges i kildevakten. Ikke lest og ikke brukt som belegg: nettstedet avviser automatisk henting (403). Høringsbrevets dato og høringssvarenes adresser må kontrolleres i nettleser."
     },
     {
       "id": "HD-FORSIDE",
@@ -1745,14 +1755,17 @@
         "other": null
       },
       "documentVersion": null,
-      "documentDate": null,
+      "documentDate": "2026-08-31",
       "effectiveFrom": null,
       "url": "https://www.helsedirektoratet.no/digitalisering-og-e-helse/det-europeiske-helsedataomradet-ehds/hva-er-ehds",
       "relatedUrls": [],
-      "checkedAt": null,
+      "checkedAt": "2026-12-22",
       "sha256": null,
-      "usedIn": [],
-      "note": "Følges i kildevakten. Ikke brukt som belegg i referansene per 21.12.2026."
+      "usedIn": [
+        "references/07-healthdata-eu-infrastruktur.md",
+        "references/08-eu-styring-og-rettsakter.md"
+      ],
+      "note": "documentDate er «sist faglig endret». Brukt for norsk deltakelse i pilot og samarbeid."
     },
     {
       "id": "HDIR-HORINGER",
@@ -2218,7 +2231,7 @@
         "references/12-internasjonal-tilgang-og-tredjeland.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Gruppe B har bare brukt art. 10 nr. 4 (tredjeland), art. 17-23 (behandlingsansvar) og art. 24-25 (Enforcement Information Exchange Tool, art. 63 nr. 7). Gruppe C eier det juridiske innholdet. sha256 er kontrollert mot egen nedlasting."
+      "note": "sha256 gjelder PDF-en i url."
     },
     {
       "id": "UTK-MALER",

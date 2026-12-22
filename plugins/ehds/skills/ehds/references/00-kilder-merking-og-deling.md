@@ -19,12 +19,12 @@ Søkeord: kilde, kildehierarki, status, beslutningsstatus, implementasjonsstatus
 
 | Dokumenttype | Plassering |
 |---|---|
-| EU-rettsakt | Artikkel, nummer og bokstav: `[EHDS art. 67 nr. 3 bokstav a]`. Fortale: `[EHDS fortale 52]` |
+| EU-rettsakt | Artikkel, nummer og bokstav: `[EHDS art. 67 nr. 2 bokstav a]`. Fortale: `[EHDS fortale 52]` |
 | Norsk lov eller forskrift | Paragraf og ledd: `[HRL § 19 e første ledd]` |
 | Høringsnotat, proposisjon | Punkt og side: `[HN pkt. 7.1.3.3, s. 98]` |
 | Rådsdokument | Sak og side eller lysbilde: `[PR-2026-10-08 sak 37/26, s. 6]` |
-| Teknisk dokument | Kapittel og side: `[R9-148 kap. 5.2, s. 40]` |
-| Nettside | Avsnittsoverskrift: `[FHI-ROLLE «Koordinerende organ»]`. Kontrolldatoen står i registeret |
+| Teknisk dokument | Kapittel og side: `[R9-148 kap. 3.5.1, s. 40]` |
+| Nettside | Avsnittsoverskrift: `[FHI-ROLLE «FHI er koordinerende helsedatatilgangsorgan»]`. Kontrolldatoen står i registeret |
 
 Henvis aldri til linjenumre i lokale tekstuttrekk. Kildedokumentene ligger ikke i repoet.
 
@@ -32,7 +32,7 @@ Henvis aldri til linjenumre i lokale tekstuttrekk. Kildedokumentene ligger ikke 
 
 kilde → påstand → referanse → modellelement → visning → presentasjon
 
-Prefiksene er `EU-` og `NO-`, deretter område: `LOV` (rettslig status), `TID` (frister), `ACCESS` (tilgang og søknad), `INFRA` (HealthData@EU), `AKT` (rettsakter), `META` (metadata), `STYR` (styring), `DAG` (dagens ordning), `SPOR` (spor og kanaler), `ORG` (organisering), `LOS` (løsninger), `INNB` (innbyggertjenester).
+Prefiksene er `EU-` og `NO-`, deretter område: `LOV` (rettslig status), `TID` (frister), `ACCESS` (tilgang og søknad), `PERS` (personvern og SPE), `INFRA` (HealthData@EU), `AKT` (rettsakter), `META` (metadata), `STYR` (styring), `DAG` (dagens ordning), `SPOR` (spor og kanaler), `ORG` (organisering), `LOS` (løsninger), `INNB` (innbyggertjenester).
 
 ## Statusfeltene
 
@@ -48,7 +48,7 @@ En påstand kan ha flere uavhengige statuser. FHI kan for eksempel ha besluttet 
 | Plan | Plan eller konsept uten kjent gjennomføringsbeslutning |
 | Åpent | Ikke avklart |
 
-**Implementasjonsstatus** (bare løsninger og tjenester): I bruk · Delvis innført · Under utvikling · Må etableres · Uavklart.
+**Implementasjonsstatus** (bare løsninger og tjenester, ellers tom): I bruk · Delvis innført · Under utvikling · Må etableres · Uavklart.
 
 **Rettsaktstatus** (bare EU-rettsakter): Utkast · På høring · Vedtatt · I kraft · Anvendelig. Oppgi datoene. En forordning kan være i kraft og likevel ikke anvendelig. EHDS trådte i kraft 25.3.2025 og anvendes trinnvis fra 26.3.2027 `[EHDS art. 105]`.
 
@@ -79,7 +79,7 @@ Sekundærkilder (artikler, foredrag, annoterte tekster) brukes bare som ledetrå
 | Felt | Betyr |
 |---|---|
 | `documentDate` | Dokumentets egen dato |
-| `checkedAt` | Når innholdet sist ble kontrollert mot kilden for kunnskapsgrunnlaget |
+| `checkedAt` | Når innholdet sist ble kontrollert mot kilden for kunnskapsgrunnlaget. Kan være nyere enn `knowledgeDate`, men aldri fram i tid |
 | `effectiveFrom` | Når en regel eller endring får virkning |
 | `asOf` | Datoen en statusopplysning gjelder for («per 21.12.2026») |
 | `knowledgeDate` | Siste samlede faglige gjennomgang av hele grunnlaget |
@@ -109,7 +109,7 @@ Regler for privat tillegg:
 ## Skriveregler
 
 - Norsk bokmål og klarspråk. Engelsk EU-term i parentes første gang begrepet brukes i en fil.
-- Artikler skrives på norsk lovteknisk måte: art. 67 nr. 3 bokstav a. Datoer i løpende tekst skrives 26.3.2029, i JSON 2029-03-26.
+- Artikler skrives på norsk lovteknisk måte: art. 67 nr. 2 bokstav a. Datoer i løpende tekst skrives 26.3.2029, i JSON 2029-03-26.
 - Ordrette sitater står i «» og er kontrollert tegn for tegn mot kilden. Parafraser står uten anførselstegn.
 - Ingen personnavn. Bruk roller og virksomheter.
 - Finn aldri på artikkelnumre, datoer eller beslutninger. Mangler belegg, skriv Åpent eller «ikke funnet i kildene».

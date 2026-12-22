@@ -86,7 +86,7 @@ En søknad eller forespørsel fra en søker etablert i et tredjeland kan bare be
 
 Dette gjelder i tillegg til art. 67–69.
 
-- Kommisjonen fastsetter i gjennomføringsrettsakter om et tredjeland oppfyller bokstav b. Listen over slike rettsakter skal være offentlig [EHDS art. 91 nr. 2].
+- Kommisjonen **kan** i gjennomføringsrettsakter fastslå at et tredjeland oppfyller bokstav b. Listen over slike rettsakter skal være offentlig [EHDS art. 91 nr. 2].
 - Kommisjonen skal følge utviklingen og vurdere ordningen jevnlig. Oppfyller et land ikke lenger kravet, skal rettsakten oppheves [EHDS art. 91 nr. 3].
 - Fortalen kaller dette gjensidighetsprinsippet [EHDS fortale 94].
 - Per 21.12.2026 er det ikke funnet initiativer til gjennomføringsrettsakter etter art. 91 nr. 2 eller art. 75 nr. 5 blant EHDS-initiativene på Have your say [HYS].

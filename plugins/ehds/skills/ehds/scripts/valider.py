@@ -7,6 +7,7 @@
 Kontrollene: kildemerker og påstands-ID-er i referansene finnes i registrene, påstandene har gyldige
 statusfelt og kilder, kildevakten peker på registrerte kilder, modell.json er generert fra gjeldende
 LikeC4-filer, og ingen fil i pluginen har lokale stier, linjehenvisninger eller interne navn.
+Funn i delingskontrollen skrives bare med kategori, fil og linje, fordi CI-loggen er offentlig.
 """
 from __future__ import annotations
 
@@ -41,7 +42,8 @@ SOURCE_ID = r'[A-Z0-9][A-Z0-9]*(?:[.-][A-Z0-9]+)*'
 SOURCE_MARK = re.compile(r'\[(' + SOURCE_ID + r')((?:[ ,][^\]\n]*)?)\](?!\()')
 CLAIM_ID = re.compile(r'(?<![\w-])((?:EU|NO)-[A-Z]{2,6}-\d{3})(?![\w-])')
 CLAIM_ID_FORMAT = re.compile(r'(?:EU|NO)-[A-Z]{2,6}-\d{3}')
-# Filer som beskriver reglene og derfor kan nevne eksempler på ID-er og forbudte ord.
+# Filer som beskriver reglene og derfor kan nevne eksempler på ID-er. Unntaket gjelder bare oppslag av
+# kildemerker og påstands-ID-er, ikke delingskontrollen.
 META_FILES = ('00-kilder-merking-og-deling.md', '20-oppdatering-av-kunnskapsgrunnlaget.md')
 
 # Interne navn som ikke skal finnes i den offentlige pluginen, lagret som SHA-256 av små bokstaver.
@@ -57,7 +59,7 @@ TERM = re.compile(r'[\w-]+(?:/[\w-]+)?')
 
 # Mønstre som ikke skal finnes i den offentlige pluginen. Se references/00-kilder-merking-og-deling.md.
 FORBIDDEN = [
-    (re.compile(r'[A-Za-z]:\\+Users|/home/[a-z]|/Users/[A-Za-z]|/share/[A-Za-z]|%LOCALAPPDATA%'), 'lokal filsti'),
+    (re.compile(r'(?i)[a-z]:[\\/]+(?:users|brukere)\b|/(?:home|users|share)/[a-z]|%(?:LOCAL)?APPDATA%|%USERPROFILE%'), 'lokal filsti'),
     (re.compile(r'\b(?:l|linje)\.? ?\d{2,}(?:[–-]\d+)?\b(?! ?(?:kroner|mill))'), 'linjehenvisning til lokalt tekstuttrekk'),
     (re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}'), 'e-postadresse'),
 ]
@@ -106,6 +108,21 @@ def content_texts() -> dict[str, str]:
     return texts
 
 
+def cited_articles(text: str) -> set[int]:
+    """Artikler i EHDS det vises til. Kilde-ID-en videreføres i sammensatte merker: «EHDS art. 67 nr. 3; art. 68 nr. 8»."""
+    found = set()
+    for match in re.finditer(r'(?<![\w-])EHDS (?=art\.|fortale)[^\]|\n{}]*', text):
+        for index, part in enumerate(match.group(0).split(';')):
+            part = part.strip()
+            if index and not re.match(r'(?:EHDS )?(?:art\.|fortale) ', part):
+                break  # neste kilde-ID eller vanlig tekst
+            article = re.match(r'(?:EHDS )?art\. (\d+)(?:[–-](\d+))?', part)
+            if article:
+                first, last = int(article.group(1)), int(article.group(2) or article.group(1))
+                found.update(range(first, last + 1) if first <= last <= 105 else [first])
+    return found
+
+
 def cited_sources(text: str) -> set[str]:
     found = set()
     for match in SOURCE_MARK.finditer(text):
@@ -130,8 +147,11 @@ def used_in(source_id: str, texts: dict[str, str]) -> list[str]:
 
 # ---------------------------------------------------------------- kontroller
 
-def check_basis(basis: dict, texts: dict[str, str]) -> list[str]:
+def check_basis(basis: dict, texts: dict[str, str], today: date | None = None) -> list[str]:
     errors = []
+    today_iso = (today or date.today()).isoformat()
+    if is_date(basis.get('knowledgeDate')) and basis['knowledgeDate'] > today_iso:
+        errors.append('knowledge-basis.json: knowledgeDate er fram i tid')
     for key in ('schemaVersion', 'knowledgeDate', 'staleAfterDays', 'sources'):
         if key not in basis:
             errors.append(f'knowledge-basis.json: mangler {key}')
@@ -158,8 +178,9 @@ def check_basis(basis: dict, texts: dict[str, str]) -> list[str]:
         for key in ('documentDate', 'checkedAt', 'effectiveFrom'):
             if source.get(key) is not None and not is_date(source[key]):
                 errors.append(f'{sid}: {key} er ikke en dato')
-        if source.get('checkedAt') and is_date(basis.get('knowledgeDate')) and source['checkedAt'] > basis['knowledgeDate']:
-            errors.append(f'{sid}: checkedAt er etter knowledgeDate')
+        # En enkeltkilde kan være kontrollert etter siste samlede gjennomgang (knowledgeDate), men ikke fram i tid.
+        if is_date(source.get('checkedAt')) and source['checkedAt'] > today_iso:
+            errors.append(f'{sid}: checkedAt er fram i tid')
         if source.get('checkedAt') is None and not source.get('note'):
             errors.append(f'{sid}: en kilde som ikke er kontrollert, skal ha en forklaring i note')
         if source.get('sha256') is not None and not re.fullmatch(r'[0-9a-f]{64}', source['sha256']):
@@ -245,19 +266,35 @@ def check_model(model: dict, claim_ids: set[str]) -> list[str]:
         if 'foring' in tags:
             errors.append(f'modell: {eid} har taggen foring, som ikke hører hjemme i det offentlige grunnlaget')
         if element.get('kind') != 'person' and element.get('scope') == 'Norge':
-            if not isinstance(element.get('decisionStatus'), str):
-                errors.append(f'modell: {eid} skal ha nøyaktig én beslutningsstatus')
-            if not isinstance(element.get('implementationStatus'), str):
-                errors.append(f'modell: {eid} skal ha nøyaktig én implementasjonsstatus')
+            if element.get('decisionStatus') not in tuple(DECISION):
+                errors.append(f'modell: {eid} skal ha nøyaktig én gyldig beslutningsstatus')
+            if element.get('implementationStatus') not in tuple(IMPLEMENTATION):
+                errors.append(f'modell: {eid} skal ha nøyaktig én gyldig implementasjonsstatus')
             if not element.get('claims'):
                 errors.append(f'modell: {eid} mangler påstander (metadata paastander)')
+        for field, mapping in (('decisionStatus', diagram.DECISION_TAGS),
+                               ('implementationStatus', diagram.IMPLEMENTATION_TAGS), ('scope', diagram.SCOPE_TAGS)):
+            if element.get(field) != diagram.pick(element.get('tags', []), mapping):
+                errors.append(f'modell: {eid} har {field} som ikke stemmer med taggene (kjør diagram.py eksporter)')
         for cid in element.get('claims', []):
             if cid not in claim_ids:
                 errors.append(f'modell: {eid} viser til ukjent påstand {cid}')
+    relation_ids = set()
     for relation in model.get('relations', []):
+        expected = diagram.relation_id(relation['source'], relation['target'], relation.get('kind'), relation.get('title'))
+        relation_ids.add(relation.get('id'))
+        if relation.get('id') != expected:
+            errors.append(f'modell: relasjonen {relation["source"]} -> {relation["target"]} har feil ID (kjør diagram.py eksporter)')
+        if relation.get('uncertain') != (relation.get('kind') == 'uavklart'):
+            errors.append(f'modell: relasjonen {relation["source"]} -> {relation["target"]} har feil verdi i uncertain')
         for cid in relation.get('claims', []):
             if cid not in claim_ids:
-                errors.append(f'modell: relasjonen {relation["source"]} → {relation["target"]} viser til ukjent påstand {cid}')
+                errors.append(f'modell: relasjonen {relation["source"]} -> {relation["target"]} viser til ukjent påstand {cid}')
+    for view in model.get('views', []):
+        for edge in view.get('edges', []):
+            for rid in edge.get('relations', []):
+                if rid not in relation_ids:
+                    errors.append(f'modell: visningen {view["id"]} viser til ukjent relasjon {rid}')
     return errors
 
 
@@ -267,15 +304,13 @@ def check_sharing() -> list[str]:
         if not path.is_file() or path.suffix not in TEXT_SUFFIXES or SKIP_PARTS & set(path.parts):
             continue
         relative = path.relative_to(PLUGIN_DIR).as_posix()
-        if relative.endswith(META_FILES):
-            continue
         text = path.read_text(encoding='utf-8')
         # valider.py inneholder selve mønstrene og ville treffe seg selv. Hash-sjekken gjelder også den.
         patterns = [] if relative.endswith('scripts/valider.py') else FORBIDDEN
         for pattern, label in patterns:
             for match in pattern.finditer(text):
                 line = text.count('\n', 0, match.start()) + 1
-                errors.append(f'{relative}:{line}: {label} ({match.group(0)!r})')
+                errors.append(f'{relative}:{line}: {label}')
         for match, label in term_hits(text):
             line = text.count('\n', 0, match.start()) + 1
             errors.append(f'{relative}:{line}: {label}')
@@ -298,7 +333,7 @@ def check_skill(texts: dict[str, str]) -> list[str]:
         if ref not in texts:
             errors.append(f'SKILL.md peker til {ref}, som ikke finnes')
     for name, text in texts.items():
-        if name.startswith('references/') and text.count('\n') > 110 and '\n## Innhold' not in text:
+        if name.startswith('references/') and len(text.splitlines()) > 100 and '\n## Innhold' not in text:
             errors.append(f'{name}: over 100 linjer uten «## Innhold»')
         if name.startswith('references/') and 'Søkeord:' not in text:
             errors.append(f'{name}: mangler linjen «Søkeord:»')
@@ -316,7 +351,7 @@ def build_index(texts: dict[str, str], claims_doc: dict) -> dict:
             continue
         title = re.search(r'^# (.+)$', text, re.M)
         keywords = re.search(r'^Søkeord: (.+)$', text, re.M)
-        articles = sorted({int(n) for n in re.findall(r'EHDS art\. (\d+)', text)})
+        articles = sorted(cited_articles(text))
         files.append({
             'path': name,
             'title': title.group(1).strip() if title else None,

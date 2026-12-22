@@ -91,7 +91,7 @@ Hva Release 9 av HealthData@EU dekker, står i `07-healthdata-eu-infrastruktur.m
 
 ## Utkastet om sikre behandlingsmiljøer (UTK-SPE)
 
-**Status per 21.12.2026:** Kommisjonen publiserte et utkast til gjennomføringsforordning etter art. 73 nr. 5 den 23.11.2026, med referanse Ares(2026)10903532. Fristen for innspill går ut 21.12.2026, og det var kommet 81 innspill. Planlagt vedtak er 1. kvartal 2027. Det er en plan [HYS initiativ 17192]. Utkastet er ikke vedtatt eller godkjent av Kommisjonen [UTK-SPE s. 1]. Ifølge utkastet anvendes reglene fra 26.3.2029 [UTK-SPE art. 23]. {EU-PERS-006}
+**Status per 22.12.2026:** Kommisjonen publiserte et utkast til gjennomføringsforordning etter art. 73 nr. 5 den 23.11.2026, med referanse Ares(2026)10903532. Fristen for innspill gikk ut 21.12.2026, og det var da kommet 95 innspill. Planlagt vedtak er 1. kvartal 2027. Det er en plan [HYS initiativ 17192]. Utkastet er ikke vedtatt eller godkjent av Kommisjonen [UTK-SPE s. 1]. Ifølge utkastet anvendes reglene fra 26.3.2029 [UTK-SPE art. 23]. {EU-PERS-006}
 
 Alt i denne delen er **Utkast**, ikke vedtatt tekst. Nummereringen i utkastet er ufullstendig. Art. 2 begynner på nr. 2, art. 8 har nr. 4 og 5, og art. 18 har nr. 8–11. Henvisningene nedenfor følger utkastet.
 
@@ -161,7 +161,7 @@ Tolkning for arkitekturarbeid: En modell bør vise HDAB i minst to roller. HDAB 
 | Anonyme data først. Pseudonyme data bare når det er godt nok begrunnet | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 66 nr. 2–3 | {EU-PERS-003} |
 | Nøkkelen til å reversere pseudonymisering skal bare være hos HDAB eller en betrodd tredjepart etter nasjonal rett | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 66 nr. 3 | {EU-PERS-004} |
 | Tilgang etter datatillatelse bare i SPE. Bare ikke-personlige data kan lastes ned | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 73 nr. 1–2 | {EU-PERS-005} |
-| SPE-krav: bare utkast per 21.12.2026. Mottaksområde og instans per tillatelse | Forslag (rettsakt: Utkast) | UTK-SPE; HYS initiativ 17192 | {EU-PERS-006} |
+| SPE-krav: bare utkast per 22.12.2026, høringen er avsluttet. Mottaksområde og instans per tillatelse | Forslag (rettsakt: Utkast) | UTK-SPE; HYS initiativ 17192 | {EU-PERS-006} |
 | Dataholder er behandlingsansvarlig for å gjøre data tilgjengelig. HDAB er behandlingsansvarlig for sine oppgaver | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 74 nr. 1 | {EU-PERS-007} |
 | HDAB er databehandler for databrukeren ved behandling i SPE og ved svar på forespørsel | Besluttet, anvendes i EU fra 26.3.2029. Motstrid med fortale 72 | EHDS art. 74 nr. 1 tredje ledd | {EU-PERS-008} |
 | Tiltrodd dataholder er behandlingsansvarlig for tilgjengeliggjøring og databehandler i SPE | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 74 nr. 2 | {EU-PERS-009} |
