@@ -2,7 +2,7 @@
   "author": {
     "name": "ROAR ANDERSEN"
   },
-  "description": "Kunnskap om European Health Data Space (EHDS), med vekt på sekundærbruk av helsedata på tvers av landegrenser og gjennomføringen i Norge. Foreløpig skall uten kunnskapsgrunnlag.",
+  "description": "Kildebasert kunnskap om European Health Data Space (EHDS): sekundærbruk av helsedata på tvers av landegrenser, HealthData@EU og gjennomføringen i Norge, med statusmerking, arkitekturmodell og kildevakt for oppdatering.",
   "interface": {
     "capabilities": [
       "skills"
@@ -13,11 +13,11 @@
     ],
     "developerName": "ROAR ANDERSEN",
     "displayName": "EHDS: European Health Data Space",
-    "longDescription": "Kunnskap om European Health Data Space (EHDS), med vekt på sekundærbruk av helsedata på tvers av landegrenser og gjennomføringen i Norge. Foreløpig skall: kunnskapsgrunnlaget legges inn i en senere versjon.",
+    "longDescription": "Kildebasert kunnskap om forordning (EU) 2025/327 om det europeiske helsedataområdet (EHDS), med vekt på sekundærbruk av helsedata på tvers av landegrenser og gjennomføringen i Norge. Skiller det som gjelder i EU, det som er besluttet i Norge, og det som er forslag eller åpent. Har kilderegister, påstandsregister, en LikeC4-modell med diagramskript og en kildevakt med søkeord for å holde kunnskapen oppdatert.",
     "shortDescription": "EHDS: sekundærbruk av helsedata og norsk gjennomføring"
   },
   "name": "ehds",
   "skills": "./skills/",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "repository": "https://github.com/roar-andersen/agent-plugins"
 }

@@ -13,9 +13,9 @@
     },
     {
       "name": "ehds",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source": "./plugins/ehds",
-      "description": "Kunnskap om European Health Data Space (EHDS), med vekt på sekundærbruk av helsedata på tvers av landegrenser og gjennomføringen i Norge. Foreløpig skall uten kunnskapsgrunnlag."
+      "description": "Kildebasert kunnskap om European Health Data Space (EHDS): sekundærbruk av helsedata på tvers av landegrenser, HealthData@EU og gjennomføringen i Norge, med statusmerking, arkitekturmodell og kildevakt for oppdatering."
     }
   ]
 }

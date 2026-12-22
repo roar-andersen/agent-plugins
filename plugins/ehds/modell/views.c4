@@ -1,0 +1,68 @@
+// Visninger. Hver visning svarer på ett spørsmål og har få bokser.
+// Tegn med: python skills/ehds/scripts/diagram.py mermaid <visning>
+// Merknaden om kunnskapsdato og EØS-status legges på av diagram.py.
+
+views {
+
+  view idag {
+    title "I dag: søknad om helsedata i Norge"
+    description "Dagens nasjonale ordning etter helseregisterloven og forskrift om nasjonal løsning. Gjelder per 21.12.2026."
+    include soker, fhiIdag, fhiIdag.portal, fhiIdag.hds, fhiIdag.katalog, idporten, dataholdere
+  }
+
+  view kontekst {
+    title "Målbilde: hvem og hva"
+    description "Aktørene og systemene rundt sekundærbruk etter EHDS i Norge. Forordningen gjelder ikke i Norge før EØS-innlemmelse og lov. Farge viser beslutningsstatus."
+    include soker, innbygger, fhi, sentralplattform, andreLand, dataholdere, spe, reservasjon, ovrigeHdab
+    exclude * -> * where tag is #funnkjede or tag is #statistikk
+  }
+
+  view losninger {
+    title "Hva finnes, hva er besluttet, og hva vurderes?"
+    description "Løsningene i målbildet, med beslutningsstatus og implementasjonsstatus i teksten. Et forslag er ikke en beslutning."
+    include fhi.portal, fhi.sak, fhi.katalog, fhi.ncp, nokkel, utlevering, spe, reservasjon
+  }
+
+  view soknad {
+    title "Søknad fra et annet land"
+    description "Flerlandssøknad gjennom HealthData@EU til Norge, slik FHI beskriver flyten. Forutsetter at forordningen gjelder i Norge og at kontaktpunktet er utpekt. Transportleddene står i visningen tilkobling."
+    include soker, sentralplattform, fhi.ncp, fhi.sak, ovrigeHdab, andreLand, saksbehandler
+  }
+
+  view statistikk {
+    title "Forespørsel om statistikk"
+    description "Etter art. 69 får databrukeren bare et anonymisert statistisk svar, ikke tilgang til dataene bak. Visningen viser ingen teknisk rute."
+    include soker, fhi
+    exclude * -> * where tag is #funnkjede
+  }
+
+  view dataflyt {
+    title "Fra dataholder til sikkert behandlingsmiljø"
+    description "Hvordan data skal nå forskeren. Leveransevei og driftsansvar for SPE er åpne, derfor stiplet."
+    include fhi.sak, nokkel, dataholdere, utlevering, spe, reservasjon, soker
+    exclude * -> * where tag is #funnkjede or tag is #statistikk
+  }
+
+  view innbyggertjenester {
+    title "Innbyggertjenester: reservasjon mot sekundærbruk"
+    description "Retten til å reservere seg følger av art. 71. Den norske løsningen er åpen."
+    include innbygger, reservasjon, helsenorge, nokkel
+  }
+
+  view funn {
+    title "Varsling om vesentlige funn"
+    description "Kjeden fra databruker via tilgangsorgan til dataholder følger av art. 61 nr. 5 og 58 nr. 3. Hvordan personen skal varsles i Norge, er åpent, derfor stiplet. Dette er en annen rettighet enn reservasjonen mot sekundærbruk."
+    include soker, fhi, dataholdere, funn, helsenorge, innbygger
+    exclude * -> * where tag is #statistikk
+    exclude fhi -> dataholdere where tag is not #funnkjede
+    exclude dataholdere -> fhi
+    exclude innbygger -> helsenorge
+  }
+
+  view tilkobling {
+    title "Norge i HealthData@EU"
+    description "Metadata og saksopplysninger mellom Norge og sentralplattformen. Helsedata går ikke gjennom infrastrukturen i Release 9."
+    include fhi.katalog, fhi.ncp, fhi.sak, sentralInfra, sentralplattform, andreLand, kommisjonSpe
+    exclude * -> * where tag is #oversikt
+  }
+}

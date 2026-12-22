@@ -1,0 +1,13 @@
+{
+  "$schema": "https://likec4.dev/schemas/config.json",
+  "name": "ehds-sekundaerbruk",
+  "title": "EHDS sekundærbruk: EU og norsk gjennomføring",
+  "styles": {
+    "defaults": {
+      "relationship": {
+        "color": "gray",
+        "line": "solid"
+      }
+    }
+  }
+}

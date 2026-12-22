@@ -1,0 +1,216 @@
+// Relasjoner. Hver relasjon viser til påstandene den bygger på. Stiplet (uavklart) der flyten er et åpent valg.
+
+model {
+
+  // Dagens nasjonale ordning
+  soker -> fhiIdag.portal "Søker om data etter nasjonale regler" {
+    metadata {
+      paastander "NO-DAG-007 NO-DAG-002"
+    }
+  }
+  fhiIdag.portal -> idporten "Innlogging" {
+    metadata {
+      paastander "NO-DAG-002"
+    }
+  }
+  fhiIdag.portal -[sak]-> fhiIdag.hds "Søknad" {
+    metadata {
+      paastander "NO-DAG-001"
+    }
+  }
+  fhiIdag.hds -[sak]-> dataholdere "Vedtak og bestilling av data" {
+    metadata {
+      paastander "NO-DAG-001"
+    }
+  }
+  fhiIdag.portal -[metadataflyt]-> fhiIdag.katalog "Henter metadata til kilde- og variabelutforsker" {
+    metadata {
+      paastander "NO-LOS-003"
+    }
+  }
+
+  // Søknad fra et annet land (målbilde)
+  soker -[sak]-> sentralplattform "Finner datasett og sender søknad om data fra flere land" {
+    metadata {
+      paastander "EU-ACCESS-201 EU-INFRA-207"
+    }
+  }
+  sentralplattform -[sak]-> sentralInfra "Søknader og meldinger" {
+    metadata {
+      paastander "EU-INFRA-205"
+    }
+  }
+  sentralInfra -[sak]-> fhi.ncp "Søknader og søkerens svar (AS4)" {
+    metadata {
+      paastander "EU-INFRA-206 NO-LOS-004"
+    }
+  }
+  fhi.ncp -[sak]-> sentralInfra "Status, vedtak, tillatelser og rapporter" {
+    metadata {
+      paastander "EU-INFRA-206 NO-LOS-004"
+    }
+  }
+  sentralInfra -[sak]-> andreLand "Videresending til andre lands kontaktpunkter" {
+    metadata {
+      paastander "EU-ACCESS-202"
+    }
+  }
+  // Samme søknad uten transportleddene. Merket oversikt: brukes i kontekst og soknad, ikke i tilkobling.
+  sentralplattform -[sak]-> fhi.ncp "Videresender søknaden" {
+    #oversikt
+    metadata {
+      paastander "EU-ACCESS-202 NO-LOS-004"
+    }
+  }
+  fhi.ncp -[sak]-> sentralplattform "Vedtak og status" {
+    #oversikt
+    metadata {
+      paastander "EU-ACCESS-203 NO-LOS-004"
+    }
+  }
+  sentralplattform -[sak]-> andreLand "Videresender søknaden" {
+    #oversikt
+    metadata {
+      paastander "EU-ACCESS-202 EU-ACCESS-203"
+    }
+  }
+  fhi.ncp -[sak]-> fhi.sak "Innkomne søknader til det koordinerende organet" {
+    metadata {
+      paastander "NO-LOS-004 NO-LOS-002"
+    }
+  }
+  fhi.portal -[sak]-> fhi.sak "Søknader levert nasjonalt" {
+    metadata {
+      paastander "NO-LOS-001 NO-LOS-002"
+    }
+  }
+  fhi.sak -[uavklart]-> ovrigeHdab "Fordeler søknader" {
+    metadata {
+      paastander "NO-ORG-005 NO-LOS-002"
+    }
+  }
+  saksbehandler -> fhi.sak "Behandler søknader og fatter vedtak" {
+    metadata {
+      paastander "EU-ACCESS-003 NO-LOS-002"
+    }
+  }
+
+  // Metadata
+  dataholdere -[metadataflyt]-> fhi.katalog "Datasettbeskrivelser" {
+    metadata {
+      paastander "EU-ACCESS-007 NO-LOS-008"
+    }
+  }
+  fhi.katalog -[metadataflyt]-> fhi.ncp "Datasettbeskrivelser til EU-katalogen (planlagt)" {
+    metadata {
+      paastander "NO-LOS-008 EU-META-201"
+    }
+  }
+  fhi.ncp -[metadataflyt]-> sentralInfra "Datasettposter" {
+    metadata {
+      paastander "EU-META-201 EU-INFRA-205"
+    }
+  }
+
+  // Fra dataholder til sikkert behandlingsmiljø
+  fhi.sak -[sak]-> dataholdere "Ber om data etter tillatelse" {
+    metadata {
+      paastander "EU-ACCESS-105"
+    }
+  }
+  nokkel -[nokkelflyt]-> dataholdere "Løpenumre for populasjonen, reservasjoner filtrert bort" {
+    metadata {
+      paastander "NO-LOS-005"
+    }
+  }
+  dataholdere -[uavklart]-> utlevering "Leverer data" {
+    metadata {
+      paastander "NO-LOS-007"
+    }
+  }
+  utlevering -[uavklart]-> spe "Data til prosjektets analyseområde" {
+    metadata {
+      paastander "NO-LOS-007 NO-LOS-006"
+    }
+  }
+  fhi.sak -[uavklart]-> spe "Tilgangsvilkår" {
+    metadata {
+      paastander "NO-LOS-006 EU-PERS-005"
+    }
+  }
+  soker -> spe "Analyserer og laster ned ikke-personlige resultater" {
+    metadata {
+      paastander "EU-PERS-005"
+    }
+  }
+  sentralplattform -[uavklart]-> kommisjonSpe "Kan tilby SPE for data fra flere land" {
+    metadata {
+      paastander "EU-PERS-010"
+    }
+  }
+
+  // Innbyggertjenester
+  innbygger -> reservasjon "Reserverer seg mot sekundærbruk etter EHDS" {
+    metadata {
+      paastander "NO-INNB-001"
+    }
+  }
+  reservasjon -[uavklart]-> helsenorge "Mulig kanal" {
+    metadata {
+      paastander "NO-INNB-001"
+    }
+  }
+  reservasjon -[nokkelflyt]-> nokkel "Reservasjonsstatus" {
+    metadata {
+      paastander "NO-LOS-005 NO-INNB-001"
+    }
+  }
+  // Varslingskjeden i art. 58 nr. 3 og 61 nr. 5 er fastsatt i forordningen. Bare den norske løsningen er uavklart.
+  soker -[sak]-> fhi "Melder vesentlige funn" {
+    #funnkjede
+    metadata {
+      paastander "EU-ACCESS-009"
+    }
+  }
+  fhi -[sak]-> dataholdere "Informerer om funnet" {
+    #funnkjede
+    metadata {
+      paastander "EU-ACCESS-009"
+    }
+  }
+  dataholdere -[uavklart]-> funn "Informerer personen eller behandleren" {
+    #funnkjede
+    metadata {
+      paastander "EU-ACCESS-009 NO-INNB-004"
+    }
+  }
+  innbygger -[uavklart]-> funn "Kan be om ikke å bli informert" {
+    metadata {
+      paastander "NO-INNB-002"
+    }
+  }
+
+  // Statistikkforespørsel (art. 69). Viser ingen teknisk rute, fordi den ikke er dokumentert.
+  soker -[sak]-> fhi "Forespørsel om helsedata" {
+    #statistikk
+    metadata {
+      paastander "EU-ACCESS-107 EU-ACCESS-108"
+    }
+  }
+  fhi -[sak]-> soker "Svar i anonymisert statistisk form" {
+    #statistikk
+    metadata {
+      paastander "EU-ACCESS-107 EU-ACCESS-108"
+    }
+  }
+  funn -[uavklart]-> helsenorge "Mulig kanal" {
+    metadata {
+      paastander "NO-INNB-004"
+    }
+  }
+  innbygger -> helsenorge "Bruker innbyggertjenester" {
+    metadata {
+      paastander "NO-INNB-001"
+    }
+  }
+}

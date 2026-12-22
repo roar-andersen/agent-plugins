@@ -1,0 +1,174 @@
+// Norge: dagens ordning og løsningene som planlegges for EHDS, med status per 21.12.2026.
+// Hvert element har én beslutningsstatus og én implementasjonsstatus (se spesifikasjon.c4).
+// Dagens ordning står i fhiIdag, med statusen den har nå. I resten gjelder beslutningsstatus elementets rolle
+// i målbildet for EHDS. Detaljer og kilder:
+// references/13-norge-rettslig-status-og-lovarbeid.md, 14-norge-dagens-ordning.md,
+// 16-norge-malbilde-losninger-og-ansvar.md og 17-innbyggerrettigheter-og-tjenester.md.
+// Forordningen gjelder ikke i Norge før EØS-innlemmelse og lov (NO-LOV-001).
+
+model {
+
+  // Dagens ordning. Brukes i visningen idag.
+  fhiIdag = system "Folkehelseinstituttet (FHI)" {
+    #norge #gjeldende #iBruk
+    summary "Forvalter den nasjonale løsningen for tilgjengeliggjøring av helsedata."
+    description "Forskrift om nasjonal løsning legger løsningen til FHI under navnet Helsedataservice. Rollen etter EHDS står i elementet fhi."
+    metadata {
+      paastander "NO-DAG-001 NO-DAG-007"
+    }
+
+    hds = container "Helsedataservice" {
+      #norge #gjeldende #iBruk
+      summary "Avgjør søknader for 11 sentrale helseregistre i den nasjonale løsningen."
+      description "Vedtaksmyndighet etter forskrift om nasjonal løsning siden 15.3.2023. Fra 1.1.2027 inngår også befolkningsbaserte helseundersøkelser som FHI er dataansvarlig for."
+      metadata {
+        paastander "NO-DAG-001 NO-DAG-004 NO-DAG-008"
+      }
+    }
+
+    portal = nettflate "helsedata.no" {
+      #norge #gjeldende #iBruk
+      summary "Søknadsportal med kilde- og variabelutforsker."
+      description "Søknadsportalen i dagens ordning. Ny teknisk løsning, drift hos FHI og innlogging med ID-porten fra 16.11.2026."
+      metadata {
+        paastander "NO-DAG-007 NO-DAG-002"
+      }
+    }
+
+    katalog = container "Munin, nasjonal metadatakatalog" {
+      #norge #gjeldende #iBruk
+      summary "Leverer metadata til utforskerne på helsedata.no."
+      description "Forvaltningssystem for den nasjonale metadatakatalogen. I bruk for utforskerne på helsedata.no fra 16.11.2026."
+      metadata {
+        paastander "NO-LOS-003"
+      }
+    }
+  }
+
+  fhi = system "Koordinerende tilgangsorgan (FHI)" {
+    #norge #besluttet #delvisInnfort
+    summary "FHI er utpekt som koordinerende tilgangsorgan. Antall tilgangsorganer er ikke besluttet."
+    description "FHI er utpekt som nasjonal koordinerende tilgangsforvalter for sekundærbruk (tildelingsbrevet 2026). Antallet tilgangsorganer er åpent: departementets foreløpige syn er FHI og fire regionale organer, FHI anbefaler ett. Rollen gjelder etter EHDS først etter EØS-innlemmelse og lov."
+    metadata {
+      paastander "NO-ORG-001 NO-ORG-005 NO-LOV-001"
+    }
+
+    portal = nettflate "helsedata.no utvidet for EHDS" {
+      #norge #forslag #maEtableres
+      summary "Foreslått videreutvikling som nasjonal portal også for EHDS. Dagens portal er i bruk."
+      description "Departementet foreslår at helsedata.no videreutvikles og driftes som nasjonal portal for fellesløsninger. Portalen er i bruk i dagens ordning (fhiIdag.portal)."
+      metadata {
+        paastander "NO-LOS-001 NO-DAG-007"
+      }
+    }
+
+    sak = container "Nye Søksak" {
+      #norge #besluttet #maEtableres
+      summary "Saksbehandlings- og samhandlingssystem. Leveranse 2 skal dekke EHDS-kravene."
+      description "FHI har besluttet å utvikle systemet. Fasen var Planlegging i oktober 2026. Om andre tilgangsorganer og dataholdere skal bruke det, er ikke avklart."
+      metadata {
+        paastander "NO-LOS-002"
+      }
+    }
+
+    katalog = container "Munin koblet til EU-katalogen" {
+      #norge #plan #underUtvikling
+      summary "Første versjon av Munin er i bruk nasjonalt. Koblingen til EUs metadatainfrastruktur er en plan."
+      description "Dataholderne skal levere metadata etter HealthDCAT-AP, og katalogen skal kobles til EU. Dagens bruk står i fhiIdag.katalog."
+      metadata {
+        paastander "NO-LOS-008 NO-LOS-003 EU-META-201"
+      }
+    }
+
+    ncp = container "Nasjonalt kontaktpunkt for sekundærbruk" {
+      #norge #forslag #maEtableres
+      summary "Teknisk bro til HealthData@EU. FHI er tiltenkt rollen. Formell utpeking er ikke funnet."
+      description "Etter forslaget skal det koordinerende organet etablere og drifte kontaktpunktet. Programvaren utvikles av Kommisjonen og må installeres og integreres nasjonalt. Kontaktpunktet kan være det koordinerende tilgangsorganet (EHDS art. 75 nr. 1)."
+      metadata {
+        paastander "NO-LOS-004 NO-ORG-002 EU-INFRA-201"
+      }
+    }
+  }
+
+  // Utenfor FHI fordi ansvaret for tjenesten ikke er fastsatt.
+  nokkel = system "Sentral tjeneste for koblingsnøkler" {
+    #norge #forslag #maEtableres
+    summary "Lager løpenumre, filtrerer bort reservasjoner og registrerer brukte løpenumre. Anbefalt, ikke besluttet. Ansvaret er ikke fastsatt."
+    description "FHI anbefaler tjenesten. Reverseringsinformasjon skal bare være tilgjengelig for tilgangsorganet eller en betrodd tredjepart (EHDS art. 66 nr. 3)."
+    metadata {
+      paastander "NO-LOS-005 EU-PERS-004"
+    }
+  }
+
+  ovrigeHdab = system "Eventuelle øvrige tilgangsorganer" {
+    #norge #aapent #ikkeAvklart
+    summary "Antallet er ikke besluttet. Departementet har vurdert fire regionale organer."
+    description "Departementets foreløpige syn er FHI og fire regionale tilgangsorganer. FHI anbefaler ett sentralisert organ fra 2029."
+    metadata {
+      paastander "NO-ORG-003 NO-ORG-004 NO-ORG-005"
+    }
+  }
+
+  dataholdere = system "Dataholdere (helseregistre og andre)" {
+    #norge #ekstern #gjeldende #iBruk
+    summary "Helseregistre, kvalitetsregistre, helseundersøkelser og andre helsedatainnehavere."
+    description "I dag gjør registerforvalterne data tilgjengelige etter helseregisterloven. Etter EHDS skal dataholdere beskrive datasettene og levere data til tilgangsorganet innen tre måneder (art. 60)."
+    metadata {
+      paastander "NO-DAG-001 EU-ACCESS-006 EU-ACCESS-007"
+    }
+  }
+
+  utlevering = system "Utlevering til sikkert behandlingsmiljø" {
+    #norge #aapent #ikkeAvklart
+    summary "Felles utleveringssentral eller direkte levering. Ikke avklart."
+    description "FHI vurderer en felles utleveringssentral opp mot direkte levering fra dataholder eller tilgangsorgan."
+    metadata {
+      paastander "NO-LOS-007"
+    }
+  }
+
+  spe = system "Sikre behandlingsmiljøer (NORTRE: TSD, SAFE, HUNT Cloud)" {
+    #norge #ekstern #forslag #underUtvikling
+    summary "NORTRE er en forutsetning i FHIs planlegging. Driftsansvaret etter EHDS er ikke dokumentert."
+    description "Datatillatelser gir tilgang bare i et sikkert behandlingsmiljø, og bare ikke-personlige data kan lastes ned (EHDS art. 73). Dagens analyseinfrastrukturer tilpasses kravene. Hvem som har driftsansvaret, er ikke dokumentert i de kontrollerte kildene per 21.12.2026."
+    metadata {
+      paastander "NO-LOS-006 EU-PERS-005"
+    }
+  }
+
+  reservasjon = system "Reservasjonsløsning for sekundærbruk" {
+    #norge #aapent #maEtableres
+    summary "Løsningen er ikke valgt: konfigurering av Helsenorge, eksisterende registre eller felles register."
+    description "Innbyggeren kan reservere seg mot sekundærbruk etter EHDS (art. 71). Departementet peker på eksisterende løsninger. Norsk helsenett mener et eget reservasjonsregister ikke trengs."
+    metadata {
+      paastander "NO-INNB-001"
+    }
+  }
+
+  funn = system "Norsk løsning for varsling om vesentlige funn" {
+    #norge #aapent #ikkeAvklart
+    summary "Kanal ikke avklart. Retten til ikke å bli informert foreslås håndtert som reservasjonen."
+    description "Databrukeren melder funn til tilgangsorganet (art. 61 nr. 5). Tilgangsorganet informerer dataholderen, som informerer personen eller behandlende helsepersonell etter nasjonale regler. Den registrerte kan be om ikke å bli informert (art. 58 nr. 3)."
+    metadata {
+      paastander "NO-INNB-002 NO-INNB-004 EU-ACCESS-009"
+    }
+  }
+
+  helsenorge = system "Helsenorge (Norsk helsenett)" {
+    #norge #ekstern #aapent #iBruk
+    summary "Innbyggerportal i bruk. Mulig kanal for reservasjon og funn, ikke valgt."
+    description "Høringsnotatet peker på Helsenorge-løsningen som brukes for KPR og 20 kvalitetsregistre. Veikartet antar Helsenorge som kanal for vesentlige funn."
+    metadata {
+      paastander "NO-INNB-001 NO-INNB-004"
+    }
+  }
+
+  idporten = system "ID-porten" {
+    #norge #ekstern #gjeldende #iBruk
+    summary "Innlogging på helsedata.no. Personer uten norsk e-ID kan foreløpig ikke søke."
+    description "Innloggingen på helsedata.no ble flyttet til ID-porten 16.11.2026."
+    metadata {
+      paastander "NO-DAG-002"
+    }
+  }
+}

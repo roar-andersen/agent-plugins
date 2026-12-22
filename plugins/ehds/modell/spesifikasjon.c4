@@ -1,0 +1,116 @@
+// Spesifikasjon for EHDS-modellen: sekundærbruk av helsedata i EU og den norske gjennomføringen.
+// Bare offentlige kilder. Hvert element og hver relasjon viser til påstander i
+// skills/ehds/lookup/paastander.json (metadata paastander), og påstandene har kildene.
+// Etter endring: python skills/ehds/scripts/diagram.py eksporter
+
+specification {
+
+  // Strekfarger for relasjonstypene. Holdt unna statusfargene på elementene.
+  color flyt-metadata #0E7490
+  color flyt-sak #6D28D9
+  color flyt-helsedata #BE185D
+  color flyt-nokkel #1D4ED8
+
+  element person {
+    notation "Person"
+    style {
+      shape person
+      color indigo
+    }
+  }
+  element system {
+    notation "System"
+  }
+  element container {
+    notation "Container (applikasjon eller tjeneste)"
+  }
+  element nettflate {
+    notation "Nettflate"
+    style {
+      shape browser
+    }
+  }
+
+  // Virkeområde. EU-elementer er Kommisjonens eller andre lands. Norske elementer har begge statusaksene under.
+  tag eu
+  tag norge
+  tag ekstern
+
+  // Beslutningsstatus (se references/00-kilder-merking-og-deling.md). Nøyaktig én per norsk element.
+  // Gjelder elementets rolle i målbildet for EHDS. For fhiIdag og det under gjelder den dagens ordning.
+  tag gjeldende
+  tag besluttet
+  tag forslag
+  tag plan
+  tag aapent
+
+  // Implementasjonsstatus. Nøyaktig én per norsk element.
+  tag iBruk
+  tag delvisInnfort
+  tag underUtvikling
+  tag maEtableres
+  tag ikkeAvklart
+
+  // Tagger på relasjoner som bare hører hjemme i enkelte visninger.
+  tag oversikt
+  tag funnkjede
+  tag statistikk
+
+  // Relasjonstyper. «metadata» er et reservert ord i LikeC4, derfor heter typen metadataflyt.
+  // Relasjoner uten type er brukerinteraksjon og innlogging.
+  // Stiplet (uavklart): flyten er et åpent valg eller ikke belagt i offentlige kilder.
+  relationship metadataflyt {
+    notation "Metadata: datasettbeskrivelser og kvalitetsrapporter"
+    color flyt-metadata
+    line solid
+  }
+  relationship sak {
+    notation "Sak: søknader, vedtak, tillatelser, status og rapporter"
+    color flyt-sak
+    line solid
+  }
+  relationship helsedata {
+    notation "Helsedata til analyse"
+    color flyt-helsedata
+    line solid
+  }
+  relationship nokkelflyt {
+    notation "Nøkler og reservasjon: løpenumre og reservasjonsstatus"
+    color flyt-nokkel
+    line solid
+  }
+  relationship uavklart {
+    notation "Uavklart: åpent valg eller ikke belagt"
+    color gray
+    line dotted
+  }
+}
+
+global {
+  styleGroup status {
+    style element.tag = #ekstern {
+      color muted
+      notation "Eksternt system"
+    }
+    style element.tag = #gjeldende {
+      color green
+      notation "Gjeldende"
+    }
+    style element.tag = #besluttet {
+      color green
+      notation "Besluttet"
+    }
+    style element.tag = #forslag {
+      color amber
+      notation "Forslag eller anbefaling, ikke besluttet"
+    }
+    style element.tag = #plan {
+      color amber
+      notation "Plan"
+    }
+    style element.tag = #aapent {
+      color red
+      notation "Åpent"
+    }
+  }
+}
