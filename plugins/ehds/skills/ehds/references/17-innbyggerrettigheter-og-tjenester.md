@@ -47,13 +47,15 @@ Loven må ha særlige vernetiltak [EHDS art. 71 nr. 4–6], og staten må melde 
 
 **Høringsnotatet.** Departementet har ikke tatt stilling til om det skal gjøres unntak. Lovforslaget § 14 gir hjemmel til å fastsette unntak i forskrift senere [HN pkt. 7.5.3.3, s. 124; HN pkt. 12, s. 170]. {NO-LOV-004}
 
-Omtalen i høringsnotatet begrenser unntaket til offentlige helseinstanser og formålene i art. 53 nr. 1 bokstav a–c [HN pkt. 7.5.3.3, s. 124]. Forskning etter art. 71 nr. 4 bokstav a ii er ikke nevnt. Høringsnotatet om NPR og KPR beskriver unntaket på samme måte [HN-NPRKPR pkt. 2.2.2, s. 9]. Selve lovforslaget § 14 viser derimot til vilkårene i art. 71 nr. 4 uten slik avgrensning [HN pkt. 12, s. 170]. Forordningen er altså bredere enn omtalen (se tabellen).
+Høringsnotatet omtaler forskning av offentlig interesse i gjennomgangen av forordningen [HN pkt. 7.5.1, s. 118]. I departementets vurdering omtales bare offentlige helseinstanser og formålene i art. 53 nr. 1 bokstav a–c [HN pkt. 7.5.3.3, s. 124]. Den samme avgrensningen finnes i NPR/KPR-notatet [HN-NPRKPR pkt. 2.2.2, s. 9]. Lovforslaget § 14 viser til hele art. 71 nr. 4 [HN pkt. 12, s. 170]. Det er fortsatt åpent om Norge vil bruke adgangen til unntak for forskning.
 
 **FHIs høringssvar** [HS-FHI s. 8]:
 
 - FHI støtter forskriftshjemmelen.
 - Unntak bør gjelde offentlige helseinstansers oppgaver og vurderes for registerbasert forskning av stor samfunnsinteresse.
 - FHI anbefaler en enkel «alt eller ingenting»-løsning for reservasjon.
+
+**Datatilsynets høringssvar.** Tilsynet ønsker rett til reservasjon ved all tilgjengeliggjøring fra helseregistre. Det støtter ikke forskriftshjemmelen for unntak fra reservasjonsretten ved sekundærbruk [HS-DT pkt. 3.2.5–3.2.6, s. 7].
 
 ## Vesentlige funn (art. 58 nr. 3)
 
@@ -102,11 +104,12 @@ Høringsnotatet sier om primærbruk: «Det kan være hensiktsmessig å vurdere o
 
 ## Norske tjenester og løsningsvalg
 
-**Valget av reservasjonsløsning er åpent per 21.12.2026.** {NO-INNB-001} Kildene viser disse alternativene og føringene:
+**Valget av reservasjonsløsning er åpent per 22.12.2026.** {NO-INNB-001} Kildene viser disse alternativene og føringene:
 
 | Kilde | Hva den sier |
 |---|---|
 | Høringsnotatet | Staten kan velge flere lokale løsninger eller én sentral. Løsningen bør bygge på eksisterende løsninger, særlig Helsenorge-løsningen for KPR og 20 nasjonale medisinske kvalitetsregistre, eller FHIs reservasjonsregister etter helseforskningsloven § 28 [HN pkt. 7.5.3.3, s. 124; HN pkt. 2.3.2.3, s. 17] |
+| Produktstyret Helsenorge 10.9.2026 | FHI anbefalte én samlet reservasjon fra start og et sentralt reservasjonsregister. Produktstyret tok innspillene med videre. Det valgte ingen løsning [NHN-REF sak 7-56/26, s. 9] |
 | FHIs notat og presentasjon (okt. 2026) | Reservasjon via Helsenorge krever bare enkel konfigurering i eksisterende løsning. Den sentrale tjenesten for koblingsnøkler skal sikre at reservasjonen respekteres i alle utleveringer. Kostnadene ligger hos NHN og FHI. Fasen er Konsept [PR-2026-10-08 sak 37/26, s. 10; PR-2026-10-08-PRES lysbilde 28] |
 | NHN | «NHN mener det ikke vil være behov for å etablere et reservasjonsregister, hverken for primær- eller sekundærbruk.» Helsenorges etablerte løsning for samtykke og reservasjon er også tenkt brukt for EHDS. Den samler eller deler ikke helsedata på tvers av dataansvarlige [HS-NHN s. 5] |
 | Veikartet | Konsept hos FHI 1.7.2026–30.6.2027, deretter utvikling hos NHN 1.7.2027–28.2.2029 (tentativt) [HDIR-VEIKART-EHDS «Reservasjon - sekundærbruk av helsedata»] |
@@ -117,7 +120,7 @@ Høringsnotatet sier om primærbruk: «Det kan være hensiktsmessig å vurdere o
 
 | Påstand | Status | Kilde | ID |
 |---|---|---|---|
-| Valget av reservasjonsløsning (Helsenorge-konfigurering, eksisterende registre eller felles register) er ikke tatt | Åpent | [HN pkt. 7.5.3.3, s. 124]; [HS-NHN s. 5]; [PR-2026-10-08-PRES lysbilde 28] | {NO-INNB-001} |
+| Valget av reservasjonsløsning (Helsenorge-konfigurering, eksisterende registre eller felles register) er ikke tatt | Åpent | [HN pkt. 7.5.3.3, s. 124]; [HS-NHN s. 5] [NHN-REF sak 7-56/26, s. 9] [PR-2026-10-08-PRES lysbilde 28] | {NO-INNB-001} |
 | Retten til ikke å bli informert om vesentlige funn håndteres på samme måte som reservasjonen etter art. 71 | Forslag | [HN pkt. 7.3.3.2, s. 108] | {NO-INNB-002} |
 | Ingen lov pålegger i dag tilbakemelding om vesentlige funn, men flere regler gir rett eller plikt til informasjon | Gjeldende | [HN pkt. 7.3.2, s. 106] | {NO-INNB-003} |
 | Kanalen for varsel om vesentlige funn | Åpent | [HDIR-VEIKART-FHI]; [HDIR-VEIKART-EHDS] | {NO-INNB-004} |

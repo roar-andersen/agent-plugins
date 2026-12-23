@@ -33,7 +33,7 @@ Kapittel IV, som omfatter art. 62–64 og 81, anvendes i EU fra 26.3.2029. Art. 
 
 Ifølge fortalen bør databrukeren få én faktura fra HDAB, og HDAB overfører dataholderens del [EHDS fortale 70]. Når dataholderen er et offentlig organ, bør dets del ikke dekke kostnadene ved den opprinnelige innsamlingen [EHDS fortale 69].
 
-**Gjennomføringsrettsakt om gebyrer.** Kommisjonen skal fastsette prinsipper for gebyrpolicy og gebyrstruktur, også for reduksjoner, i gjennomføringsrettsakter. Forordningen setter ingen frist [EHDS art. 62 nr. 6]. Et slikt initiativ ble ikke funnet blant EHDS-initiativene på Have your say per 21.12.2026 [HYS]. {EU-ACCESS-111}
+**Gjennomføringsrettsakt om gebyrer.** Kommisjonen skal fastsette prinsipper for gebyrpolicy og gebyrstruktur, også for reduksjoner, i gjennomføringsrettsakter. Forordningen setter ingen frist [EHDS art. 62 nr. 6]. Komiteen drøftet et bakgrunnsdokument 8.12.2026. Flere land støttet generelle prinsipper i rettsakten og beregningsmetoder i veiledning. Medlemsstatene ble invitert til å gi innspill innen 15.1.2027 før ny drøfting i april [KOMITE-REF pkt. 5, s. 2]. Det er en intern frist for medlemsstatene. Per 23.12.2026 er det ikke funnet en offentlig høring om gebyrprinsippene [HYS]. {EU-ACCESS-111}
 
 Utkastet til maler tar inn gebyrinformasjon i søknaden, tillatelsen og forespørselen [UTK-MALER-VEDLEGG vedlegg I pkt. 8.2; vedlegg II pkt. 7; vedlegg III pkt. 7.2]. Se `05-soknad-tillatelse-og-foresporsel.md`.
 
@@ -48,7 +48,7 @@ Utkastet til maler tar inn gebyrinformasjon i søknaden, tillatelsen og forespø
 7. **IT-verktøy:** Kommisjonen skal fastsette arkitekturen for et IT-verktøy i HealthData@EU i gjennomføringsrettsakter. Verktøyet skal gjøre håndhevingstiltak synlige for andre HDAB, særlig tvangsmulkt, tilbakekalte tillatelser og utestengelser [EHDS art. 63 nr. 7]. {EU-ACCESS-113}
 8. **Retningslinjer:** Kommisjonen skal utgi retningslinjer om håndhevingstiltak innen 26.3.2032 [EHDS art. 63 nr. 8].
 
-**IT-verktøyet i utkastet om HealthData@EU (Utkast).** Utkastet til gjennomføringsforordning om HealthData@EU foreslår verktøyet under navnet «Enforcement Information Exchange Tool», som en del av sentralplattformen [UTK-HDEU art. 24]. Ifølge utkastet skal HDAB registrere tiltak etter art. 63 nr. 3 uten ugrunnet opphold, og registreringen regnes som melding etter art. 63 nr. 6. Tiltak etter art. 63 nr. 4 kan registreres. Hver post angir blant annet tiltakstype, rettsgrunnlag, datoer, varighet, hvem det gjelder og rettslig status [UTK-HDEU art. 25]. Status for dette utkastet står i `08-eu-styring-og-rettsakter.md`.
+**IT-verktøyet i utkastet om HealthData@EU (Utkast).** Utkastet til gjennomføringsforordning om HealthData@EU foreslår verktøyet under navnet «Enforcement Information Exchange Tool», som en del av sentralplattformen [HDEU-KOM art. 24]. Ifølge utkastet skal HDAB registrere tiltak etter art. 63 nr. 3 uten ugrunnet opphold, og registreringen regnes som melding etter art. 63 nr. 6. Tiltak etter art. 63 nr. 4 kan registreres. Organet som registrerte opplysningene, skal oppdatere dem uten ugrunnet opphold. Hver post angir blant annet tiltakstype, rettsgrunnlag, datoer, varighet, hvem det gjelder og rettslig status [HDEU-KOM art. 25]. Status for dette utkastet står i `08-eu-styring-og-rettsakter.md`.
 
 ## Overtredelsesgebyr (art. 64)
 
@@ -123,9 +123,9 @@ Alt i denne delen er **Forslag** i Helse- og omsorgsdepartementets høringsnotat
 | Påstand | Status | Kilde | ID |
 |---|---|---|---|
 | HDAB kan ta gebyr etter kostnad og skal gi gebyroverslag med mulighet til å trekke søknaden | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 62 nr. 1 og 5 | {EU-ACCESS-110} |
-| Gjennomføringsrettsakten om gebyrer er ikke funnet per 21.12.2026 | Åpent | EHDS art. 62 nr. 6; HYS | {EU-ACCESS-111} |
+| Gebyrprinsippene er under forberedelse per 23.12.2026 | Åpent | [EHDS art. 62 nr. 6] [KOMITE-REF pkt. 5, s. 2] [HYS] | {EU-ACCESS-111} |
 | HDAB kan tilbakekalle tillatelser, utestenge i opptil fem år og ilegge dataholdere tvangsmulkt | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 63 nr. 3–4 | {EU-ACCESS-112} |
-| Tiltak meldes til andre HDAB gjennom et IT-verktøy i HealthData@EU, og verktøyet finnes bare i utkast | Besluttet (verktøyet: Utkast) | EHDS art. 63 nr. 6–7; UTK-HDEU art. 24–25 | {EU-ACCESS-113} |
+| Tiltak meldes til andre HDAB gjennom et IT-verktøy i HealthData@EU, og verktøyet finnes bare i utkast | Besluttet (verktøyet: Utkast) | EHDS art. 63 nr. 6–7; HDEU-KOM art. 24–25 | {EU-ACCESS-113} |
 | Overtredelsesgebyr opptil 10 millioner euro eller 2 %, og 20 millioner euro eller 4 % | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 64 nr. 4–5 | {EU-ACCESS-114} |
 | Medlemsstatene skal melde sanksjonsregler innen 26.3.2027 | Besluttet | EHDS art. 99 | {EU-ACCESS-115} |
 | Klage til HDAB. Klager om reservasjon sendes til datatilsynet | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 81 | {EU-ACCESS-116} |

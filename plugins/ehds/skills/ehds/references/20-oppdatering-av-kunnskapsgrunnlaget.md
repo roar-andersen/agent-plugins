@@ -51,7 +51,11 @@ Skriptene i tabellen kjøres fra skillmappen (`skills/ehds` i pluginen). `script
 
 Den lokale tilstandsfila ligger som standard i `~/.local/state/ehds-plugin/kildevakt-status.json` (på Windows i `ehds-plugin` under brukerens lokale programdata). Den holder kontroller gjort i `sjekk`-modus, så `status` vet hva som er sjekket siden siste PR. Det som er ført med `--sett`, vises i `status` helt til det er innarbeidet, også når kilden ikke står for tur. Skriv aldri privat innhold der. Skriptet nekter å legge den i repoet.
 
-Henting: EUR-Lex svarer ofte med tomt innhold til skript. Bruk Cellar: `python scripts/kildevakt.py hent http://publications.europa.eu/resource/celex/<CELEX> --accept application/xhtml+xml`. regjeringen.no, efta.int og komitologiregisteret avviser ofte enkle klienter (metoden `webfetch` i kildevakten): bruk agentens nettverktøy eller en nettleser. PDF-tekst krever pypdf, for eksempel med `uvx --with pypdf python -I scripts/kildevakt.py hent <url>`.
+Henting: EUR-Lex svarer ofte med tomt innhold til skript. Bruk Cellar: `python scripts/kildevakt.py hent http://publications.europa.eu/resource/celex/<CELEX> --accept application/xhtml+xml`. regjeringen.no og efta.int avviser ofte enkle klienter (metoden `webfetch` i kildevakten): bruk agentens nettverktøy eller en nettleser. PDF-tekst krever pypdf, for eksempel med `uvx --with pypdf python -I scripts/kildevakt.py hent <url>`.
+
+**Komitologiregisteret (EU-4).** Bruk møteoversikten i `entry` for komité C131500. For nye og endrede møter kan du søke i det offentlige registeret med `POST https://ec.europa.eu/transparency/comitology-register/core/api/front/documents/search?page=0&size=100` og møtekoden som JSON, for eksempel `{"meetingCode":"CMTD(2026)1835"}`. Kontroller at alle sider er lest. Åpne selve vedleggene for referatet, stemmeresultatet og versjonen av utkastet det ble stemt over. Se også etter dokumenter som er lagt ut etter møtet. En positiv komitéuttalelse dokumenterer ikke at Kommisjonen har vedtatt rettsakten.
+
+**Norske høringer.** Åpne «Se publiserte høringssvar» hos departementet. Et tilsyns egen nettside kan vise et utvalg. Registrer både svarside og vedlegg. Når dokumentet kan leses i nettverktøyet, men råfilen ikke kan lastes ned, forklar hvorfor `sha256` mangler i `note`.
 
 ## Framgangsmåte
 

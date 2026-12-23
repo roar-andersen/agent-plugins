@@ -61,9 +61,9 @@ Kildevakten har tre moduser:
 |---|---|
 | `status` | `python scripts/kildevakt.py status` viser kunnskapsdato, kilder som står for tur, kalenderhendelser og ledetråder. Endrer ingenting |
 | `sjekk` | Maskinelle sjekker mot EU (Cellar og «Have your say») og Stortinget, pluss kildene som står for tur. Rapporterer funn uten å endre pluginen. Kontrollene kan føres i en lokal tilstandsfil utenfor repoet |
-| `oppdater` | Full oppdatering på egen gren, med kontroller, ny versjon og PR til `main`. Ingen automatisk merge |
+| `oppdater` | Oppdatering på egen gren, med kontroller, ny versjon og PR til `main`. Ingen automatisk merge |
 
-Framgangsmåten står i `skills/ehds/references/20-oppdatering-av-kunnskapsgrunnlaget.md`.
+Kunnskapsdatoen gjelder siste samlede gjennomgang. Enkeltkilder og påstander kan ha nyere datoer i `checkedAt` og `asOf`. Framgangsmåten står i `skills/ehds/references/20-oppdatering-av-kunnskapsgrunnlaget.md`.
 
 ## Deling og privat tillegg
 

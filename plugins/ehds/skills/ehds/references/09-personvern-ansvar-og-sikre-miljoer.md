@@ -61,7 +61,9 @@ Fortalen sier også dette [EHDS fortale 72]:
 
 Etter fortalen bygger sekundærbruk på pseudonymiserte eller anonymiserte data [EHDS fortale 53]. Pseudonymisering betyr i GDPR at opplysningene ikke kan knyttes til en person uten tilleggsopplysninger som oppbevares atskilt [GDPR art. 4 nr. 5].
 
-Tolkning og åpent spørsmål: Fortalen lar dataholderen pseudonymisere. Art. 66 nr. 3 begrenser likevel hvem som kan ha nøkkelen til å reversere pseudonymiseringen. Kildene sier ikke hvordan dette henger sammen når dataholderen pseudonymiserer og fortsatt har de opprinnelige identitetene.
+**Hvem kan utføre arbeidet?** Kommisjonens fagavdeling beskriver at dataholderen kan utføre hele eller deler av pseudonymiseringen, og at tilgangsorganet har det overordnede ansvaret for at den er forsvarlig. Dette er foreløpig, ikke-bindende veiledning [EC-FAQ innledning, s. 6 og spørsmål 49, s. 46].
+
+**Hvem kan ha nøkkelen?** Etter art. 66 nr. 3 er det bare tilgangsorganet eller en betrodd tredjepart etter nasjonal rett [EHDS art. 66 nr. 3]. At dataholderen utfører arbeidet, gir ikke i seg selv rett til å beholde nøkkelen (Tolkning). Den konkrete organiseringen er fortsatt åpen.
 
 Reidentifisering kan gi overtredelsesgebyr [EHDS art. 64 nr. 5 bokstav c]. Se `11-gebyrer-klage-og-handheving.md`. Den foreslåtte norske koblingsnøkkeltjenesten står i `16-norge-malbilde-losninger-og-ansvar.md`.
 
@@ -91,7 +93,7 @@ Hva Release 9 av HealthData@EU dekker, står i `07-healthdata-eu-infrastruktur.m
 
 ## Utkastet om sikre behandlingsmiljøer (UTK-SPE)
 
-**Status per 22.12.2026:** Kommisjonen publiserte et utkast til gjennomføringsforordning etter art. 73 nr. 5 den 23.11.2026, med referanse Ares(2026)10903532. Fristen for innspill gikk ut 21.12.2026, og det var da kommet 95 innspill. Planlagt vedtak er 1. kvartal 2027. Det er en plan [HYS initiativ 17192]. Utkastet er ikke vedtatt eller godkjent av Kommisjonen [UTK-SPE s. 1]. Ifølge utkastet anvendes reglene fra 26.3.2029 [UTK-SPE art. 23]. {EU-PERS-006}
+**Status per 23.12.2026.** Kommisjonen publiserte et utkast til gjennomføringsforordning etter art. 73 nr. 5 den 23.11.2026, med referanse Ares(2026)10903532. Fristen for innspill gikk ut 21.12.2026, og det var da kommet 95 innspill. Planlagt vedtak er 1. kvartal 2027. Komiteen planlegger avstemning 28.–29.1.2027 dersom EDPS gir innspill i tide [HYS initiativ 17192] [KOMITE-REF pkt. 6 og 12, s. 2 og 4]. Utkastet er ikke vedtatt eller godkjent av Kommisjonen [UTK-SPE s. 1]. Ifølge utkastet anvendes reglene fra 26.3.2029 [UTK-SPE art. 23]. {EU-PERS-006}
 
 Alt i denne delen er **Utkast**, ikke vedtatt tekst. Nummereringen i utkastet er ufullstendig. Art. 2 begynner på nr. 2, art. 8 har nr. 4 og 5, og art. 18 har nr. 8–11. Henvisningene nedenfor følger utkastet.
 
@@ -141,9 +143,9 @@ Den samme aktøren kan ha ulike roller i ulike behandlingsoperasjoner. Det gjeld
 
 **Motstrid om statistikkforespørsler.** Art. 74 nr. 1 tredje ledd og fortale 79 gjør HDAB til databehandler for databrukeren når HDAB lager svaret på en forespørsel. Fortale 72 sier derimot at HDAB i slike saker «will remain sole controller» for personopplysningene som trengs for svaret, og at databrukeren bare behandler ikke-personlige data. Artikkelteksten er bindende, mens fortalen er tolkningsmoment. Motstriden bør likevel føres som åpent spørsmål. Malen for forespørsler ber søkeren oppgi behandlingsgrunnlag etter GDPR art. 6 nr. 1 for behandlingen som lager svaret, hvis kildedataene inneholder personopplysninger [UTK-MALER-VEDLEGG vedlegg III pkt. 5.2]. Det passer med artikkelteksten [EHDS art. 69 nr. 2 bokstav f].
 
-**Kommisjonens SPE.** Art. 75 nr. 9 gjør kontaktpunktene til felles behandlingsansvarlige for behandling i Kommisjonens SPE. Art. 74 nr. 1 gjør databrukeren til behandlingsansvarlig for sin behandling i SPE-et. Utkastet om HealthData@EU sier at ansvaret til de felles behandlingsansvarlige gjelder uten at art. 73 og 74 berøres [UTK-HDEU art. 22 nr. 1]. Det forklarer ikke hvordan rollene skal fordeles (Åpent). Utkastets regler om felles behandlingsansvar og Kommisjonen som databehandler (art. 17–23) står i `06-grenseoverskridende-tilgang.md`.
+**Kommisjonens SPE.** Art. 75 nr. 9 gjør kontaktpunktene til felles behandlingsansvarlige for behandling i Kommisjonens SPE. Art. 74 nr. 1 gjør databrukeren til behandlingsansvarlig for sin behandling i SPE-et. Utkastet om HealthData@EU sier at ansvaret til de felles behandlingsansvarlige gjelder uten at art. 73 og 74 berøres [HDEU-KOM art. 22 nr. 1]. Det forklarer ikke hvordan rollene skal fordeles (Åpent). Utkastets regler om felles behandlingsansvar og Kommisjonen som databehandler (art. 17–23) står i `06-grenseoverskridende-tilgang.md`.
 
-**Avtaler og maler.** Kommisjonen kan fastsette en mal for avtaler mellom behandlingsansvarlige og databehandlere etter art. 74 nr. 1 og 2 [EHDS art. 74 nr. 3]. Et slikt initiativ ble ikke funnet blant EHDS-initiativene på Have your say per 21.12.2026 [HYS]. Utkastet til tillatelsesmal angir rollene når det gis pseudonymiserte data. Databrukeren er da behandlingsansvarlig, og HDAB eller den tiltrodde dataholderen er databehandler når data gis gjennom SPE-et. Malen viser også til avtaler om felles behandlingsansvar og databehandleravtaler [UTK-MALER-VEDLEGG vedlegg II pkt. 2.5].
+**Avtaler og maler.** Kommisjonen kan fastsette en mal for avtaler mellom behandlingsansvarlige og databehandlere etter art. 74 nr. 1 og 2 [EHDS art. 74 nr. 3]. Et slikt initiativ ble ikke funnet blant EHDS-initiativene på Have your say per 23.12.2026 [HYS]. Utkastet til tillatelsesmal angir rollene når det gis pseudonymiserte data. Databrukeren er da behandlingsansvarlig, og HDAB eller den tiltrodde dataholderen er databehandler når data gis gjennom SPE-et. Malen viser også til avtaler om felles behandlingsansvar og databehandleravtaler [UTK-MALER-VEDLEGG vedlegg II pkt. 2.5].
 
 Tolkning for arkitekturarbeid: En modell bør vise HDAB i minst to roller. HDAB er behandlingsansvarlig når den mottar, kobler og klargjør data, og databehandler når databrukeren analyserer i SPE-et. Det betyr at samme system, for eksempel SPE-et, kan inngå i behandlinger med ulike behandlingsansvarlige.
 
@@ -161,7 +163,7 @@ Tolkning for arkitekturarbeid: En modell bør vise HDAB i minst to roller. HDAB 
 | Anonyme data først. Pseudonyme data bare når det er godt nok begrunnet | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 66 nr. 2–3 | {EU-PERS-003} |
 | Nøkkelen til å reversere pseudonymisering skal bare være hos HDAB eller en betrodd tredjepart etter nasjonal rett | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 66 nr. 3 | {EU-PERS-004} |
 | Tilgang etter datatillatelse bare i SPE. Bare ikke-personlige data kan lastes ned | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 73 nr. 1–2 | {EU-PERS-005} |
-| SPE-krav: bare utkast per 22.12.2026, høringen er avsluttet. Mottaksområde og instans per tillatelse | Forslag (rettsakt: Utkast) | UTK-SPE; HYS initiativ 17192 | {EU-PERS-006} |
+| SPE-krav: bare utkast per 23.12.2026, høringen er avsluttet. Mottaksområde og instans per tillatelse | Forslag (rettsakt: Utkast) | UTK-SPE; HYS initiativ 17192 | {EU-PERS-006} |
 | Dataholder er behandlingsansvarlig for å gjøre data tilgjengelig. HDAB er behandlingsansvarlig for sine oppgaver | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 74 nr. 1 | {EU-PERS-007} |
 | HDAB er databehandler for databrukeren ved behandling i SPE og ved svar på forespørsel | Besluttet, anvendes i EU fra 26.3.2029. Motstrid med fortale 72 | EHDS art. 74 nr. 1 tredje ledd | {EU-PERS-008} |
 | Tiltrodd dataholder er behandlingsansvarlig for tilgjengeliggjøring og databehandler i SPE | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 74 nr. 2 | {EU-PERS-009} |

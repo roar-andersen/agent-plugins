@@ -36,7 +36,7 @@ Fasene i FHIs oversikt fra oktober 2026 er gjengitt i tabellen [PR-2026-10-08-PR
 
 ## Merknader per løsning
 
-**helsedata.no.** Departementet skriver at helsedata.no skal videreutvikles og driftes som nasjonal portal for fellesløsninger med felles søknadsskjema og nasjonal metadatakatalog [HN pkt. 2.3.2.3, s. 17; HN pkt. 11.3.2, s. 164]. Nettstedet fikk ny teknisk løsning 16.11.2026, og FHI har overtatt drift og vedlikehold fra en ekstern leverandør [HD-OMLEGGING «Endringer på helsedata.no etter teknisk omlegging»]. Dagens funksjoner står i `14-norge-dagens-ordning.md`.
+**helsedata.no.** Departementet skriver at helsedata.no skal videreutvikles og driftes som nasjonal portal for fellesløsninger med felles søknadsskjema og nasjonal metadatakatalog [HN pkt. 2.3.2.3, s. 17; HN pkt. 11.3.2, s. 164]. EØS-notatet om metadata 11.12.2026 beskriver samme plan og anslår drøyt 22 mill. kr for videreutviklingen med nasjonal katalog. Kostnadene for helsedatainnehaverne er ennå ikke anslått der [EOS-2098 «Økonomiske og administrative konsekvenser for Norge»]. Nettstedet fikk ny teknisk løsning 16.11.2026, og FHI har overtatt drift og vedlikehold fra en ekstern leverandør [HD-OMLEGGING «Endringer på helsedata.no etter teknisk omlegging»]. Dagens funksjoner står i `14-norge-dagens-ordning.md`.
 
 **Nye Søksak.** «FHI har besluttet å utvikle et nytt samhandlings- og saksbehandlingssystem – Nye Søksak» [PR-2026-10-08 sak 37/26, s. 11]. Tre forhold er ikke avklart:
 
@@ -63,7 +63,7 @@ Presentasjonen sier: «Sentral koblingsnøkkeltjeneste er anbefalt, ikke beslutt
 - Dagens analyseinfrastrukturer oppfyller ikke kravene i forordningen, og tilpasningen pågår [HN pkt. 7.5.3.5, s. 125].
 - FHIs notat: «det forutsettes at alle aktører bruker NORTRE-infrastrukturene som SPE fra 2029» [PR-2026-10-08 sak 37/26, s. 10].
 
-I kildene som er kontrollert per 21.12.2026, er det ikke dokumentert at NORTRE skal drifte SPE som tjeneste for tilgangsorganene, eller hvem som har driftsansvaret etter EHDS. Driftsansvaret er Åpent per 21.12.2026. {NO-LOS-006} Kravene til SPE står i `09-personvern-ansvar-og-sikre-miljoer.md`.
+I kildene som er kontrollert per 22.12.2026, er det ikke dokumentert at NORTRE skal drifte SPE som tjeneste for tilgangsorganene, eller hvem som har driftsansvaret etter EHDS. Driftsansvaret er Åpent per 22.12.2026. {NO-LOS-006} Kravene til SPE står i `09-personvern-ansvar-og-sikre-miljoer.md`.
 
 **Utlevering til SPE.** FHI vurderer en felles utleveringssentral opp mot direkte levering fra dataholder eller tilgangsorgan. FHI vil drøfte dette med berørte aktører før det kommer en anbefaling [PR-2026-10-08 sak 37/26, s. 11]. {NO-LOS-007}
 
@@ -75,7 +75,7 @@ FHIs notat beskriver denne flyten [PR-2026-10-08 sak 37/26, s. 11]:
 2. Søknaden går via det nasjonale kontaktpunktet til det koordinerende tilgangsorganet.
 3. Det koordinerende organet fordeler søknaden videre til aktuelle tilgangsorganer og dataholdere.
 
-Flyten forutsetter at forordningen gjelder i Norge, og at kontaktpunktet er utpekt. Begge deler er åpne per 21.12.2026 (se 13). Hvordan flerlandssøknader behandles i EU, står i `06-grenseoverskridende-tilgang.md`.
+Flyten forutsetter at forordningen gjelder i Norge, og at kontaktpunktet er utpekt. Begge deler er åpne per 23.12.2026 (se 13). Hvordan flerlandssøknader behandles i EU, står i `06-grenseoverskridende-tilgang.md`.
 
 ## Faser i veikartet
 

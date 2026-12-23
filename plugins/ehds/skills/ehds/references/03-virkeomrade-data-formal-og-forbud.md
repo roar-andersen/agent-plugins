@@ -38,6 +38,8 @@ Fortalen beskriver helsedataformidlingsenheter som juridiske personer som kan be
 
 **Norge (Forslag per 8.6.2026):** Departementet ser ingen grunn til å utvide plikten til de unntatte nå [HN pkt. 7.2.3.1, s. 102]. Det ser at helsedataformidlingsenheter kan bli aktuelle for ensartede grupper av helsedatainnehavere, som kommunene og deler av universitets- og høyskolesektoren. Det foreslår en forskriftshjemmel og ber om innspill på hvilke grupper som bør omfattes [HN pkt. 7.4.3.1, s. 112–113; HN pkt. 12, lovutkastet § 12, s. 170]. Videre status: se `13-norge-rettslig-status-og-lovarbeid.md`.
 
+**Grensen mot andre sektorer er åpen per 22.12.2026.** Departementet avgrenser rollen som helsedatainnehaver til helse- og omsorgssektoren [HN pkt. 7.2.3.1, s. 102]. FHI ber om en uttrykkelig vurdering av blant andre NAV og Helfo [HS-FHI s. 3–4]. SSB ber departementet avklare at SSB faller utenfor [HS-SSB s. 2]. Høringssvarene avgjør ikke hvem som omfattes.
+
 ## Minimumskategorier (art. 51)
 
 Helsedatainnehavere skal gjøre disse kategoriene tilgjengelige for sekundærbruk etter reglene i kapittel IV [EHDS art. 51 nr. 1] {EU-ACCESS-012}. Kolonnen «Fra» viser når plikten anvendes [EHDS art. 105 femte ledd]. Kolonnen «Nr. 4» viser kategoriene der medlemsstatene kan innføre strengere tiltak [EHDS art. 51 nr. 4].

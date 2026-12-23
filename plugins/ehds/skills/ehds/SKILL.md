@@ -14,7 +14,7 @@ Svar på norsk bokmål med mindre brukeren ber om noe annet.
 Les `knowledgeDate` og `staleAfterDays` i `lookup/knowledge-basis.json`. Kunnskapsdatoen er datoen da grunnlaget sist ble kontrollert mot kildene.
 
 - Er det gått mer enn `staleAfterDays` dager siden kunnskapsdatoen, si det i svaret. Tilby da `status` eller `sjekk` (se under).
-- Spørsmål om hva som er besluttet, vedtatt eller på høring, besvares «per <kunnskapsdato>». Kjør `kildevakt.py status` når svaret avhenger av en frist, og si fra om en frist er nær eller en nøkkelkilde står for tur. Nye rettsakter, norske beslutninger og frister endrer seg raskt.
+- Spørsmål om hva som er besluttet, vedtatt eller på høring, besvares «per <kunnskapsdato>». Når en påstand har nyere statusdato (`asOf`), bruk den datoen for akkurat den påstanden. Kjør `kildevakt.py status` når svaret avhenger av en frist, og si fra om en frist er nær eller en nøkkelkilde står for tur. Nye rettsakter, norske beslutninger og frister endrer seg raskt.
 
 ## Slik svarer du
 
@@ -36,11 +36,11 @@ Les `knowledgeDate` og `staleAfterDays` i `lookup/knowledge-basis.json`. Kunnska
 | Søknad, datatillatelse, statistikkforespørsel, frister | `references/05-soknad-tillatelse-og-foresporsel.md` |
 | Flerlandssøknad og grenseoverskridende tilgang | `references/06-grenseoverskridende-tilgang.md` |
 | HealthData@EU, kontaktpunkter, Release 9, eDelivery | `references/07-healthdata-eu-infrastruktur.md` |
-| EHDS-styret, gjennomføringsrettsakter, delegerte rettsakter, høringer | `references/08-eu-styring-og-rettsakter.md` |
+| EHDS-styret, gjennomføringsrettsakter, delegerte rettsakter, komitéuttalelser, høringer, EU4Health-utlysninger | `references/08-eu-styring-og-rettsakter.md` |
 | Personvern, behandlingsansvar, pseudonymisering, sikre behandlingsmiljøer (SPE) | `references/09-personvern-ansvar-og-sikre-miljoer.md` |
 | Datasettbeskrivelser, HealthDCAT-AP, kataloger, kvalitets- og nyttemerke | `references/10-metadata-kataloger-og-kvalitet.md` |
 | Gebyrer, tilbakekall, overtredelsesgebyr, klage, sanksjoner | `references/11-gebyrer-klage-og-handheving.md` |
-| Tredjeland, internasjonale organisasjoner, lagring i EU | `references/12-internasjonal-tilgang-og-tredjeland.md` |
+| Tredjeland, internasjonale organisasjoner, lagring i EU og fjerntilgang | `references/12-internasjonal-tilgang-og-tredjeland.md` |
 | Norge: EØS-prosessen, lovforslaget, organisering av tilgangsorganene, budsjett | `references/13-norge-rettslig-status-og-lovarbeid.md` |
 | Norge: dagens ordning (helsedata.no, Helsedataservice, frister, priser) | `references/14-norge-dagens-ordning.md` |
 | Norge: to spor, kanal og spor, likebehandling og betaling | `references/15-norge-spor-kanaler-og-likebehandling.md` |
@@ -62,6 +62,7 @@ Påstandene i `lookup/paastander.json` har stabile ID-er som `{NO-ORG-001}` og f
 Regler:
 
 - Forslag, anbefalinger og planer framstilles aldri som besluttet. Statusløft krever beslutningsdokument.
+- En positiv uttalelse fra EHDS-komiteen er et steg før Kommisjonens vedtak. Skill mellom høringsutkastet, teksten komiteen stemte over og en vedtatt rettsakt.
 - Et råd som «tar til orientering» eller «slutter seg til retningen», har ikke besluttet. Det samme gjelder en virksomhet som «anbefaler».
 - Når kilder spriker, vis begge og pek på motstridstabellene i 18.
 

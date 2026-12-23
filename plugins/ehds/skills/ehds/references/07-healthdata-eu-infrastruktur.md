@@ -23,9 +23,9 @@ Søkeord: HealthData@EU, Release 9, sentralplattform, Central Platform, infrastr
 | Type | Hva det er | Eksempel | Avgjørende kilde |
 |---|---|---|---|
 | Lovkrav | Det forordningen og vedtatte gjennomføringsrettsakter krever | Hvert kontaktpunkt skaffer selv teknisk evne til å koble seg til [EHDS art. 75 nr. 6] | Forordningen, vedtatte rettsakter |
-| Foreslått lovkrav | Utkast til gjennomføringsrettsakt | Arkitektur i tre deler [UTK-HDEU art. 3] | Utkastet. Kan endres |
+| Foreslått lovkrav | Utkast til gjennomføringsrettsakt | Arkitektur i tre deler [HDEU-KOM art. 3] | Utkastet. Kan endres |
 | Referanseimplementasjon og spesifikasjon | Kommisjonens tekniske dokumentasjon og programvare i en bestemt utgivelse | Connected Entity Dispatcher, Domibus, AS4 | Release 9-dokumentene |
-| Produksjonssetting | Om en utgivelse faktisk er i drift | Ikke bekreftet for Release 9 per 21.12.2026 | Kommisjonens egne sider og kunngjøringer |
+| Produksjonssetting | Om en utgivelse faktisk er i drift | Ikke bekreftet for Release 9 per 22.12.2026 | Kommisjonens egne sider og kunngjøringer |
 
 Release 9-dokumentene sier selv at dokumentasjonen er «without prejudice to the EHDS Regulation and its implementing acts» [R9-152 kap. 1, s. 8], og at den bare gir forfatternes syn [R9-149 s. 4].
 
@@ -57,7 +57,7 @@ Kontaktpunktet utveksler meldinger med sentralplattformen gjennom HealthData@EU-
 | Central HealthData@EU Dispatcher | Forretningslag | Kommisjonen |
 | HealthData@EU Central Platform | Utenfor infrastrukturen | Kommisjonen |
 
-Lagbetegnelsene er fra [R9-151 kap. 1, s. 20]. Driftsansvaret følger av at hver tilkoblet enhet har ansvar for egne systemer og sin forbindelse [UTK-HDEU art. 3 nr. 2, s. 8] og av [EHDS art. 75 nr. 6 og 8] (Tolkning). Dokumentet illustrerer dette som en firehjørnemodell [R9-152 kap. 2, figur 1, s. 12].
+Lagbetegnelsene er fra [R9-151 kap. 1, s. 20]. Driftsansvaret følger av at hver tilkoblet enhet har ansvar for egne systemer og sin forbindelse [HDEU-KOM art. 3 nr. 2] og av [EHDS art. 75 nr. 6 og 8] (Tolkning). Dokumentet illustrerer dette som en firehjørnemodell [R9-152 kap. 2, figur 1, s. 12].
 
 **Referanseimplementasjonen er ikke obligatorisk.** Dispatcheren hos den tilkoblede enheten er i dokumentasjonen representert ved Kommisjonens referanseimplementasjon, men «this implementation is not mandatory to the Connected Entities». Hver enhet velger og utvikler en løsning som passer, og følger de felles grensekryssende reglene [R9-152 kap. 2, s. 11; R9-151 kap. 1, s. 20] {EU-INFRA-206}.
 
@@ -138,20 +138,20 @@ Ende-til-ende-testrammeverket og dokumentene for testportalen er ikke gjennomgå
 
 | Funksjon | Juridisk stilling | I Release 9 |
 |---|---|---|
-| SPE hos Kommisjonen for data fra flere land | Kommisjonen kan tilby det når to eller flere kontaktpunkter ber om det [EHDS art. 75 nr. 9; art. 68 nr. 8; art. 96 nr. 1 bokstav g]. Utkastet regulerer ansvarsforholdene [UTK-HDEU art. 21–23, s. 25–27]. Se `09-personvern-ansvar-og-sikre-miljoer.md` | Ikke med. SPE er utenfor sentralplattformens omfang |
-| Automatisk videresending av søknad levert nasjonalt | Påkrevd [EHDS art. 67 nr. 3]. Utkastet gir sentralplattformen oppgaven [UTK-HDEU art. 4 nr. 1 bokstav b, s. 8] | Ikke dokumentert |
-| Bestemte protokoller (eDelivery, AS4, Domibus) | Ikke nevnt i utkastet. Grensesnitt og protokoller legges til teknisk dokumentasjon som styringsgruppen godkjenner [UTK-HDEU art. 5 nr. 3 bokstav b; art. 6 nr. 3 bokstav a] | Brukt i referanseimplementasjonen |
+| SPE hos Kommisjonen for data fra flere land | Kommisjonen kan tilby det når to eller flere kontaktpunkter ber om det [EHDS art. 75 nr. 9; art. 68 nr. 8; art. 96 nr. 1 bokstav g]. Utkastet regulerer ansvarsforholdene [HDEU-KOM art. 21–23]. Se `09-personvern-ansvar-og-sikre-miljoer.md` | Ikke med. SPE er utenfor sentralplattformens omfang |
+| Automatisk videresending av søknad levert nasjonalt | Påkrevd [EHDS art. 67 nr. 3]. Utkastet gir sentralplattformen oppgaven [HDEU-KOM art. 4 nr. 1 bokstav b] | Ikke dokumentert |
+| Bestemte protokoller (eDelivery, AS4, Domibus) | Ikke nevnt i utkastet. Grensesnitt og protokoller legges til teknisk dokumentasjon som styringsgruppen godkjenner [HDEU-KOM art. 5 nr. 3 bokstav b; art. 6 nr. 3 bokstav a] | Brukt i referanseimplementasjonen |
 
 At en funksjon mangler i en utgivelse, betyr bare at den ikke er levert ennå. Det sier ikke at den er forbudt eller valgt bort (Tolkning).
 
 ## Produksjonsstatus
 
-Per 21.12.2026 er det ikke bekreftet at Release 9 er satt i produksjon {EU-INFRA-204}.
+Per 22.12.2026 er det ikke bekreftet at Release 9 er satt i produksjon {EU-INFRA-204}.
 
 - Dokumentasjonssiden i produksjonsmiljøet viser Release 9-dokumentasjonen, med samme tekst som akseptansemiljøet [HDEU-DOK]. Det viser hvilken dokumentasjon som er publisert, ikke hvilken programvareversjon som kjører (Tolkning).
 - Siden sier at plattformen er under aktiv utvikling, og at utviklingen skjer i trinnvise utgivelser som startet i september 2023 og «will finish in mid-2027 with enabling all the services requested in the EHDS Regulation» [HDEU-DOK «HealthData@EU Central Platform»].
 - Søknadsskjemaene i Release 9 bygger på utkastene til maler som fantes da de ble utviklet: «These templates are provisional and are expected to undergo substantial revision as the common EHDS templates are finalised.» [HDEU-DOK «EHDS Provisional Templates»] Malene: se `05-soknad-tillatelse-og-foresporsel.md`.
-- Kildekoden på code.europa.eu har commits med tittelen «Release 9» fra 11.12.2026. Prosjektene har ingen versjonsmerker (tags) [HDEU-CODE].
+- Kildekoden på code.europa.eu har commits med tittelen «Release 9» fra 11.12.2026. De 20 prosjektene hadde ingen versjonsmerker (tags) 22.12.2026. De siste endringene i startpakkene 21.12 gjaldt fortsatt Release 9 [HDEU-CODE].
 - Kommisjonens EHDS-side sier ikke når HealthData@EU settes i drift [EC-EHDS].
 - Kapittel IV anvendes først fra 26.3.2029 [EHDS art. 105]. Før det har en søknad gjennom plattformen ingen virkning etter EHDS (Tolkning).
 
@@ -165,8 +165,8 @@ Deltakelse i pilot og prosjekter betyr ikke at Norge er formelt tilknyttet Healt
 
 | Påstand | Status | Kilde | ID |
 |---|---|---|---|
-| Release 9 er publisert som åpen kildekode med teknisk dokumentasjon. Produksjonssetting er ikke bekreftet | Publisert desember 2026. Produksjon uavklart per 21.12.2026 | [R9-149; HDEU-CODE; HDEU-DOK] | EU-INFRA-204 |
+| Release 9 er publisert som åpen kildekode med teknisk dokumentasjon. Produksjonssetting er ikke bekreftet | Publisert desember 2026. Produksjon uavklart per 22.12.2026 | [R9-149; HDEU-CODE; HDEU-DOK] | EU-INFRA-204 |
 | Helsedata går ikke gjennom sentralplattformen i Release 9. SPE er utenfor omfanget | Kilde og Tolkning, per 21.12.2026 | [R9-147 kap. 2, s. 50; R9-152 kap. 5.1] | EU-INFRA-205 |
 | Referanseimplementasjonen av dispatcheren er ikke obligatorisk | Kilde, per 21.12.2026 | [R9-152 kap. 2, s. 11] | EU-INFRA-206 |
 | Bare søknad opprettet i sentralplattformen er dokumentert | Kilde, per 21.12.2026 | [R9-151 kap. 3.4, s. 36] | EU-INFRA-207 |
-| Teknologivalgene i Release 9 er ikke rettslige krav i utkastet om HealthData@EU | Tolkning. Utkast, ikke vedtatt | [UTK-HDEU art. 5] | EU-INFRA-208 |
+| Teknologivalgene i Release 9 er ikke rettslige krav i utkastet om HealthData@EU | Tolkning. Utkast, ikke vedtatt | [HDEU-KOM art. 5] | EU-INFRA-208 |

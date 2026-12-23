@@ -1,14 +1,15 @@
 # Norge: dagens ordning for tilgang til helsedata
 
-Fila beskriver hvordan man søker om helsedata til sekundærbruk i Norge etter gjeldende rett per 21.12.2026, før EHDS gjelder. Den dekker helseregisterloven, forskriften om nasjonal løsning, Helsedataservice, helsedata.no, frister, priser og tall, og søkere fra utlandet. Forslagene om å videreføre ordningen ved siden av EHDS står i `15-norge-spor-kanaler-og-likebehandling.md`.
+Fila beskriver hvordan man søker om helsedata til sekundærbruk i Norge etter gjeldende rett per 21.12.2026, før EHDS gjelder. Den dekker helseregisterloven, forskriften om nasjonal løsning, Helsedataservice, helsedata.no, kobling, frister, priser og tall, og søkere fra utlandet. Forslagene om å videreføre ordningen ved siden av EHDS står i `15-norge-spor-kanaler-og-likebehandling.md`.
 
-Søkeord: Helsedataservice, HDS, helsedata.no, helseregisterloven, HRL § 19 a, § 19 e, § 19 f, § 19 g, § 20, forskrift om nasjonal løsning, FOR-2023-01-11-48, FOR-2026-11-03-2261, befolkningsbaserte helseundersøkelser, REK, helseforskningsloven § 9, helsepersonelloven § 29 e, dispensasjon fra taushetsplikt, saksbehandlingstid, timepris, grunnpris, ID-porten, e-ID, søkere fra EU/EØS, Munin, Kildeutforsker, secondary use
+Søkeord: Helsedataservice, HDS, helsedata.no, helseregisterloven, HRL § 19 a, § 19 e, § 19 f, § 19 g, § 20, forskrift om nasjonal løsning, FOR-2023-01-11-48, FOR-2026-11-03-2261, befolkningsbaserte helseundersøkelser, REK, helseforskningsloven § 9, helsepersonelloven § 29 e, dispensasjon fra taushetsplikt, saksbehandlingstid, ventetid, kobling, dataflyt, timepris, grunnpris, ID-porten, e-ID, søkere fra EU/EØS, Munin, Kildeutforsker, secondary use
 
 ## Innhold
 
 - Rettsgrunnlaget
 - Helsedataservice og registrene
 - Forskningsetisk godkjenning og pasientjournaldata
+- Kobling og dataflyt
 - Frister, priser og tall
 - Søkere fra andre land
 - Statustabell
@@ -69,9 +70,21 @@ Registerforvalterne tilrettelegger og leverer fortsatt dataene selv [HD-VEDTAK �
 
 **Pasientjournaler.** Opplysninger fra pasientjournaler og andre behandlingsrettede helseregistre kan tilgjengeliggjøres etter dispensasjon fra taushetsplikt [HPL § 29 e]. Bestemmelsen het tidligere § 29 og fikk nytt nummer 1.7.2026 (lov 23.1.2026 nr. 1). Ved medisinsk og helsefaglig forskning krever den REK-godkjenning [HPL § 29 e fjerde ledd].
 
+## Kobling og dataflyt
+
+Ved søknad om data fra flere kilder skal prosjektet ifølge Helsedataservices veiledning planlegge hvor utvalget defineres, hvem som mottar koblingsnøkkelen, og hvor data leveres [HD-KOBLING «Ulike koblingsmetoder»]. Veiledningen beskriver tre vanlige måter å koble på.
+
+- Ved distribuert kobling lager én aktør nøkkelen og deler den med de andre datakildene.
+- Ved sentralisert kobling klargjør datakildene først opplysningene. Deretter lager én aktør den endelige nøkkelen og setter samme løpenummer på tvers av filene.
+- En egen nøkkelforvalter kan lage og distribuere nøkkelen uten selv å levere helsedata til prosjektet.
+
+Dette er dagens praksis [HD-KOBLING «Distribuert kobling», «Sentralisert kobling» og «Egen nøkkelforvalter»]. Forslaget om en sentral tjeneste for EHDS står i 16. {NO-LOS-005}
+
 ## Frister, priser og tall
 
 **Frister.** Lovfristen for å gjøre opplysningene tilgjengelige er 30 eller 60 virkedager [HRL § 19 f]. Den gjelder altså utleveringen, ikke bare vedtaket. Departementet skriver at 30-dagersfristen «i praksis brytes» [HN pkt. 7.5.3.2, s. 123]. Forslaget om tre måneders frist står i `15-norge-spor-kanaler-og-likebehandling.md`. {NO-DAG-005}
+
+**Anslag til søkere.** Veiledningen 13.11.2026 oppgir 5–12 måneder fra fullstendig søknad til levering. Helsedataservice anslår 3–7 måneder til avklaringer og vedtak og deretter 2–5 måneder til tilrettelegging og uttrekk [HD-TID «Behandlingstid og utleveringstid»]. Dette anslaget endrer ikke lovfristen og er heller ikke en måling for hele 2026. {NO-DAG-009}
 
 **Tall for 2025** [FHI-NYHET-2026-01-23 «I 2025 har ventetiden på helsedata gått ned»; «Økt etterspørsel etter helsedata»]:
 
@@ -82,7 +95,7 @@ Registerforvalterne tilrettelegger og leverer fortsatt dataene selv [HD-VEDTAK �
 
 Prop. 1 S oppgir de samme saksbehandlingstidene [P1S-2026 kap. 745, s. 176]. {NO-DAG-004}
 
-**Priser hos Helsedataservice** per 21.12.2026 [HD-PRISER «Grunnpris»; «Timepris»; «Kostnadsfri saksbehandling fra Helsedataservice»; «Fakturering»]:
+**Priser hos Helsedataservice** per 22.12.2026 [HD-PRISER «Grunnpris»; «Timepris»; «Kostnadsfri saksbehandling fra Helsedataservice»; «Fakturering»]:
 
 | Element | Pris eller regel |
 |---|---|
@@ -100,7 +113,7 @@ Prop. 1 S foreslår 26 mill. kr i økt bevilgning mot tilsvarende økte gebyrinn
 Den rettslige adgangen og den tekniske muligheten er to forskjellige ting.
 
 - **Rettslig adgang.** Departementet skriver: «Reglene gjelder likt for søknader fra alle land i EU/EØS.» Også søkere fra land utenfor EU/EØS kan i utgangspunktet søke [HN pkt. 7.1.2, s. 94].
-- **Teknisk mulighet per 21.12.2026.** Etter at innloggingen ble lagt om til ID-porten: «Personer uten norsk e-ID kan foreløpig ikke sende inn søknader på helsedata.no.» FHI arbeider med å gjenåpne for disse søkerne [HD-OMLEGGING «Midlertidige begrensninger for søkere uten norsk e-ID»].
+- **Teknisk mulighet per 22.12.2026.** Etter at innloggingen ble lagt om til ID-porten: «Personer uten norsk e-ID kan foreløpig ikke sende inn søknader på helsedata.no.» FHI arbeider med å gjenåpne for disse søkerne [HD-OMLEGGING «Midlertidige begrensninger for søkere uten norsk e-ID»].
 
 {NO-DAG-002}
 
@@ -113,8 +126,9 @@ Når EHDS gjelder i Norge, kan den som trenger data fra flere land, sende én s�
 | Helsedataservice i FHI avgjør søknader for 11 sentrale helseregistre | Gjeldende | [FOR-NASJ-LOSNING § 4; vedlegg] | {NO-DAG-001} |
 | Befolkningsbaserte helseundersøkelser som FHI er dataansvarlig for, tas inn fra 1.1.2027 | Besluttet | [FOR-2026-2261] | {NO-DAG-008} |
 | helsedata.no er søknadsportalen i dagens ordning, driftet av FHI | Gjeldende | [FHI-SOK «Søk om data»]; [HD-OMLEGGING «Endringer på helsedata.no etter teknisk omlegging»] | {NO-DAG-007} |
-| Søkere fra hele EU/EØS har samme rettslige adgang, men uten norsk e-ID kan man ikke sende inn søknad på helsedata.no (per 21.12.2026) | Gjeldende | [HN pkt. 7.1.2, s. 94]; [HD-OMLEGGING «Midlertidige begrensninger for søkere uten norsk e-ID»] | {NO-DAG-002} |
+| Søkere fra hele EU/EØS har samme rettslige adgang, men uten norsk e-ID kan man ikke sende inn søknad på helsedata.no (per 22.12.2026) | Gjeldende | [HN pkt. 7.1.2, s. 94]; [HD-OMLEGGING «Midlertidige begrensninger for søkere uten norsk e-ID»] | {NO-DAG-002} |
 | Forskning som bare bruker data fra helseregistre, trenger ikke REK-forhåndsgodkjenning fra 1.11.2026 | Gjeldende | [HFL § 9 andre ledd] | {NO-DAG-003} |
+| Veiledende tid fra fullstendig søknad til levering er 5–12 måneder per 13.11.2026 | Gjeldende veiledning | [HD-TID «Behandlingstid og utleveringstid»] | {NO-DAG-009} |
 | 2025: 3–6 måneder fra fullstendig søknad til utlevering, 523 vedtak, rundt 30 prosent flere søknader | Gjeldende | [FHI-NYHET-2026-01-23] | {NO-DAG-004} |
 | Lovfristen for å gjøre data tilgjengelige er 30 eller 60 virkedager og brytes i praksis | Gjeldende | [HRL § 19 f]; [HN pkt. 7.5.3.2, s. 123] | {NO-DAG-005} |
 | Timeprisen hos FHI øker til 1 800 kr fra 1.1.2027 | Besluttet | [HD-PRISER «Timepris»] | {NO-DAG-006} |
