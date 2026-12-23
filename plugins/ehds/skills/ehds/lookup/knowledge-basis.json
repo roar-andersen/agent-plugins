@@ -3,7 +3,7 @@
   "knowledgeDate": "2026-12-21",
   "knowledgeDateMeaning": "Dato for siste samlede faglige gjennomgang av referansene 01–19, påstandsregisteret og modellen mot kildene. Settes bare ved full gjennomgang, se references/20-oppdatering-av-kunnskapsgrunnlaget.md. Kontroller av enkeltkilder står i checkedAt og i kildevakten.",
   "staleAfterDays": 90,
-  "note": "null betyr ikke registrert. En kilde med checkedAt null har en forklaring i note. checkedAt er dagen innholdet som brukes, sist ble kontrollert mot kilden. Den kan være nyere enn knowledgeDate. sha256 er valgfri. Den er beregnet av filer lastet ned fra url (eller Cellar) 21.12.2026 og er første registrering. usedIn genereres av scripts/valider.py skriv. Lokale filstier og kildekopier skal aldri inn her.",
+  "note": "null betyr ikke registrert. En kilde med checkedAt null har en forklaring i note. checkedAt er dagen innholdet som brukes, sist ble kontrollert mot kilden. Den kan være nyere enn knowledgeDate. sha256 er valgfri og gjelder den kontrollerte filen fra url eller Cellar, se note for varianter. usedIn genereres av scripts/valider.py skriv. Lokale filstier og kildekopier skal aldri inn her.",
   "sources": [
     {
       "id": "EHDS",
@@ -31,7 +31,7 @@
         "http://data.europa.eu/eli/reg/2025/327/oj",
         "http://publications.europa.eu/resource/celex/32025R0327"
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": "bf331ac48264118fb0461f793123a2726da88195a11d4bccb2075fd6326909da",
       "usedIn": [
         "SKILL.md",
@@ -77,13 +77,17 @@
       "documentDate": "2025-11-07",
       "effectiveFrom": null,
       "url": "https://eur-lex.europa.eu/eli/reg/2025/327/corrigendum/2025-11-07/oj",
-      "relatedUrls": [],
-      "checkedAt": "2026-12-21",
-      "sha256": null,
+      "relatedUrls": [
+        "https://publications.europa.eu/resource/cellar/25dcd913-bb7a-11f0-b37f-01aa75ed71a1.0001.03/DOC_1",
+        "https://publications.europa.eu/resource/cellar/25dcd913-bb7a-11f0-b37f-01aa75ed71a1.0002.03/DOC_1",
+        "https://publications.europa.eu/resource/cellar/25dcd913-bb7a-11f0-b37f-01aa75ed71a1.0003.03/DOC_1"
+      ],
+      "checkedAt": "2026-12-22",
+      "sha256": "d1ddfde629b8fae0510283827137843c8d26a68c67ce8928a367528838580ec0",
       "usedIn": [
         "references/08-eu-styring-og-rettsakter.md"
       ],
-      "note": "Språkversjoner fransk, kroatisk og latvisk ifølge Cellar-metadata (SPARQL 21.12.2026). Ingen engelsk versjon. Innholdet i rettelsen er ikke lest."
+      "note": "Fransk, kroatisk og latvisk. sha256 gjelder fransk XHTML. hr SHA-256 961cb7d22079d7d436d71a13f60e5e7ac745b707bdaf7e892a0054f06efb2deb. lv SHA-256 5c269913b2c401f027a0fac66ad4d1c2d7c6943318609fbdab03771348fc94d5."
     },
     {
       "id": "EHDS-R02",
@@ -105,13 +109,15 @@
       "documentDate": "2026-03-18",
       "effectiveFrom": null,
       "url": "https://eur-lex.europa.eu/eli/reg/2025/327/corrigendum/2026-03-18/oj",
-      "relatedUrls": [],
-      "checkedAt": "2026-12-21",
-      "sha256": null,
+      "relatedUrls": [
+        "https://publications.europa.eu/resource/cellar/942d6ab8-226d-11f1-8c3a-01aa75ed71a1.0001.03/DOC_1"
+      ],
+      "checkedAt": "2026-12-22",
+      "sha256": "cac787fd008ee175e8f56aa5d8d60095223d399f528a460be06c452be2f54faf",
       "usedIn": [
         "references/08-eu-styring-og-rettsakter.md"
       ],
-      "note": "Bare ungarsk språkversjon ifølge Cellar-metadata (SPARQL 21.12.2026). Innholdet er ikke lest."
+      "note": "Ungarsk XHTML. Fortale 68 om avgjørelser i søknadssaker."
     },
     {
       "id": "EHDS-R03",
@@ -133,13 +139,15 @@
       "documentDate": "2026-08-13",
       "effectiveFrom": null,
       "url": "https://eur-lex.europa.eu/eli/reg/2025/327/corrigendum/2026-08-13/oj",
-      "relatedUrls": [],
-      "checkedAt": "2026-12-21",
-      "sha256": null,
+      "relatedUrls": [
+        "https://publications.europa.eu/resource/cellar/ce32d656-96ae-11f1-9262-01aa75ed71a1.0001.03/DOC_1"
+      ],
+      "checkedAt": "2026-12-22",
+      "sha256": "77edac21f0fd7ca63720e4f6f001f3d055b64246cf10690c21b05027f39cc2db",
       "usedIn": [
         "references/08-eu-styring-og-rettsakter.md"
       ],
-      "note": "Bare ungarsk språkversjon ifølge Cellar-metadata (SPARQL 21.12.2026). Innholdet er ikke lest."
+      "note": "Ungarsk XHTML. Art. 23 nr. 2 om kontaktpunktet for digital helse."
     },
     {
       "id": "GDPR",
@@ -492,7 +500,7 @@
       "effectiveFrom": null,
       "url": "https://www.regjeringen.no/contentassets/c36fce3c607444e89d5d40c5695f420f/no/opri/prp202620270001hoddddopri.pdf",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": "9319290cb4d14acb8cd62854b17cab791a3b4fe26772735a1dd12bdd5d63d98e",
       "usedIn": [
         "references/13-norge-rettslig-status-og-lovarbeid.md",
@@ -500,7 +508,7 @@
         "references/16-norge-malbilde-losninger-og-ansvar.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Tilråding 25.9.2026. Sidetall er trykte sidetall (PDF-side minus 2). Om Stortinget har vedtatt beløpene, er ikke kontrollert."
+      "note": "Tilråding 25.9.2026. Sidetall er trykte sidetall (PDF-side minus 2). Se INNST-11 og INNST-12 med tilhørende voteringer for de samlede postene."
     },
     {
       "id": "POL",
@@ -557,13 +565,13 @@
       "relatedUrls": [
         "https://publications.europa.eu/resource/celex/32025R0327"
       ],
-      "checkedAt": "2026-12-21",
-      "sha256": "e2ec4f786c23fd053ccf8c093766b369feac51de9e35b4307ba93b5b0db0d3a6",
+      "checkedAt": "2026-12-22",
+      "sha256": "ed9db1b98bcd05fe620d498ac2dcbbe88d1ecda5cb17f61dc067abec7ae23082",
       "usedIn": [
         "references/01-ehds-oversikt-og-tidslinje.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Hentes med HTTP-hodet Accept: application/xml;notice=object. RESOURCE_LEGAL_DATE_ENTRY-INTO-FORCE: 2025-03-25 (type EV, publiseringsdato + 20, art. 105) og anvendelsesdatoer 2027-03-26, 2029-03-26, 2031-03-26 og 2035-03-26 (type MA). RESOURCE_LEGAL_DATE_SIGNATURE 2025-02-11. sha256 gjelder notisen slik den ble hentet 21.12.2026; notisen kan endre seg."
+      "note": "Hentes med HTTP-hodet Accept: application/xml;notice=object. RESOURCE_LEGAL_DATE_ENTRY-INTO-FORCE: 2025-03-25 (type EV, publiseringsdato + 20, art. 105) og anvendelsesdatoer 2027-03-26, 2029-03-26, 2031-03-26 og 2035-03-26 (type MA). RESOURCE_LEGAL_DATE_SIGNATURE 2025-02-11. sha256 gjelder notisen slik den ble hentet 22.12.2026; notisen kan endre seg."
     },
     {
       "id": "EU4H-AWP-2026",
@@ -586,13 +594,13 @@
       "effectiveFrom": null,
       "url": "https://health.ec.europa.eu/document/download/b719a2ab-481c-4904-805d-ce4457cf10dc_en?filename=funding_c2026_7403_annex_en.pdf",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": "07a412d70fd20d785cd1b20f62a1d5aae4e122a7f777a158654ef3c97fb8cf1d",
       "usedIn": [
         "references/08-eu-styring-og-rettsakter.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Tiltaket DI-g-26-23 står på PDF-sidene 85-88 (trykte sider 83-86). Ikke kontrollert om utlysningen er publisert."
+      "note": "DI-g-26-23 står på PDF-sidene 85–88 (trykte sider 83–86). Se EU4H-HADEA og EU4H-UTLYSNING for den publiserte utlysningen."
     },
     {
       "id": "KOMITE-EHDS-FO",
@@ -615,7 +623,7 @@
       "effectiveFrom": null,
       "url": "https://ec.europa.eu/transparency/comitology-register/core/api/integration/ers/rulesProcedure/C131500",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": "5a0904137539864239f03ec53cb555d47ebb8be3f3c68a46d4149e0483e022c0",
       "usedIn": [
         "references/08-eu-styring-og-rettsakter.md"
@@ -643,10 +651,12 @@
       "effectiveFrom": null,
       "url": "https://www.helsedirektoratet.no/rapporter/ehds-konsekvensvurdering--gapanalyse-pr.11.april-2025/sammendrag",
       "relatedUrls": [],
-      "checkedAt": null,
+      "checkedAt": "2026-12-22",
       "sha256": null,
-      "usedIn": [],
-      "note": "Følges i kildevakten. Ikke brukt som belegg i referansene per 21.12.2026."
+      "usedIn": [
+        "references/18-apne-sporsmal-og-beslutninger.md"
+      ],
+      "note": "Sammendraget er sist faglig endret 19.5.2025. Det oppgir 26.3.2025 for ikrafttredelse. Bruk datoen fra art. 105 og Cellar."
     },
     {
       "id": "HDS-VEILEDER-V2",
@@ -672,7 +682,7 @@
       "checkedAt": null,
       "sha256": null,
       "usedIn": [],
-      "note": "Følges i kildevakten. Ikke brukt som belegg i referansene per 21.12.2026. Den tidligere adressen under helsedata.no/globalassets/filer/ gir 404. Finn gjeldende versjon via helsedata.no."
+      "note": "Den tidligere direktelenken ga fortsatt HTTP 404 den 22.12.2026. En ny adresse er ikke funnet. Kilden brukes ikke som belegg."
     },
     {
       "id": "HN",
@@ -695,7 +705,7 @@
       "effectiveFrom": null,
       "url": "https://www.regjeringen.no/contentassets/cf7228346554462f89d8c2d1d8870cdb/horingsnotat-forslag-til-lov-om-europeiske-helsedataomradet-ehds.pdf",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": "8220c4a9c89d4d5ef98febe9f7b26f504a3b70e8a3f76345bd89352569a3e828",
       "usedIn": [
         "SKILL.md",
@@ -713,7 +723,7 @@
         "references/17-innbyggerrettigheter-og-tjenester.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Sidetallene i PDF-en og de trykte sidetallene er like. Dokumentdatoen står ikke på forsiden av PDF-en og er ikke kontrollert mot høringsbrevet (HB)."
+      "note": "Sidetallene i PDF-en og de trykte sidetallene er like. Datoen er bekreftet på høringssiden (HB)."
     },
     {
       "id": "HN-NPRKPR",
@@ -764,21 +774,23 @@
         "other": null
       },
       "documentVersion": null,
-      "documentDate": null,
+      "documentDate": "2026-09-28",
       "effectiveFrom": null,
-      "url": null,
+      "url": "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/Download/?vedleggId=b60a5aab-4ffb-4121-9f54-f23b50e60881",
       "relatedUrls": [
+        "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/?uid=b1361139-b348-44ee-bf51-d15830c9264b",
         "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/"
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
+        "references/03-virkeomrade-data-formal-og-forbud.md",
         "references/13-norge-rettslig-status-og-lovarbeid.md",
         "references/15-norge-spor-kanaler-og-likebehandling.md",
         "references/17-innbyggerrettigheter-og-tjenester.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Udatert i teksten. Kontrollert mot tekstuttrekk av høringssvaret. Direkte adresse er ikke funnet. relatedUrls er høringssiden der svarene samles; den avviser automatisk henting."
+      "note": "Dato fra høringsportalen. Lest i nettverktøyet. Direkte filnedlasting ga HTTP 403, så sha256 mangler."
     },
     {
       "id": "HS-NHN",
@@ -799,18 +811,19 @@
       "documentVersion": null,
       "documentDate": "2026-09-28",
       "effectiveFrom": null,
-      "url": null,
+      "url": "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/Download/?vedleggId=fa18d988-f1d8-46ba-8e44-862dae26efe0",
       "relatedUrls": [
+        "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/?uid=09725e4d-c553-4316-aac0-e21a3bf435e9",
         "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/"
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
         "references/13-norge-rettslig-status-og-lovarbeid.md",
         "references/17-innbyggerrettigheter-og-tjenester.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Kontrollert mot tekstuttrekk av høringssvaret. Direkte adresse er ikke funnet. relatedUrls er høringssiden der svarene samles; den avviser automatisk henting."
+      "note": "Dato fra høringsportalen. Lest i nettverktøyet. Direkte filnedlasting ga HTTP 403, så sha256 mangler."
     },
     {
       "id": "HS-SSB",
@@ -831,18 +844,21 @@
       "documentVersion": null,
       "documentDate": "2026-09-25",
       "effectiveFrom": null,
-      "url": null,
+      "url": "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/Download/?vedleggId=21fd89e3-d550-4ffc-9a7d-b733a275e218",
       "relatedUrls": [
+        "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/?uid=fa3eb948-ba6d-4541-a569-8e89c611d597",
         "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/"
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
+        "references/03-virkeomrade-data-formal-og-forbud.md",
         "references/13-norge-rettslig-status-og-lovarbeid.md",
         "references/16-norge-malbilde-losninger-og-ansvar.md",
-        "references/17-innbyggerrettigheter-og-tjenester.md"
+        "references/17-innbyggerrettigheter-og-tjenester.md",
+        "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Kontrollert mot tekstuttrekk av høringssvaret. Direkte adresse er ikke funnet. relatedUrls er høringssiden der svarene samles; den avviser automatisk henting."
+      "note": "Dato fra høringsportalen. Lest i nettverktøyet. Direkte filnedlasting ga HTTP 403, så sha256 mangler."
     },
     {
       "id": "PR-2026-10-08",
@@ -1045,7 +1061,7 @@
       "relatedUrls": [
         "https://www.regjeringen.no/contentassets/4689a3fe8d0e4fc3ac13b9f37cf860ec/2026-fhi-korrigert-stb4.pdf"
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": "e313f31851ac27bc9e2c4781e0afde7279a9b873ee84bd3a1e8d60dabc2a0b45",
       "usedIn": [
         "references/13-norge-rettslig-status-og-lovarbeid.md"
@@ -1073,7 +1089,7 @@
       "effectiveFrom": null,
       "url": "https://www.regjeringen.no/contentassets/4689a3fe8d0e4fc3ac13b9f37cf860ec/2026-tildelingsbrev-fhi.pdf",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": "e1ff538a9446c4af4e9af3091a928558342afdd1fbef81a271ec750e6f8a92a9",
       "usedIn": [
         "references/13-norge-rettslig-status-og-lovarbeid.md",
@@ -1101,11 +1117,13 @@
       "documentDate": null,
       "effectiveFrom": null,
       "url": "https://ec.europa.eu/transparency/comitology-register/",
-      "relatedUrls": [],
-      "checkedAt": null,
+      "relatedUrls": [
+        "https://ec.europa.eu/transparency/comitology-register/core/api/front/committees/C131500/meetings"
+      ],
+      "checkedAt": "2026-12-23",
       "sha256": null,
       "usedIn": [],
-      "note": "Følges i kildevakten. Ikke brukt som belegg i referansene per 21.12.2026. Registeret ga ikke lesbart innhold med enkel henting. Forretningsordenen er registrert som KOMITE-EHDS-FO."
+      "note": "Registeret er kontrollert via møte- og dokumentoversiktene i det offentlige API-et. Komitékode C131500."
     },
     {
       "id": "EC-EHDS",
@@ -1128,7 +1146,7 @@
       "effectiveFrom": null,
       "url": "https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
         "references/01-ehds-oversikt-og-tidslinje.md",
@@ -1160,12 +1178,12 @@
       "relatedUrls": [
         "https://code.europa.eu/api/v4/groups/healthdataeu/projects?include_subgroups=true&per_page=100"
       ],
-      "checkedAt": "2026-12-21",
-      "sha256": "f885a7b4104986cdaeff5c24d23beed1bb3b63d7fb0967a9919b4f90ec65c507",
+      "checkedAt": "2026-12-22",
+      "sha256": "23fff4a3275de91ad78ab4f4059d0cb3b27b442bab183bb7ef165e6fd5945eb2",
       "usedIn": [
         "references/07-healthdata-eu-infrastruktur.md"
       ],
-      "note": "GitLab-API-et viste 20 prosjekter 21.12.2026, ingen versjonsmerker (tags). Commits med tittel «Release 9» fra 11.12.2026 (enkelte prosjekter oppdatert 14.12 og 21.12.2026). sha256 gjelder nedlastingen 21.12.2026 (HTML eller API-svar) og vil endre seg."
+      "note": "20 prosjekter uten versjonsmerker 22.12.2026. Siste commit i hvert prosjekt gjelder Release 9. sha256 gjelder HTML-siden."
     },
     {
       "id": "HDEU-DOK",
@@ -1190,14 +1208,14 @@
       "relatedUrls": [
         "https://health-data-drupal.acceptance.data.health.europa.eu/en/documentation"
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": "13cf8679d5b857cf67f1f3e3fc1e75aa98c9c4bb65f6707100c9a365c831eb6c",
       "usedIn": [
         "references/06-grenseoverskridende-tilgang.md",
         "references/07-healthdata-eu-infrastruktur.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Ny kilde-ID. Viste Release 9-dokumentasjon 21.12.2026, med samme tekst som akseptansemiljøet. Avsnittet «EHDS Provisional Templates» sier at malene er foreløpige (ikke skjemaene generelt). Siden sier ikke at Release 9 er satt i produksjon. Researchrapportens opplysning (18.12.2026) om at produksjon viste Release 8, er utdatert. sha256 gjelder nedlastingen 21.12.2026 (HTML eller API-svar) og vil endre seg."
+      "note": "Release 9-dokumentasjon, med foreløpige maler. Ingen bekreftelse av produksjonssetting. sha256 gjelder HTML-siden."
     },
     {
       "id": "HEALTHDCAT-AP",
@@ -1223,12 +1241,12 @@
         "https://data.health.europa.eu/healthdcat-ap/releases/latest/",
         "https://data.health.europa.eu/healthdcat-ap/releases/release-9/changelog.html"
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": "c1ca29fd75a8f8fb8d7ff84f9eb33dde7de9613ad9f10eb758904866823525e3",
       "usedIn": [
         "references/10-metadata-kataloger-og-kvalitet.md"
       ],
-      "note": "«releases/latest/» videresendte til release-9 21.12.2026. HTML-konfigurasjonen oppgir publiseringsdato 2026-10, mens statusteksten sier 2026-05 (intern uoverensstemmelse). sha256 gjelder nedlastingen 21.12.2026 (HTML eller API-svar) og vil endre seg."
+      "note": "«releases/latest/» videresendte til release-9 22.12.2026. HTML-konfigurasjonen oppgir publiseringsdato 2026-10, mens statusteksten sier 2026-05 (intern uoverensstemmelse). sha256 gjelder nedlastingen 22.12.2026 (HTML eller API-svar) og vil endre seg."
     },
     {
       "id": "HYS",
@@ -1258,10 +1276,11 @@
         "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/17192_en",
         "https://ec.europa.eu/info/law/better-regulation/brpapi/groupInitiatives/16155"
       ],
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-23",
       "sha256": null,
       "usedIn": [
         "references/05-soknad-tillatelse-og-foresporsel.md",
+        "references/06-grenseoverskridende-tilgang.md",
         "references/08-eu-styring-og-rettsakter.md",
         "references/09-personvern-ansvar-og-sikre-miljoer.md",
         "references/10-metadata-kataloger-og-kvalitet.md",
@@ -1269,7 +1288,7 @@
         "references/12-internasjonal-tilgang-og-tredjeland.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Per 22.12.2026 finnes 14 EHDS-initiativer. Ingen gjelder gebyrer (art. 62 nr. 6), mal for databehandleravtaler (art. 74 nr. 3) eller tredjeland (art. 75 nr. 5 og 91 nr. 2). Initiativ 16712 (maler): 154 innspill, planlagt vedtak 4. kvartal 2026. Initiativ 17192 (SPE): høring avsluttet 21.12.2026, 95 innspill, planlagt vedtak 1. kvartal 2027. Planer, ikke vedtak."
+      "note": "Per 23.12.2026 finnes 14 EHDS-initiativer. Ingen gjelder gebyrer (art. 62 nr. 6), mal for databehandleravtaler (art. 74 nr. 3) eller tredjeland (art. 75 nr. 5 og 91 nr. 2). Innspill kontrollert 22.12.2026. Initiativ 16712 (maler): 154 innspill, planlagt vedtak 4. kvartal 2026. Initiativ 17192 (SPE): høring avsluttet 21.12.2026, 95 innspill, planlagt vedtak 1. kvartal 2027. Planer, ikke vedtak."
     },
     {
       "id": "EFTA-EEALEX",
@@ -1292,7 +1311,7 @@
       "effectiveFrom": null,
       "url": "https://www.efta.int/eea-lex/32025r0327",
       "relatedUrls": [],
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-23",
       "sha256": null,
       "usedIn": [
         "references/06-grenseoverskridende-tilgang.md",
@@ -1322,15 +1341,15 @@
       "effectiveFrom": null,
       "url": "https://www.datatilsynet.no/regelverk-og-verktoy/lover-og-regler/hoeringsuttalelser/",
       "relatedUrls": [],
-      "checkedAt": null,
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [],
-      "note": "Følges i kildevakten. Ikke brukt som belegg i referansene per 21.12.2026."
+      "note": "Oversikten viser et utvalg. Datatilsynets høringssvar om EHDS er publisert på regjeringen.no (HS-DT)."
     },
     {
       "id": "EOS-NOTAT",
       "title": "EØS-notat om forordningen om det europeiske helsedataområdet (EHDS)",
-      "publisher": "Regjeringen",
+      "publisher": "Helse- og omsorgsdepartementet",
       "kind": "nettside",
       "level": 4,
       "jurisdiction": "Norge",
@@ -1344,14 +1363,17 @@
         "other": null
       },
       "documentVersion": null,
-      "documentDate": null,
+      "documentDate": "2026-12-11",
       "effectiveFrom": null,
       "url": "https://www.regjeringen.no/no/sub/eos-notatbasen/notatene/2022/juni/forslag-til-forordning-om-det-europeiske-helsedataomradet-ehds/id3014792/",
       "relatedUrls": [],
-      "checkedAt": null,
+      "checkedAt": "2026-12-23",
       "sha256": null,
-      "usedIn": [],
-      "note": "Følges i kildevakten. Ikke lest 21.12.2026: nettstedet avviser automatisk henting (403). Søketreff tyder på at notatet om forordningen er datert 10.6.2026 og at notater om gjennomføringsrettsaktene er datert 11.12.2026. Ikke kontrollert, og ikke brukt som belegg."
+      "usedIn": [
+        "references/13-norge-rettslig-status-og-lovarbeid.md",
+        "references/18-apne-sporsmal-og-beslutninger.md"
+      ],
+      "note": "EØS-relevant og akseptabel. EFTA-prosessen angir både tekniske og materielle tilpasningstekster og art. 103-forbehold. Ikke en innlemmelsesbeslutning."
     },
     {
       "id": "EOS-NOTATBASEN",
@@ -1374,10 +1396,10 @@
       "effectiveFrom": null,
       "url": "https://www.regjeringen.no/no/sub/eos-notatbasen/sok/id615429/",
       "relatedUrls": [],
-      "checkedAt": null,
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [],
-      "note": "Følges i kildevakten. Ikke brukt som belegg i referansene per 21.12.2026. Nettstedet avviser automatisk henting (403)."
+      "note": "Søkeinngang. Notatene om de enkelte rettsaktene er registrert separat."
     },
     {
       "id": "FHI-EHDS",
@@ -1400,10 +1422,10 @@
       "effectiveFrom": null,
       "url": "https://www.fhi.no/hd/det-europeiske-helsedataomradet/",
       "relatedUrls": [],
-      "checkedAt": null,
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [],
-      "note": "Følges i kildevakten. Ikke brukt som belegg i referansene per 21.12.2026."
+      "note": null
     },
     {
       "id": "FHI-HDS",
@@ -1450,14 +1472,14 @@
         "other": null
       },
       "documentVersion": null,
-      "documentDate": null,
+      "documentDate": "2026-10-19",
       "effectiveFrom": null,
       "url": "https://www.fhi.no/hd/det-europeiske-helsedataomradet/hvilke-kategorier-av-helsedata-omfattes/",
       "relatedUrls": [],
-      "checkedAt": null,
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [],
-      "note": "Følges i kildevakten. Ikke brukt som belegg i referansene per 21.12.2026."
+      "note": null
     },
     {
       "id": "FHI-NYHET-2026-01-23",
@@ -1480,7 +1502,7 @@
       "effectiveFrom": null,
       "url": "https://www.fhi.no/nyheter/2026/kortere-behandlingstid-og-okt-utlevering-av-data-i-2025/",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
         "references/14-norge-dagens-ordning.md"
@@ -1508,7 +1530,7 @@
       "effectiveFrom": null,
       "url": "https://www.fhi.no/hd/det-europeiske-helsedataomradet/fhis-rolle-og-oppdrag-i-ehds/",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
         "references/13-norge-rettslig-status-og-lovarbeid.md",
@@ -1558,17 +1580,22 @@
         "hysInitiative": null,
         "eli": null,
         "doi": null,
-        "other": null
+        "other": "26/2397"
       },
       "documentVersion": null,
-      "documentDate": null,
+      "documentDate": "2026-06-08",
       "effectiveFrom": null,
       "url": "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/",
-      "relatedUrls": [],
-      "checkedAt": null,
+      "relatedUrls": [
+        "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/?consterm=&isFilterOpen=true&page=1&showSvar=true"
+      ],
+      "checkedAt": "2026-12-23",
       "sha256": null,
-      "usedIn": [],
-      "note": "Følges i kildevakten. Ikke lest og ikke brukt som belegg: nettstedet avviser automatisk henting (403). Høringsbrevets dato og høringssvarenes adresser må kontrolleres i nettleser."
+      "usedIn": [
+        "references/13-norge-rettslig-status-og-lovarbeid.md",
+        "references/18-apne-sporsmal-og-beslutninger.md"
+      ],
+      "note": "Under behandling. Frist 28.9.2026. 94 treff i oversikten over publiserte høringssvar 22.12.2026."
     },
     {
       "id": "HD-FORSIDE",
@@ -1591,7 +1618,7 @@
       "effectiveFrom": null,
       "url": "https://helsedata.no/",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
         "references/14-norge-dagens-ordning.md"
@@ -1619,7 +1646,7 @@
       "effectiveFrom": null,
       "url": "https://www.helsedata.no/helsedataservice/nyheter/teknisk-omlegging-av-helsedata.no",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
         "references/14-norge-dagens-ordning.md",
@@ -1649,7 +1676,7 @@
       "effectiveFrom": null,
       "url": "https://helsedata.no/priser2/",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
         "references/14-norge-dagens-ordning.md",
@@ -1678,10 +1705,10 @@
       "effectiveFrom": null,
       "url": "https://helsedata.no/soknadsveiledning-oversikt/",
       "relatedUrls": [],
-      "checkedAt": null,
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [],
-      "note": "Følges i kildevakten. Ikke brukt som belegg i referansene per 21.12.2026."
+      "note": null
     },
     {
       "id": "HD-VEDTAK",
@@ -1784,16 +1811,16 @@
         "other": null
       },
       "documentVersion": "Siste faglige endring 24.11.2026",
-      "documentDate": null,
+      "documentDate": "2026-11-24",
       "effectiveFrom": null,
       "url": "https://www.helsedirektoratet.no/digitalisering-og-e-helse/det-europeiske-helsedataomradet-ehds/horinger-ehds",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
         "references/13-norge-rettslig-status-og-lovarbeid.md"
       ],
-      "note": null
+      "note": "documentDate er dato for siste faglige endring."
     },
     {
       "id": "HDIR-VEIKART-EHDS",
@@ -1816,7 +1843,7 @@
       "effectiveFrom": null,
       "url": "https://www.helsedirektoratet.no/digitalisering-og-e-helse/veikart-for-nasjonal-e-helsestrategi/ehds",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
         "references/17-innbyggerrettigheter-og-tjenester.md"
@@ -1844,7 +1871,7 @@
       "effectiveFrom": null,
       "url": "https://www.helsedirektoratet.no/digitalisering-og-e-helse/veikart-for-nasjonal-e-helsestrategi/folkehelseinstituttet",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
         "references/13-norge-rettslig-status-og-lovarbeid.md",
@@ -1874,10 +1901,10 @@
       "effectiveFrom": null,
       "url": "https://www.nhn.no/tjenester/helsenorge/produktstyring-strategi-og-veikart/produktstyret-helsenorge",
       "relatedUrls": [],
-      "checkedAt": null,
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [],
-      "note": "Følges i kildevakten. Ikke brukt som belegg i referansene per 21.12.2026."
+      "note": null
     },
     {
       "id": "NORTRE",
@@ -1900,7 +1927,7 @@
       "effectiveFrom": null,
       "url": "https://www.nortre.no/english/",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
         "references/16-norge-malbilde-losninger-og-ansvar.md"
@@ -1928,10 +1955,10 @@
       "effectiveFrom": null,
       "url": "https://www.ssb.no/data-til-forskning/utlan-av-data-til-forskere",
       "relatedUrls": [],
-      "checkedAt": null,
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [],
-      "note": "Følges i kildevakten. Ikke brukt som belegg i referansene per 21.12.2026."
+      "note": null
     },
     {
       "id": "STORTINGET",
@@ -1954,13 +1981,13 @@
       "effectiveFrom": null,
       "url": "https://data.stortinget.no/eksport/saker?sesjonid=2026-2027",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-23",
       "sha256": null,
       "usedIn": [
         "references/13-norge-rettslig-status-og-lovarbeid.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "Hentet 21.12.2026 (330 saker). Ingen sak om helsedataområdet eller EHDS funnet."
+      "note": "331 saker i sesjonen 2026–2027 per 23.12.2026. Ingen treff i tittelsøket etter EHDS, helsedata og helseregisterlov."
     },
     {
       "id": "R9-146",
@@ -2158,7 +2185,7 @@
       "effectiveFrom": null,
       "url": "https://tehdas.eu/wp-content/uploads/2026/06/d6.4-data-access-application-management-system-daams-technical-specification-for-health-data-access-bodies.pdf",
       "relatedUrls": [],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": "f890476b809a5105f9ad9a5d9eeb7f912fdec53eba1e1d32661d4385d463a7bc",
       "usedIn": [
         "references/06-grenseoverskridende-tilgang.md",
@@ -2190,12 +2217,12 @@
         "https://tehdas.eu/results-by-user-journey/",
         "https://tehdas.eu/results-by-user-group/"
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": null,
       "usedIn": [
         "references/08-eu-styring-og-rettsakter.md"
       ],
-      "note": "17 leveranser publisert 21.12.2026 (D4.1, D4.2, D5.1-D5.3, D6.1-D6.4, D7.1-D7.5, D8.1, D8.2, D8.4), hver med Zenodo-DOI. Dato og godkjenningsstatus lest i hver PDF. Bare D6.4 er utkast. Nettsiden oppgir samme DOI for D7.5 som for D8.2 (10.5281/zenodo.20281265), trolig feil."
+      "note": "17 leveranser i oversikten 22.12.2026. D6.4 har fortsatt utkast 0.5. I visningen etter brukerreise har D7.5 samme lenketekst som D8.2, men målene er ulike. Visningen etter brukergruppe viser riktig DOI for D7.5 (10.5281/zenodo.20283842) og D8.2 (10.5281/zenodo.20281265)."
     },
     {
       "id": "UTK-HDEU",
@@ -2220,18 +2247,13 @@
       "relatedUrls": [
         "https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/16155_en"
       ],
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-22",
       "sha256": "4f75a95f6244dcadfd4045b2261b7c4976676e12b8723313689db1f72b6795a3",
       "usedIn": [
         "references/06-grenseoverskridende-tilgang.md",
-        "references/07-healthdata-eu-infrastruktur.md",
-        "references/08-eu-styring-og-rettsakter.md",
-        "references/09-personvern-ansvar-og-sikre-miljoer.md",
-        "references/11-gebyrer-klage-og-handheving.md",
-        "references/12-internasjonal-tilgang-og-tredjeland.md",
         "references/18-apne-sporsmal-og-beslutninger.md"
       ],
-      "note": "sha256 gjelder PDF-en i url."
+      "note": "Høringsutkast. For den reviderte teksten fra komitébehandlingen 8.12.2026, se HDEU-KOM."
     },
     {
       "id": "UTK-MALER",
@@ -2360,6 +2382,598 @@
         "references/09-personvern-ansvar-og-sikre-miljoer.md"
       ],
       "note": "15 sider. Ifølge utkastet anvendes reglene fra 26.3.2029 (art. 23). Nummereringen er ufullstendig: art. 2 begynner på nr. 2, art. 8 har nr. 4-5, art. 18 har nr. 8-11, og art. 21 nr. 3 har to bokstav a. sha256 er kontrollert mot egen nedlasting 21.12.2026."
+    },
+    {
+      "id": "KOMITE-REF",
+      "title": "Referat fra EHDS-komiteens 12. møte",
+      "publisher": "Europakommisjonen",
+      "kind": "radsdokument",
+      "level": 3,
+      "jurisdiction": "EU",
+      "language": "en",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": "S120436/01, CMTD(2026)1835"
+      },
+      "documentVersion": "S120436/01",
+      "documentDate": "2026-12-08",
+      "effectiveFrom": null,
+      "url": "https://ec.europa.eu/transparency/comitology-register/core/api/integration/ers/562710/120436/1/attachment",
+      "relatedUrls": [
+        "https://ec.europa.eu/transparency/comitology-register/core/api/front/documents/120436/1"
+      ],
+      "checkedAt": "2026-12-22",
+      "sha256": "9b936ea0cbfb2123cc46334bb1f071a11833d4547640cba4534cccd31f8ef7a7",
+      "usedIn": [
+        "references/05-soknad-tillatelse-og-foresporsel.md",
+        "references/08-eu-styring-og-rettsakter.md",
+        "references/09-personvern-ansvar-og-sikre-miljoer.md",
+        "references/10-metadata-kataloger-og-kvalitet.md",
+        "references/11-gebyrer-klage-og-handheving.md",
+        "references/18-apne-sporsmal-og-beslutninger.md"
+      ],
+      "note": "Referat datert 8.12.2026, registrert 22.12.2026. SHA-256 gjelder PDF-filen."
+    },
+    {
+      "id": "KOMITE-STEMME",
+      "title": "EHDS-komiteens uttalelse om HealthData@EU, avstemningsresultat",
+      "publisher": "Europakommisjonen",
+      "kind": "radsdokument",
+      "level": 3,
+      "jurisdiction": "EU",
+      "language": "en",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": "V120282/01, CMTD(2026)1835"
+      },
+      "documentVersion": "V120282/01",
+      "documentDate": "2026-12-08",
+      "effectiveFrom": null,
+      "url": "https://ec.europa.eu/transparency/comitology-register/core/api/integration/ers/561627/120282/1/attachment",
+      "relatedUrls": [
+        "https://ec.europa.eu/transparency/comitology-register/core/api/front/documents/120282/1"
+      ],
+      "checkedAt": "2026-12-22",
+      "sha256": "c9c1d806fc8f4cb8a09fc4724ff35527f5192d49c616ba673ee489a621aab208",
+      "usedIn": [
+        "references/06-grenseoverskridende-tilgang.md",
+        "references/08-eu-styring-og-rettsakter.md",
+        "references/18-apne-sporsmal-og-beslutninger.md"
+      ],
+      "note": "Positiv uttalelse om D120020/02. Kommisjonens vedtak er et eget steg."
+    },
+    {
+      "id": "HDEU-KOM",
+      "title": "Utkast til gjennomføringsforordning om HealthData@EU, teksten EHDS-komiteen stemte over",
+      "publisher": "Europakommisjonen",
+      "kind": "utkast",
+      "level": 3,
+      "jurisdiction": "EU",
+      "language": "en",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": "16155",
+        "eli": null,
+        "doi": null,
+        "other": "D120020/02, CMTD(2026)1835"
+      },
+      "documentVersion": "D120020/02",
+      "documentDate": null,
+      "effectiveFrom": null,
+      "url": "https://ec.europa.eu/transparency/comitology-register/core/api/integration/ers/561626/120020/2/attachment",
+      "relatedUrls": [
+        "https://ec.europa.eu/transparency/comitology-register/core/api/front/documents/120020/2"
+      ],
+      "checkedAt": "2026-12-22",
+      "sha256": "22b56cb385b088c777587aef2c6d5aee9d99599414e69c0e3116062a532e762c",
+      "usedIn": [
+        "references/06-grenseoverskridende-tilgang.md",
+        "references/07-healthdata-eu-infrastruktur.md",
+        "references/08-eu-styring-og-rettsakter.md",
+        "references/09-personvern-ansvar-og-sikre-miljoer.md",
+        "references/11-gebyrer-klage-og-handheving.md",
+        "references/12-internasjonal-tilgang-og-tredjeland.md",
+        "references/18-apne-sporsmal-og-beslutninger.md"
+      ],
+      "note": "Udatert utkast (of XXX). Komitébehandling 8.12.2026. Registeret angir «As voted». Bruk artikkelnummer i DOCX-filen. Høringsutkastet finnes som UTK-HDEU."
+    },
+    {
+      "id": "EC-FAQ",
+      "title": "Frequently Asked Questions on the European Health Data Space",
+      "publisher": "Europakommisjonen, DG SANTE",
+      "kind": "dokument",
+      "level": 3,
+      "jurisdiction": "EU",
+      "language": "en",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": null
+      },
+      "documentVersion": "1.1",
+      "documentDate": "2026-03-26",
+      "effectiveFrom": null,
+      "url": "https://health.ec.europa.eu/document/download/4dd47ec2-71dd-49fc-b036-ad7c14f6ed68_en?filename=ehealth_ehds_qa_en.pdf",
+      "relatedUrls": [],
+      "checkedAt": "2026-12-22",
+      "sha256": "2cab401132d066830fecfbaa1c1ca8c2d41fb01c2603bb99b65334af8b7e92f1",
+      "usedIn": [
+        "references/09-personvern-ansvar-og-sikre-miljoer.md",
+        "references/18-apne-sporsmal-og-beslutninger.md"
+      ],
+      "note": "Foreløpige synspunkter fra Kommisjonens tjenester. Henvisninger til trykte sider. PDF-sidetallet er én høyere."
+    },
+    {
+      "id": "EU4H-HADEA",
+      "title": "European Health Data Space Readiness Package for secondary use of health data",
+      "publisher": "European Health and Digital Executive Agency (HaDEA)",
+      "kind": "nettside",
+      "level": 3,
+      "jurisdiction": "EU",
+      "language": "en",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": "EU4H-2027-SANTE-01-PJ-07"
+      },
+      "documentVersion": null,
+      "documentDate": "2026-11-26",
+      "effectiveFrom": null,
+      "url": "https://hadea.ec.europa.eu/calls-proposals/call-proposals-european-health-data-space-readiness-package-secondary-use-health-data-dg-sante_en",
+      "relatedUrls": [],
+      "checkedAt": "2026-12-22",
+      "sha256": null,
+      "usedIn": [
+        "references/08-eu-styring-og-rettsakter.md"
+      ],
+      "note": null
+    },
+    {
+      "id": "EU4H-UTLYSNING",
+      "title": "EU4H SANTE Open Calls WP2026 first wave",
+      "publisher": "Europakommisjonen",
+      "kind": "dokument",
+      "level": 3,
+      "jurisdiction": "EU",
+      "language": "en",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": "EU4H-2027-SANTE-01-PJ-07, DI-g-26-23"
+      },
+      "documentVersion": "1.0",
+      "documentDate": "2026-11-26",
+      "effectiveFrom": null,
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/eu4h/wp-call/2027/call-fiche_eu4h-2027-sante-01-pj_en.pdf",
+      "relatedUrls": [],
+      "checkedAt": "2026-12-22",
+      "sha256": "9cec96232b8286412f2a05ec0ba547a7b854c5e347d48b7154415f01d2fcc632",
+      "usedIn": [
+        "references/08-eu-styring-og-rettsakter.md"
+      ],
+      "note": null
+    },
+    {
+      "id": "EU4H-LAND",
+      "title": "List of Participating Countries in the EU4Health Programme",
+      "publisher": "Europakommisjonen",
+      "kind": "dokument",
+      "level": 3,
+      "jurisdiction": "EU",
+      "language": "en",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": null
+      },
+      "documentVersion": "9.0",
+      "documentDate": "2026-10-01",
+      "effectiveFrom": null,
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/eu4h/guidance/list-3rd-country-participation_eu4h_en.pdf",
+      "relatedUrls": [],
+      "checkedAt": "2026-12-22",
+      "sha256": "e026696151594c8be61a3e463acd1d2b82023ca6f1ecb4071b4355da9ecaf9b1",
+      "usedIn": [
+        "references/08-eu-styring-og-rettsakter.md"
+      ],
+      "note": null
+    },
+    {
+      "id": "EDPB-05-2021",
+      "title": "Retningslinjer 05/2021 om forholdet mellom artikkel 3 og kapittel V i personvernforordningen",
+      "publisher": "Det europeiske personvernrådet (EDPB)",
+      "kind": "dokument",
+      "level": 3,
+      "jurisdiction": "EU",
+      "language": "en",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": null
+      },
+      "documentVersion": "2.0",
+      "documentDate": "2023-02-14",
+      "effectiveFrom": null,
+      "url": "https://www.edpb.europa.eu/system/files/documents/2023-02/edpb_guidelines_05-2021_interplay_between_the_application_of_art3-chapter_v_of_the_gdpr_v2_en_0.pdf",
+      "relatedUrls": [],
+      "checkedAt": "2026-12-22",
+      "sha256": "ad8f627202ea9c4f12ce33093754db304a7a6f1611a771bb872489daacbda562",
+      "usedIn": [
+        "references/12-internasjonal-tilgang-og-tredjeland.md",
+        "references/18-apne-sporsmal-og-beslutninger.md"
+      ],
+      "note": "Generell veiledning om overføring. Anvendelsen på et SPE er en tolkning."
+    },
+    {
+      "id": "EOS-771",
+      "title": "EØS-notat om (EU) 2026/771, EHDS-styret",
+      "publisher": "Helse- og omsorgsdepartementet",
+      "kind": "nettside",
+      "level": 4,
+      "jurisdiction": "EØS",
+      "language": "no",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": null
+      },
+      "documentVersion": null,
+      "documentDate": "2026-12-11",
+      "effectiveFrom": null,
+      "url": "https://www.regjeringen.no/no/sub/eos-notatbasen/notatene/2026/des/gjennomforingsforordning-om-radet-for-det-europeiske-helsedataomradet-ehds/id3197010/",
+      "relatedUrls": [],
+      "checkedAt": "2026-12-22",
+      "sha256": null,
+      "usedIn": [
+        "references/13-norge-rettslig-status-og-lovarbeid.md"
+      ],
+      "note": null
+    },
+    {
+      "id": "EOS-2083",
+      "title": "EØS-notat om (EU) 2026/2083, MyHealth@EU",
+      "publisher": "Helse- og omsorgsdepartementet",
+      "kind": "nettside",
+      "level": 4,
+      "jurisdiction": "EØS",
+      "language": "no",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": null
+      },
+      "documentVersion": null,
+      "documentDate": "2026-12-11",
+      "effectiveFrom": null,
+      "url": "https://www.regjeringen.no/no/sub/eos-notatbasen/notatene/2026/des/gjennomforingsforordning-om-myhealtheu-ehds/id3196969/",
+      "relatedUrls": [],
+      "checkedAt": "2026-12-22",
+      "sha256": null,
+      "usedIn": [
+        "references/13-norge-rettslig-status-og-lovarbeid.md",
+        "references/18-apne-sporsmal-og-beslutninger.md"
+      ],
+      "note": null
+    },
+    {
+      "id": "EOS-2098",
+      "title": "EØS-notat om (EU) 2026/2098, minimumskrav til metadata",
+      "publisher": "Helse- og omsorgsdepartementet",
+      "kind": "nettside",
+      "level": 4,
+      "jurisdiction": "EØS",
+      "language": "no",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": null
+      },
+      "documentVersion": null,
+      "documentDate": "2026-12-11",
+      "effectiveFrom": null,
+      "url": "https://www.regjeringen.no/no/sub/eos-notatbasen/notatene/2026/des/gjennomforingsforordning-om-minimumskrav-til-metadata-etter-helsedataforordningen-ehds/id3196970/",
+      "relatedUrls": [],
+      "checkedAt": "2026-12-22",
+      "sha256": null,
+      "usedIn": [
+        "references/13-norge-rettslig-status-og-lovarbeid.md",
+        "references/16-norge-malbilde-losninger-og-ansvar.md"
+      ],
+      "note": null
+    },
+    {
+      "id": "EOS-2099",
+      "title": "EØS-notat om (EU) 2026/2099, identifikasjon og autentisering",
+      "publisher": "Helse- og omsorgsdepartementet",
+      "kind": "nettside",
+      "level": 4,
+      "jurisdiction": "EØS",
+      "language": "no",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": null
+      },
+      "documentVersion": null,
+      "documentDate": "2026-12-11",
+      "effectiveFrom": null,
+      "url": "https://www.regjeringen.no/no/sub/eos-notatbasen/notatene/2026/des/gjennomforingsforordning-om-identifikasjons-og-autentiseringsmekanisme-etter-helsedataforordningen-ehds/id3196968/",
+      "relatedUrls": [],
+      "checkedAt": "2026-12-22",
+      "sha256": null,
+      "usedIn": [
+        "references/13-norge-rettslig-status-og-lovarbeid.md"
+      ],
+      "note": null
+    },
+    {
+      "id": "HS-DT",
+      "title": "Datatilsynets høringssvar til forslag til lov om det europeiske helsedataområdet",
+      "publisher": "Datatilsynet",
+      "kind": "horingssvar",
+      "level": 3,
+      "jurisdiction": "Norge",
+      "language": "no",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": "26/03488-2"
+      },
+      "documentVersion": null,
+      "documentDate": "2026-10-01",
+      "effectiveFrom": null,
+      "url": "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/Download/?vedleggId=37d1b387-8d0b-4040-b62c-2bb9a30b0c44",
+      "relatedUrls": [
+        "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/?uid=66cc1068-4464-49ae-b9c1-277fc14c5258",
+        "https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/"
+      ],
+      "checkedAt": "2026-12-22",
+      "sha256": null,
+      "usedIn": [
+        "references/13-norge-rettslig-status-og-lovarbeid.md",
+        "references/15-norge-spor-kanaler-og-likebehandling.md",
+        "references/17-innbyggerrettigheter-og-tjenester.md",
+        "references/18-apne-sporsmal-og-beslutninger.md"
+      ],
+      "note": "Utsatt frist til 2.10.2026, se s. 1. Dato fra høringsportalen. Lest i nettverktøyet. Direkte filnedlasting ga HTTP 403, så sha256 mangler."
+    },
+    {
+      "id": "NHN-REF",
+      "title": "Referat fra Produktstyret Helsenorge 10. september 2026",
+      "publisher": "Norsk helsenett",
+      "kind": "radsdokument",
+      "level": 3,
+      "jurisdiction": "Norge",
+      "language": "no",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": "Sak 7-56/26"
+      },
+      "documentVersion": null,
+      "documentDate": "2026-09-10",
+      "effectiveFrom": null,
+      "url": "https://www.nhn.no/tjenester/helsenorge/produktstyring-strategi-og-veikart/produktstyret-helsenorge/_/attachment/inline/5f776f01-7971-40d5-b1e2-5a2a7d62bf50:6636a42c13a6569dd999ccb74170946739d02774/260910%20Referat%20produktstyrem%C3%B8te.pdf",
+      "relatedUrls": [
+        "https://www.nhn.no/tjenester/helsenorge/produktstyring-strategi-og-veikart/produktstyret-helsenorge/_/attachment/inline/4b48a0a4-f9e4-4830-9df5-e1d6ebbfe017:6636a42c13a6569dd999ccb74170946739d02774/261105%20Vedlegg%201%20260910%20Referat%20produktstyrem%C3%B8te.pdf"
+      ],
+      "checkedAt": "2026-12-22",
+      "sha256": "79e40d3a3fbbfebcdb49aec8fff25af97c3ad93ee7bf0008cd0e5cd95eafd28e",
+      "usedIn": [
+        "references/17-innbyggerrettigheter-og-tjenester.md",
+        "references/18-apne-sporsmal-og-beslutninger.md"
+      ],
+      "note": null
+    },
+    {
+      "id": "HD-KOBLING",
+      "title": "Kobling og dataflyt",
+      "publisher": "Folkehelseinstituttet (Helsedataservice)",
+      "kind": "nettside",
+      "level": 4,
+      "jurisdiction": "Norge",
+      "language": "no",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": null
+      },
+      "documentVersion": null,
+      "documentDate": "2026-10-28",
+      "effectiveFrom": null,
+      "url": "https://www.helsedata.no/soknadsveiledning-oversikt/kobling-og-dataflyt/",
+      "relatedUrls": [],
+      "checkedAt": "2026-12-22",
+      "sha256": null,
+      "usedIn": [
+        "references/14-norge-dagens-ordning.md"
+      ],
+      "note": null
+    },
+    {
+      "id": "HD-TID",
+      "title": "Behandlingstid",
+      "publisher": "Folkehelseinstituttet (Helsedataservice)",
+      "kind": "nettside",
+      "level": 4,
+      "jurisdiction": "Norge",
+      "language": "no",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": null
+      },
+      "documentVersion": null,
+      "documentDate": "2026-11-13",
+      "effectiveFrom": null,
+      "url": "https://www.helsedata.no/soknadsveiledning-oversikt/Behandlingstid/",
+      "relatedUrls": [],
+      "checkedAt": "2026-12-22",
+      "sha256": null,
+      "usedIn": [
+        "references/14-norge-dagens-ordning.md"
+      ],
+      "note": null
+    },
+    {
+      "id": "INNST-11",
+      "title": "Innst. 11 S (2026–2027), budsjett for 2027, Helse- og omsorgsdepartementet",
+      "publisher": "Stortinget",
+      "kind": "dokument",
+      "level": 3,
+      "jurisdiction": "Norge",
+      "language": "no",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": null
+      },
+      "documentVersion": null,
+      "documentDate": "2026-12-08",
+      "effectiveFrom": null,
+      "url": "https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2026-2027/inns-202627-011s.pdf",
+      "relatedUrls": [],
+      "checkedAt": "2026-12-22",
+      "sha256": "fded0d76752f0a3f875bd2165737b54b9ec1070177a5832be19470bcafec4482",
+      "usedIn": [
+        "references/13-norge-rettslig-status-og-lovarbeid.md"
+      ],
+      "note": "Henvisningen gjelder trykt sidetall. PDF-sidetallet er fire høyere."
+    },
+    {
+      "id": "VOT-28990",
+      "title": "Votering om Innst. 11 S (2026–2027)",
+      "publisher": "Stortinget",
+      "kind": "datasett",
+      "level": 2,
+      "jurisdiction": "Norge",
+      "language": "no",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": "Votering 28990"
+      },
+      "documentVersion": null,
+      "documentDate": "2026-12-15",
+      "effectiveFrom": null,
+      "url": "https://data.stortinget.no/eksport/voteringer?sakid=200442",
+      "relatedUrls": [],
+      "checkedAt": "2026-12-22",
+      "sha256": "f887be637f3456fe95298338c7e7c2ef554fc6bb1e16641e003c019913e4e3b3",
+      "usedIn": [
+        "references/13-norge-rettslig-status-og-lovarbeid.md"
+      ],
+      "note": null
+    },
+    {
+      "id": "INNST-12",
+      "title": "Innst. 12 S (2026–2027), budsjett for 2027, Kunnskapsdepartementet",
+      "publisher": "Stortinget",
+      "kind": "dokument",
+      "level": 3,
+      "jurisdiction": "Norge",
+      "language": "no",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": null
+      },
+      "documentVersion": null,
+      "documentDate": "2026-12-10",
+      "effectiveFrom": null,
+      "url": "https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2026-2027/inns-202627-012s.pdf",
+      "relatedUrls": [],
+      "checkedAt": "2026-12-22",
+      "sha256": "0243424b11559165cf2d0b5964ffc02bc3ef93c57ed8d096909a026e528a06b0",
+      "usedIn": [
+        "references/13-norge-rettslig-status-og-lovarbeid.md"
+      ],
+      "note": "Henvisningen gjelder trykt sidetall. PDF-sidetallet er fire høyere."
+    },
+    {
+      "id": "VOT-29006",
+      "title": "Votering om Innst. 12 S (2026–2027)",
+      "publisher": "Stortinget",
+      "kind": "datasett",
+      "level": 2,
+      "jurisdiction": "Norge",
+      "language": "no",
+      "identifiers": {
+        "celex": null,
+        "ares": null,
+        "hysInitiative": null,
+        "eli": null,
+        "doi": null,
+        "other": "Votering 29006"
+      },
+      "documentVersion": null,
+      "documentDate": "2026-12-17",
+      "effectiveFrom": null,
+      "url": "https://data.stortinget.no/eksport/voteringer?sakid=200443",
+      "relatedUrls": [],
+      "checkedAt": "2026-12-22",
+      "sha256": "89d4a972d572190aa48a5b714f45017de87be6e312ea00562cd1d2c4c67fc18f",
+      "usedIn": [
+        "references/13-norge-rettslig-status-og-lovarbeid.md"
+      ],
+      "note": null
     }
   ]
 }

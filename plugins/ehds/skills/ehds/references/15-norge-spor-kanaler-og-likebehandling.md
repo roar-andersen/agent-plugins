@@ -41,6 +41,8 @@ Tabellen viser forslaget slik høringsnotatet beskriver det. EHDS-sporet gjelder
 | Betaling | Faktiske utgifter. Forslag: samme betaling som etter forordningen | Gebyrer etter art. 62 | [HRL § 19 g]; [HN pkt. 7.4.3.2, s. 114]. Se 11 |
 | Organ | Helsedataservice og registerforvaltere | Helsedatatilgangsorgan (health data access body, HDAB), med FHI som koordinerende organ | [HN pkt. 7.3.3.1, s. 107]. Se 13 |
 
+Datatilsynet ønsker at reservasjonsretten skal omfatte all tilgjengeliggjøring fra helseregistre [HS-DT pkt. 3.2.5, s. 7]. Dette er et høringsinnspill til avgrensningen mellom sporene.
+
 ## Kanal og spor
 
 Begrepene betyr forskjellige ting:

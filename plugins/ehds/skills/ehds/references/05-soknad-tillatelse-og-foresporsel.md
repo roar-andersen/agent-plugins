@@ -124,7 +124,7 @@ Art. 67–70 har ingen annen frist for å levere tilleggsopplysninger. Utkastet 
 
 Kommisjonen skal innen 26.3.2027 fastsette maler for søknad, datatillatelse og forespørsel i gjennomføringsrettsakter, etter undersøkelsesprosedyren [EHDS art. 70]. Rettsaktene anvendes fra 26.3.2029 [EHDS art. 105]. {EU-ACCESS-109}
 
-**Status per 21.12.2026:** Kommisjonen publiserte et utkast til gjennomføringsforordning 16.10.2026 med referanse Ares(2026)9764418. Fristen for innspill var 13.11.2026, og det kom 154 innspill. Planlagt vedtak er 4. kvartal 2026. Det er en plan, ikke et vedtak, og rettsakten er ikke vedtatt [HYS initiativ 16712]. Utkastet er ikke vedtatt eller godkjent av Kommisjonen [UTK-MALER s. 1]. Rettsaktstatus for alle EHDS-rettsakter står i `08-eu-styring-og-rettsakter.md`.
+**Status per 23.12.2026.** Kommisjonen publiserte et utkast til gjennomføringsforordning 16.10.2026 med referanse Ares(2026)9764418. Fristen for innspill var 13.11.2026, og det kom 154 innspill. Planlagt vedtak er 4. kvartal 2026. Komiteen fikk en orientering 8.12.2026. Det er fortsatt et utkast [HYS initiativ 16712] [UTK-MALER s. 1] [KOMITE-REF pkt. 3, s. 1]. {EU-AKT-206} Rettsaktstatus for alle EHDS-rettsakter står i `08-eu-styring-og-rettsakter.md`.
 
 **Hva utkastet inneholder (Utkast):**
 
@@ -158,4 +158,4 @@ Hvordan fristene i helseregisterloven foreslås harmonisert med forordningen, st
 | Tillatelse høyst 10 + 10 år, sletting innen seks måneder | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 68 nr. 12 | {EU-ACCESS-106} |
 | Statistikkforespørsel gir bare anonymt statistisk svar, uten tilgang til grunnlagsdata | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 69 nr. 1 | {EU-ACCESS-107} |
 | Forespørsel vurderes innen tre måneder, svar om mulig innen tre til | Besluttet, anvendes i EU fra 26.3.2029 | EHDS art. 69 nr. 4 | {EU-ACCESS-108} |
-| Felles maler: bare utkast per 21.12.2026, planlagt vedtak 4. kvartal 2026 | Forslag (rettsakt: Utkast) | EHDS art. 70; UTK-MALER; HYS initiativ 16712 | {EU-ACCESS-109} |
+| Felles maler er fortsatt utkast per 23.12.2026, planlagt vedtak 4. kvartal 2026 | Forslag (rettsakt: Utkast) | EHDS art. 70; UTK-MALER; HYS initiativ 16712 | {EU-ACCESS-109} |

@@ -77,7 +77,7 @@ HealthDCAT-AP bygger på DCAT-AP og er utviklet og vedlikeholdt av Kommisjonen f
 - En katalog valideres ikke lenger som et datasett.
 - Ny verdi «Data Intermediary» i vokabularet for utgivertyper.
 
-Per 21.12.2026 sender adressen `releases/latest/` videre til Release 9 av HealthDCAT-AP [HEALTHDCAT-AP]. Release 9-spesifikasjonen har status «European Commission Draft Specification published at 2026-05» [HEALTHDCAT-AP]. Endringsloggen oppgir at `trustedHealthDataHolder` er obligatorisk (kardinalitet 1, verdi sann eller usann) og viser til art. 72 nr. 2 og 7 [HEALTHDCAT-AP endringslogg «Trusted Health Data Holder»]. Det betyr at 2026/2098 i dag viser til et utkast til spesifikasjon som fortsatt kan endres (Tolkning). Utkastet om kvalitets- og nyttemerket viser i stedet til Release 8 (se nedenfor).
+Per 22.12.2026 sender adressen `releases/latest/` videre til Release 9 av HealthDCAT-AP [HEALTHDCAT-AP]. Release 9-spesifikasjonen har status «European Commission Draft Specification published at 2026-05» [HEALTHDCAT-AP]. Endringsloggen oppgir at `trustedHealthDataHolder` er obligatorisk (kardinalitet 1, verdi sann eller usann) og viser til art. 72 nr. 2 og 7 [HEALTHDCAT-AP endringslogg «Trusted Health Data Holder»]. Det betyr at 2026/2098 i dag viser til et utkast til spesifikasjon som fortsatt kan endres (Tolkning). Utkastet om kvalitets- og nyttemerket viser i stedet til Release 8 (se nedenfor).
 
 ## Kvalitets- og nyttemerket (art. 78)
 
@@ -88,14 +88,14 @@ Per 21.12.2026 sender adressen `releases/latest/` videre til Release 9 av Health
 | Merket dekker, der det er relevant: dokumentasjon, teknisk kvalitet, modenhet i kvalitetsstyringen, dekning, tilgang og levering, og endringer i datasettet | [EHDS art. 78 nr. 3 bokstav a–f] |
 | Dataholderen gir HDAB nok dokumentasjon til å kontrollere at merket er riktig | [EHDS art. 60 nr. 4] |
 | Har HDAB grunn til å tro at merket er feil, skal det vurdere datasettet og tilbakekalle merket hvis kravene ikke er oppfylt | [EHDS art. 78 nr. 4] |
-| Kommisjonen kan endre elementene ved delegert rettsakt. Ingen slik rettsakt eller initiativ er funnet per 21.12.2026 | [EHDS art. 78 nr. 5; art. 97; HYS] {EU-META-204} |
+| Kommisjonen kan endre elementene ved delegert rettsakt. Ingen slik rettsakt eller initiativ er funnet per 23.12.2026 | [EHDS art. 78 nr. 5; art. 97; HYS] {EU-META-204} |
 | Kommisjonen skal innen 26.3.2027 fastsette utseende og tekniske spesifikasjoner ved gjennomføringsrettsakt. Rettsakten anvendes fra 26.3.2029 | [EHDS art. 78 nr. 6; art. 105] |
 
 Merket gjelder i EU når kapittel IV anvendes (26.3.2029) [EHDS art. 105]. I Norge gjelder det ikke før EØS-innlemmelse og norsk gjennomføring.
 
 ## Utkastet om merket (art. 78 nr. 6)
 
-Kommisjonen la 2.12.2026 fram utkast til gjennomføringsforordning om merkets utseende og tekniske spesifikasjoner, Ares(2026)11261333, med hjemmel i art. 78 nr. 6 [UTK-MERKE s. 1–2]. Høringsperioden på «Have your say» løper fra 2.12.2026 til 4.1.2027 [HYS initiativ 18853]. Utkastet er ikke vedtatt per 21.12.2026 {EU-AKT-208}.
+Kommisjonen la 2.12.2026 fram utkast til gjennomføringsforordning om merkets utseende og tekniske spesifikasjoner, Ares(2026)11261333, med hjemmel i art. 78 nr. 6 [UTK-MERKE s. 1–2]. Høringsperioden på «Have your say» løper fra 2.12.2026 til 4.1.2027 [HYS initiativ 18853]. Utkastet er ikke vedtatt per 23.12.2026. EHDS-komiteen planlegger avstemning 28.–29.1.2027 [KOMITE-REF pkt. 7 og 12, s. 3–4]. {EU-AKT-208}
 
 | Tema | Innhold i utkastet | Kilde |
 |---|---|---|
@@ -124,7 +124,7 @@ Indikatoren måler beskrivelsen, ikke dataene. Den er ikke kvalitets- og nytteme
 
 ## Datasett med stor betydning (art. 80)
 
-Kommisjonen **kan** ved gjennomføringsrettsakter fastsette minimumsspesifikasjoner for datasett med stor betydning for sekundærbruk (datasets of high impact) [EHDS art. 80]. Ingen slik rettsakt eller initiativ er funnet per 21.12.2026 [HYS]. Se `08-eu-styring-og-rettsakter.md`.
+Kommisjonen **kan** ved gjennomføringsrettsakter fastsette minimumsspesifikasjoner for datasett med stor betydning for sekundærbruk (datasets of high impact) [EHDS art. 80]. Ingen slik rettsakt eller initiativ er funnet per 23.12.2026 [HYS]. Se `08-eu-styring-og-rettsakter.md`.
 
 ## Status
 
@@ -133,5 +133,5 @@ Kommisjonen **kan** ved gjennomføringsrettsakter fastsette minimumsspesifikasjo
 | Minimumsmetadata etter (EU) 2026/2098: 27 elementer i HealthDCAT-AP, uten fast versjon | Vedtatt 18.9.2026, i kraft 11.10.2026, anvendes fra 26.3.2029 | [GJF-2026-2098 art. 3 og 4; vedlegget] | EU-META-201 |
 | Kvalitets- og nyttemerke er påkrevd for offentlig finansierte datasett | Vedtatt i EU, anvendes fra 26.3.2029 | [EHDS art. 78 nr. 2; art. 105] | EU-META-202 |
 | Release 9s metadatakvalitetsindikator er ikke kvalitets- og nyttemerket | Kilde og Tolkning, per 21.12.2026 | [R9-149 kap. 1.1, s. 6; EHDS art. 78] | EU-META-203 |
-| Ingen delegert rettsakt etter art. 78 nr. 5 | Ikke funnet per 21.12.2026 | [HYS] | EU-META-204 |
+| Ingen delegert rettsakt etter art. 78 nr. 5 | Ikke funnet per 23.12.2026 | [HYS] | EU-META-204 |
 | Utkast om merkets utseende og spesifikasjoner | Utkast på høring til 4.1.2027 | [UTK-MERKE; HYS initiativ 18853] | EU-AKT-208 |

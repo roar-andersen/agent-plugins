@@ -230,6 +230,8 @@
       "sources": [
         "EHDS",
         "HN",
+        "HS-FHI",
+        "HS-SSB",
         "REK-2003-361"
       ],
       "claims": [
@@ -365,6 +367,7 @@
       "sources": [
         "EHDS",
         "HYS",
+        "KOMITE-REF",
         "UTK-MALER",
         "UTK-MALER-VEDLEGG"
       ],
@@ -378,6 +381,7 @@
         "EU-ACCESS-107",
         "EU-ACCESS-108",
         "EU-ACCESS-109",
+        "EU-AKT-206",
         "EU-PERS-005"
       ]
     },
@@ -428,6 +432,9 @@
         "EFTA-EEALEX",
         "EHDS",
         "HDEU-DOK",
+        "HDEU-KOM",
+        "HYS",
+        "KOMITE-STEMME",
         "R9-151",
         "TEHDAS2-D6.4",
         "UTK-HDEU"
@@ -442,7 +449,9 @@
         "EU-INFRA-202",
         "EU-INFRA-203",
         "EU-INFRA-204",
-        "EU-INFRA-207"
+        "EU-INFRA-207",
+        "NO-ORG-001",
+        "NO-ORG-002"
       ]
     },
     {
@@ -496,13 +505,13 @@
         "EHDS",
         "HDEU-CODE",
         "HDEU-DOK",
+        "HDEU-KOM",
         "HDIR-EHDS",
         "R9-147",
         "R9-148",
         "R9-149",
         "R9-151",
-        "R9-152",
-        "UTK-HDEU"
+        "R9-152"
       ],
       "claims": [
         "EU-INFRA-204",
@@ -555,7 +564,10 @@
         "32025R0327R(01)",
         "TEHDAS2",
         "EU4Health",
-        "DI-g-26-23"
+        "DI-g-26-23",
+        "EU4H-2027-SANTE-01-PJ-07",
+        "C131500",
+        "D120020/02"
       ],
       "ehdsArticles": [
         62,
@@ -585,17 +597,22 @@
         "EHDS-R02",
         "EHDS-R03",
         "EU4H-AWP-2026",
+        "EU4H-HADEA",
+        "EU4H-LAND",
+        "EU4H-UTLYSNING",
         "GJF-2026-2083",
         "GJF-2026-2098",
         "GJF-2026-2099",
         "GJF-2026-771",
+        "HDEU-KOM",
         "HDIR-EHDS",
         "HYS",
         "KOMITE-EHDS-FO",
+        "KOMITE-REF",
+        "KOMITE-STEMME",
         "R9-149",
         "TEHDAS2-D6.4",
         "TEHDAS2-RES",
-        "UTK-HDEU",
         "UTK-MALER",
         "UTK-MERKE",
         "UTK-SPE"
@@ -676,12 +693,14 @@
         105
       ],
       "sources": [
+        "EC-FAQ",
         "EHDS",
         "GDPR",
+        "HDEU-KOM",
         "HN",
         "HYS",
+        "KOMITE-REF",
         "POL",
-        "UTK-HDEU",
         "UTK-MALER-VEDLEGG",
         "UTK-SPE"
       ],
@@ -748,6 +767,7 @@
         "GJF-2026-2098",
         "HEALTHDCAT-AP",
         "HYS",
+        "KOMITE-REF",
         "R9-147",
         "R9-148",
         "R9-149",
@@ -811,9 +831,10 @@
       ],
       "sources": [
         "EHDS",
+        "HDEU-KOM",
         "HN",
         "HYS",
-        "UTK-HDEU",
+        "KOMITE-REF",
         "UTK-MALER-VEDLEGG"
       ],
       "claims": [
@@ -836,6 +857,8 @@
         "international organisation",
         "overføring",
         "transfer",
+        "fjerntilgang",
+        "EDPB",
         "adekvansbeslutning",
         "adequacy decision",
         "GDPR kapittel V",
@@ -871,12 +894,13 @@
         105
       ],
       "sources": [
+        "EDPB-05-2021",
         "EHDS",
         "GDPR",
+        "HDEU-KOM",
         "HN",
         "HYS",
         "POL",
-        "UTK-HDEU",
         "UTK-MALER-VEDLEGG"
       ],
       "claims": [
@@ -925,14 +949,23 @@
       "sources": [
         "EFTA-EEALEX",
         "EHDS",
+        "EOS-2083",
+        "EOS-2098",
+        "EOS-2099",
+        "EOS-771",
+        "EOS-NOTAT",
         "FHI-ROLLE",
+        "HB",
         "HDIR-HORINGER",
         "HDIR-VEIKART-FHI",
         "HN",
         "HN-NPRKPR",
+        "HS-DT",
         "HS-FHI",
         "HS-NHN",
         "HS-SSB",
+        "INNST-11",
+        "INNST-12",
         "P1S-2026",
         "PR-2026-10-08",
         "PR-2026-10-08-REF",
@@ -941,7 +974,9 @@
         "SR-2026-12-10-PRES",
         "STB4-FHI-2026",
         "STORTINGET",
-        "TB-FHI-2026"
+        "TB-FHI-2026",
+        "VOT-28990",
+        "VOT-29006"
       ],
       "claims": [
         "NO-LOV-001",
@@ -978,6 +1013,9 @@
         "helsepersonelloven § 29 e",
         "dispensasjon fra taushetsplikt",
         "saksbehandlingstid",
+        "ventetid",
+        "kobling",
+        "dataflyt",
         "timepris",
         "grunnpris",
         "ID-porten",
@@ -999,8 +1037,10 @@
         "FOR-2026-2261",
         "FOR-NASJ-LOSNING",
         "HD-FORSIDE",
+        "HD-KOBLING",
         "HD-OMLEGGING",
         "HD-PRISER",
+        "HD-TID",
         "HD-VEDTAK",
         "HFL",
         "HN",
@@ -1017,7 +1057,9 @@
         "NO-DAG-005",
         "NO-DAG-006",
         "NO-DAG-007",
-        "NO-DAG-008"
+        "NO-DAG-008",
+        "NO-DAG-009",
+        "NO-LOS-005"
       ]
     },
     {
@@ -1057,6 +1099,7 @@
         "EHDS",
         "HN",
         "HRL",
+        "HS-DT",
         "HS-FHI",
         "PR-2026-10-08"
       ],
@@ -1105,6 +1148,7 @@
       ],
       "sources": [
         "EHDS",
+        "EOS-2098",
         "HD-OMLEGGING",
         "HN",
         "HS-SSB",
@@ -1171,9 +1215,11 @@
         "HDIR-VEIKART-FHI",
         "HN",
         "HN-NPRKPR",
+        "HS-DT",
         "HS-FHI",
         "HS-NHN",
         "HS-SSB",
+        "NHN-REF",
         "PR-2026-10-08",
         "PR-2026-10-08-PRES"
       ],
@@ -1221,26 +1267,38 @@
       ],
       "sources": [
         "EC-EHDS",
+        "EC-FAQ",
+        "EDPB-05-2021",
         "EFTA-EEALEX",
         "EHDS",
         "EHDS-CELLAR",
+        "EOS-2083",
+        "EOS-NOTAT",
         "EU4H-AWP-2026",
         "FHI-ROLLE",
         "FOR-2026-2261",
         "FOR-NASJ-LOSNING",
         "GDPR",
         "GJF-2026-2098",
+        "HB",
         "HD-OMLEGGING",
         "HD-PRISER",
         "HD-VEDTAK",
         "HDEU-DOK",
+        "HDEU-KOM",
+        "HDIR-GAP-2025",
         "HDIR-VEIKART-FHI",
         "HFL",
         "HN",
         "HN-NPRKPR",
+        "HS-DT",
         "HS-FHI",
         "HS-NHN",
+        "HS-SSB",
         "HYS",
+        "KOMITE-REF",
+        "KOMITE-STEMME",
+        "NHN-REF",
         "P1S-2026",
         "PR-2026-10-08",
         "PR-2026-10-08-PRES",

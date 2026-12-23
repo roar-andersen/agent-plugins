@@ -1,6 +1,6 @@
 {
   "name": "ehds",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Kildebasert kunnskap om European Health Data Space (EHDS): sekundærbruk av helsedata på tvers av landegrenser, HealthData@EU og gjennomføringen i Norge, med statusmerking, arkitekturmodell og kildevakt for oppdatering.",
   "author": {
     "name": "ROAR ANDERSEN"

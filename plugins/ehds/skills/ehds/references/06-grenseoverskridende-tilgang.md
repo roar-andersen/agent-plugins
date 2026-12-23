@@ -18,7 +18,7 @@ Søkeord: grenseoverskridende tilgang, flerlandssøknad, cross-border access, si
 
 ## Hva som gjelder hvor
 
-Reglene om flerlandssøknad står i kapittel IV i forordningen. Kapittel IV anvendes i EU fra 26.3.2029. Plikten til å utpeke nasjonalt kontaktpunkt (art. 75 nr. 1) og hjemmelen for gjennomføringsrettsakter om HealthData@EU (art. 75 nr. 12) anvendes allerede fra 26.3.2027 [EHDS art. 105]. I Norge gjelder ingenting av dette før forordningen er innlemmet i EØS-avtalen og gjennomført i norsk rett. Per 21.12.2026 er den ikke innlemmet [EFTA-EEALEX]. Se `13-norge-rettslig-status-og-lovarbeid.md`.
+Reglene om flerlandssøknad står i kapittel IV i forordningen. Kapittel IV anvendes i EU fra 26.3.2029. Plikten til å utpeke nasjonalt kontaktpunkt (art. 75 nr. 1) og hjemmelen for gjennomføringsrettsakter om HealthData@EU (art. 75 nr. 12) anvendes allerede fra 26.3.2027 [EHDS art. 105]. I Norge gjelder ingenting av dette før forordningen er innlemmet i EØS-avtalen og gjennomført i norsk rett. Per 23.12.2026 er den ikke innlemmet [EFTA-EEALEX]. Se `13-norge-rettslig-status-og-lovarbeid.md`.
 
 ## Én søknad, tre innganger
 
@@ -71,29 +71,30 @@ Kontaktpunktenes rolle som felles behandlingsansvarlige (art. 75 nr. 10) og Komm
 
 ## Utkastet til gjennomføringsforordning om HealthData@EU
 
-Kommisjonen la 1.9.2026 fram et utkast til gjennomføringsforordning om HealthData@EU, Ares(2026)8339104, med hjemmel i art. 63 nr. 7 og art. 75 nr. 12 [UTK-HDEU fortalen, s. 2]. Utkastet er ikke vedtatt per 21.12.2026. Status og datoer: se `08-eu-styring-og-rettsakter.md` {EU-AKT-205}. Hovedpunktene:
+Kommisjonen la 1.9.2026 fram et utkast til gjennomføringsforordning om HealthData@EU, Ares(2026)8339104, med hjemmel i art. 63 nr. 7 og art. 75 nr. 12 [UTK-HDEU fortalen, s. 2]. EHDS-komiteen ga positiv uttalelse til den reviderte teksten D120020/02 den 8.12.2026 [KOMITE-STEMME]. Tabellen følger denne versjonen. Per 23.12.2026 er det fortsatt et utkast [HYS initiativ 16155]. Se også `08-eu-styring-og-rettsakter.md` {EU-AKT-205}.
 
-| Tema | Innhold i utkastet | Kilde |
+| Tema | Innhold i D120020/02 | Kilde |
 |---|---|---|
-| Arkitektur | Tre deler: sentralplattformen, de tilkoblede enhetenes egne systemer og sikre forbindelser mellom dem | [UTK-HDEU art. 3 nr. 1, s. 7] |
-| Ansvarsdeling | Kommisjonen har ansvar for sentralplattformen. Hver tilkoblet enhet (connected entity) har ansvar for egne systemer og sin forbindelse | [UTK-HDEU art. 3 nr. 2, s. 8] |
-| Sentralplattformens oppgaver | Utveksling og ruting, innsending og automatisk videresending av søknader etter art. 67 nr. 3, katalogsammenkobling, EU-datasettkatalogen og verktøy for håndhevingsinformasjon | [UTK-HDEU art. 4 nr. 1, s. 8] |
-| Ingen saksbehandling sentralt | Funksjonene «shall not include the substantive assessment of health data access applications», og heller ikke vedtak | [UTK-HDEU art. 4 nr. 2, s. 8] {EU-INFRA-203} |
-| Teknisk dokumentasjon | Grensesnitt, meldingsformater og protokoller fastsettes i teknisk dokumentasjon som Kommisjonen lager og styringsgruppen godkjenner | [UTK-HDEU art. 5 nr. 3, s. 9; art. 6 nr. 3, s. 10] |
-| Endringer | Hovedutgivelser (major release) som krever tilpasning hos de tilkoblede, godkjennes av styringsgruppen. Mindre utgivelser håndteres av Kommisjonen | [UTK-HDEU art. 2 bokstav d og e, s. 7; art. 7, s. 11–12] |
-| Samsvarskontroll | Kommisjonen kontrollerer før tilkobling og deretter minst hvert femte år | [UTK-HDEU art. 11 nr. 1 og 2, s. 14–15] |
-| Tilkobling av kontaktpunkt | Kontaktpunktet melder fra når det er klart. Ved positivt utfall kobles det til uten ny tillatelse. Ved brudd kan det kobles fra midlertidig, men ikke utelukkes for godt | [UTK-HDEU art. 13, s. 16–17; art. 14, s. 17–18; fortalen 8, s. 3] |
-| Autoriserte deltakere | Søker om deltakelse. Styringsgruppen godkjenner tilkobling. For tredjeland kreves i tillegg gjennomføringsrettsakt etter art. 75 nr. 13 | [UTK-HDEU art. 15, s. 18–19] |
-| Personopplysninger i sentralplattformen | Begrenset til søknadsopplysninger etter art. 67 nr. 2 bokstav a og 69 nr. 2 bokstav a, håndhevingsverktøyet og brukerdata | [UTK-HDEU art. 17, s. 21] |
-| Anvendelse | Fra 26.3.2029 | [UTK-HDEU art. 26, s. 30] |
+| Arkitektur | Tre deler: sentralplattformen, de tilkoblede enhetenes egne systemer og sikre forbindelser mellom dem | [HDEU-KOM art. 3 nr. 1] |
+| Ansvarsdeling | Kommisjonen har ansvar for sentralplattformen. Hver tilkoblet enhet (connected entity) har ansvar for egne systemer og sin forbindelse | [HDEU-KOM art. 3 nr. 2] |
+| Sentralplattformens oppgaver | Utveksling og ruting, innsending og automatisk videresending av søknader etter art. 67 nr. 3, utveksling av blant annet anmodninger om tilleggsopplysninger, katalogsammenkobling, EU-datasettkatalogen og verktøy for håndhevingsinformasjon | [HDEU-KOM art. 4 nr. 1] |
+| Ingen saksbehandling sentralt | Funksjonene for innsending og utveksling omfatter verken realitetsvurdering av søknader eller vedtak | [HDEU-KOM art. 4 nr. 2] {EU-INFRA-203} |
+| Teknisk dokumentasjon | Grensesnitt, meldingsformater og protokoller fastsettes i teknisk dokumentasjon som Kommisjonen lager og styringsgruppen godkjenner | [HDEU-KOM art. 5 nr. 3; art. 6 nr. 3] |
+| Endringer | Hovedutgivelser (major release) som krever tilpasning hos de tilkoblede, godkjennes av styringsgruppen. Mindre utgivelser håndteres av Kommisjonen | [HDEU-KOM art. 2 bokstav d og e; art. 7] |
+| Samsvarskontroll | Kriterier, dokumentasjonskrav og versjon skal være tilgjengelige i god tid. Kommisjonen kontrollerer før tilkobling og deretter minst hvert femte år. En meldt vesentlig endring som sannsynligvis påvirker etterlevelsen, kan utløse en tilleggskontroll | [HDEU-KOM art. 10 nr. 7 og art. 11 nr. 1–3] |
+| Tilkobling av kontaktpunkt | Kontaktpunktet melder fra når det er klart. Ved positivt utfall kobles det til uten ny tillatelse. Ved brudd kan det kobles fra midlertidig, men ikke utelukkes for godt | [HDEU-KOM fortale 8 og art. 13–14] |
+| Midlertidig frakobling | Kommisjonen og enheten skal koordinere tiltak for å begrense avbrudd i pågående saker og behandling så langt sikker drift tillater det. Enheten skal informere berørte uten ugrunnet opphold | [HDEU-KOM art. 12 nr. 9] |
+| Autoriserte deltakere | Styringsgruppen godkjenner tilkobling for deltakere etter art. 75 nr. 4. For tredjeland og internasjonale organisasjoner etter nr. 5 bekrefter den at de er klare. Tilkobling krever også at rettsakten etter art. 75 nr. 13 er vedtatt og i kraft | [HDEU-KOM art. 15 nr. 5–6] |
+| Personopplysninger i sentralplattformen | Begrenset til søknadsopplysninger etter art. 67 nr. 2 bokstav a og 69 nr. 2 bokstav a, håndhevingsverktøyet og brukerdata | [HDEU-KOM art. 17] |
+| Anvendelse | Fra 26.3.2029 | [HDEU-KOM art. 26] |
 
 Utkastet nevner ikke eDelivery, AS4, Domibus eller dispatcher (søk i hele teksten). Teknologivalgene i Release 9 er derfor ikke rettslige krav i utkastet (Tolkning). Behandlingsansvar og Kommisjonens SPE (art. 18–23 i utkastet): se `09-personvern-ansvar-og-sikre-miljoer.md`. Verktøyet for håndhevingsinformasjon (art. 24–25): se `11-gebyrer-klage-og-handheving.md`.
 
-Utkastet har noen interne kryssreferanser som ikke stemmer, for eksempel viser art. 6 nr. 3 bokstav c til art. 11 for rammeverket som står i art. 10, og art. 14 nr. 2 til art. 12 nr. 6 der art. 11 nr. 6 må være ment [UTK-HDEU art. 6 nr. 3, s. 10–11; art. 14 nr. 2, s. 17] (Tolkning).
+**Rettelse siden høringen.** Henvisningene i art. 6 nr. 3 bokstav c og d går nå til art. 10 og 8. Art. 14 nr. 2 viser til art. 11 nr. 6. Avvikene i høringsutkastet er dermed rettet i komitéteksten [UTK-HDEU art. 6 nr. 3 og art. 14 nr. 2] [HDEU-KOM art. 6 nr. 3 og art. 14 nr. 2].
 
 ## Hva Release 9 dokumenterer
 
-Release 9 dokumenterer bare inngang 3: søknaden opprettes i sentralplattformen og sendes til kontaktpunktene i landene søknaden gjelder [R9-151 kap. 3.4, s. 36] {EU-INFRA-207}. Kontaktpunktet skal kunne *motta* søknader, sende status, vedtak og tillatelser, men det finnes ikke noe krav om at kontaktpunktet skal kunne sende inn en søknad det har fått nasjonalt [R9-151 kap. 2, s. 22]. Hvordan inngang 1 og 2 skal virke teknisk, er ikke funnet i Release 9. Utkastet pålegger sentralplattformen å muliggjøre automatisk videresending etter art. 67 nr. 3 [UTK-HDEU art. 4 nr. 1 bokstav b, s. 8], men sier ikke hvordan en søknad levert nasjonalt kommer inn (Tolkning).
+Release 9 dokumenterer bare inngang 3: søknaden opprettes i sentralplattformen og sendes til kontaktpunktene i landene søknaden gjelder [R9-151 kap. 3.4, s. 36] {EU-INFRA-207}. Kontaktpunktet skal kunne *motta* søknader, sende status, vedtak og tillatelser, men det finnes ikke noe krav om at kontaktpunktet skal kunne sende inn en søknad det har fått nasjonalt [R9-151 kap. 2, s. 22]. Hvordan inngang 1 og 2 skal virke teknisk, er ikke funnet i Release 9. Utkastet pålegger sentralplattformen å muliggjøre automatisk videresending etter art. 67 nr. 3 [HDEU-KOM art. 4 nr. 1 bokstav b], men sier ikke hvordan en søknad levert nasjonalt kommer inn (Tolkning).
 
 Kommisjonens dokumentasjonsside beskriver samme vei: søkeren bruker et felles skjema i sentralplattformen, infrastrukturen sender søknaden til kontaktpunktene, og de fordeler den til de kompetente HDAB-ene [HDEU-DOK «HealthData@EU Central Platform»]. TEHDAS2s utkast til teknisk spesifikasjon for saksbehandlingssystem hos HDAB (versjon 0.5) beskriver også bare søknader som kommer fra sentralplattformen gjennom kontaktpunktet [TEHDAS2-D6.4 krav R7.3.6, s. 19; kap. 14, s. 33]. Mer om Release 9: se `07-healthdata-eu-infrastruktur.md`.
 
@@ -110,9 +111,9 @@ Forutsetning: kapittel IV anvendes (i EU fra 26.3.2029), og for Norges del er fo
 5. Etisk vurdering skjer etter nasjonal rett i hvert land [EHDS art. 67 nr. 2 bokstav j]. Reservasjon følger ordningen i hvert land: se `17-innbyggerrettigheter-og-tjenester.md`.
 6. Hvert HDAB gjør sine data tilgjengelige i et SPE, eller organene kan beslutte å bruke Kommisjonens SPE for data fra flere land [EHDS art. 68 nr. 8]. Forordningen beskriver ikke hvordan data fra to land kobles sammen i praksis (Tolkning).
 
-Hvem som er HDAB og kontaktpunkt i Norge, er foreslått, ikke vedtatt i lov: se `13-norge-rettslig-status-og-lovarbeid.md` og `16-norge-malbilde-losninger-og-ansvar.md`.
+FHI er utpekt som koordinerende tilgangsorgan. Departementet har foreslått FHI som nasjonalt kontaktpunkt. Antallet tilgangsorganer er åpent {NO-ORG-001} {NO-ORG-002}. Se `13-norge-rettslig-status-og-lovarbeid.md` og `16-norge-malbilde-losninger-og-ansvar.md`.
 
-### Per 21.12.2026
+### Per 22.12.2026
 
 - I EU anvendes ikke kapittel IV før 26.3.2029 [EHDS art. 105]. Det finnes derfor ingen flerlandssøknad etter EHDS ennå. Forskeren må søke i hvert land etter nasjonale regler (Tolkning).
 - Forordningen er ikke innlemmet i EØS-avtalen [EFTA-EEALEX], og den norske loven er bare foreslått. Se `13-norge-rettslig-status-og-lovarbeid.md`.
@@ -123,11 +124,11 @@ Hvem som er HDAB og kontaktpunkt i Norge, er foreslått, ikke vedtatt i lov: se 
 
 | Påstand | Status | Kilde | ID |
 |---|---|---|---|
-| Flerlandssøknad: én søknad gjennom én av tre innganger | Vedtatt i EU, anvendes fra 26.3.2029. Gjelder ikke i Norge per 21.12.2026 | [EHDS art. 67 nr. 3; art. 105] | EU-ACCESS-201 |
+| Flerlandssøknad: én søknad gjennom én av tre innganger | Vedtatt i EU, anvendes fra 26.3.2029. Gjelder ikke i Norge per 23.12.2026 | [EHDS art. 67 nr. 3; art. 105] | EU-ACCESS-201 |
 | Søknaden videresendes automatisk til HDAB-ene der dataholderne er etablert | Vedtatt i EU, anvendes fra 26.3.2029 | [EHDS art. 67 nr. 3] | EU-ACCESS-202 |
 | Hvert HDAB beslutter for sitt område. Gjensidig anerkjennelse er mulig | Vedtatt i EU, anvendes fra 26.3.2029 | [EHDS art. 68 nr. 5] | EU-ACCESS-203 |
 | Grenseoverskridende registre: HDAB der dataholderen er registrert avgjør | Vedtatt i EU, anvendes fra 26.3.2029 | [EHDS art. 76] | EU-ACCESS-204 |
 | Ett nasjonalt kontaktpunkt per land, meldes innen 26.3.2027 | Vedtatt i EU, anvendes fra 26.3.2027 | [EHDS art. 75 nr. 1; art. 105] | EU-INFRA-201 |
 | Kommisjonen drifter sentralplattformen og er databehandler | Vedtatt i EU | [EHDS art. 75 nr. 8] | EU-INFRA-202 |
-| Sentralplattformen skal ikke vurdere søknader eller fatte vedtak | Forslag (utkast, ikke vedtatt per 21.12.2026) | [UTK-HDEU art. 4 nr. 2, s. 8] | EU-INFRA-203 |
+| Sentralplattformen skal ikke vurdere søknader eller fatte vedtak | Forslag (utkast, ikke vedtatt per 23.12.2026) | [HDEU-KOM art. 4 nr. 2] | EU-INFRA-203 |
 | Release 9 dokumenterer bare søknad opprettet i sentralplattformen | Kilde, per 21.12.2026 | [R9-151 kap. 3.4, s. 36; kap. 2, s. 22] | EU-INFRA-207 |

@@ -26,8 +26,8 @@
       "method": "cellar-sparql",
       "lookFor": "Nye rettelser, endringsforordning, konsolidert versjon. Les innholdet i nye rettelser (R(04) og høyere) og sjekk om den engelske teksten er berørt.",
       "cadenceDays": 30,
-      "lastSeen": "Engelsk tekst lest. Tre rettelser: R(01) 7.11.2025, R(02) 18.3.2026, R(03) 13.8.2026. Ingen endringsforordning.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSeen": "Tre rettelser lest i alle fem berørte språkversjoner. R(02) gjelder fortale 68 og R(03) art. 23 nr. 2 på ungarsk. Ingen endring i den engelske teksten.",
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "EU-2",
@@ -44,7 +44,7 @@
       "lookFor": "Nye rettsakter som bygger på 32025R0327. Særlig sekundærbruk: hjemlene i art. 62 nr. 6, 63 nr. 7, 70, 73 nr. 5, 74 nr. 3, 75 nr. 5, 12 og 13, 77 nr. 4, 78 nr. 5 og 6, 80, 91 nr. 2 og 92 nr. 11. Les tittel, hjemmel, ikrafttredelse og anvendelse. Rettsakter etter art. 91 nr. 2 (gjensidighet med tredjeland) kan også oppheves: følg Kommisjonens offentlige liste.",
       "cadenceDays": 7,
       "lastSeen": "Fire gjennomføringsforordninger: 2026/771 (styret), 2026/2083 (MyHealth@EU), 2026/2098 (minimumsmetadata), 2026/2099 (identifikasjon).",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSuccessfulCheck": "2026-12-23"
     },
     {
       "id": "EU-3",
@@ -63,7 +63,7 @@
       "lookFor": "Nye EHDS-initiativer, nye utkast, høringsfrister, endret status. Les nye utkast om sekundærbruk. Initiativets og dokumentets Ares-nummer kan være ulike. For enkeltinitiativer: https://ec.europa.eu/info/law/better-regulation/brpapi/groupInitiatives/<id> (for eksempel 16155 HealthData@EU, 16712 maler, 17192 SPE). Se etter publikasjoner av typen REG_IMPL (vedtatt rettsakt) og endret plannedPeriod.",
       "cadenceDays": 7,
       "lastSeen": "14 EHDS-initiativer. Åpne høringer: kvalitets- og nyttemerket (18853, frist 4.1.2027) og programvarekomponenter (18579, primærbruk, frist 20.1.2027). SPE (17192) og EEHRxF (17512) ble lukket 21.12.2026. Ingen vedtatte rettsakter vist for utkastene om sekundærbruk.",
-      "lastSuccessfulCheck": "2026-12-22"
+      "lastSuccessfulCheck": "2026-12-23"
     },
     {
       "id": "EU-4",
@@ -71,14 +71,17 @@
       "name": "Komitologiregisteret (EHDS-komiteen, art. 98)",
       "sourceIds": [
         "COMITOLOGY",
-        "KOMITE-EHDS-FO"
+        "KOMITE-EHDS-FO",
+        "KOMITE-REF",
+        "KOMITE-STEMME",
+        "HDEU-KOM"
       ],
-      "entry": "https://ec.europa.eu/transparency/comitology-register/",
-      "method": "webfetch",
-      "lookFor": "Møter, dagsordener, avstemninger og utkast i komiteen for EHDS. Utkast som er stemt over, blir ofte vedtatt kort etter. Komitékoden er C131500.",
+      "entry": "https://ec.europa.eu/transparency/comitology-register/core/api/front/committees/C131500/meetings",
+      "method": "web",
+      "lookFor": "Åpne møtene i C131500 og hent dokumentene for hver ny eller endret sak som beskrevet i referanse 20. Kontroller særlig avstemninger, reviderte utkast, gebyrer og neste møte.",
       "cadenceDays": 30,
-      "lastSeen": "Registeret ga ikke lesbart innhold med enkel henting.",
-      "lastSuccessfulCheck": null
+      "lastSeen": "12 møter per 22.12.2026. Positiv uttalelse til HealthData@EU D120020/02 den 8.12.2026. Gebyrprinsipper drøftet, maler til orientering. Neste møte planlagt 28.–29.1.2027.",
+      "lastSuccessfulCheck": "2026-12-23"
     },
     {
       "id": "EU-5",
@@ -99,22 +102,23 @@
       "method": "web",
       "lookFor": "Ny utgivelse etter Release 9, rettelser, nye dokumenter, endelige skjemaer, produksjonssetting, tilknyttede land. Se også op.europa.eu (søk «HealthData@EU»), https://code.europa.eu/healthdataeu og https://data.health.europa.eu/healthdcat-ap/releases/release-9/. Kommisjonens API for code.europa.eu (gruppen healthdataeu) viser nye versjonsmerker. Utviklingen av plattformen skal etter dokumentasjonssiden avsluttes i midten av 2027.",
       "cadenceDays": 14,
-      "lastSeen": "Release 9, publisert 9.12.2026 (EW-01-26-146 til -154). HealthDCAT-AP peker til Release 9.",
-      "lastSuccessfulCheck": "2026-12-20"
+      "lastSeen": "Release 9, dokumenter publisert 9. og 11.12.2026. HealthDCAT-AP peker til Release 9. Ingen ny utgivelse eller produksjonsbekreftelse funnet.",
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "EU-6",
       "group": "EU",
       "name": "Kommisjonens side om EHDS",
       "sourceIds": [
-        "EC-EHDS"
+        "EC-EHDS",
+        "EC-FAQ"
       ],
       "entry": "https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en",
       "method": "web",
-      "lookFor": "Nyheter, veiledning, spørsmål og svar, tidsplan, styret og interessentforumet. Kommisjonens offentlige liste over utpekte tilgangsorganer og kontaktpunkter (art. 55 nr. 6 og 75 nr. 1), og EHDS-styrets side med forretningsorden, arbeidsplan og referater ((EU) 2026/771 art. 10).",
+      "lookFor": "Nyheter, veiledning, spørsmål og svar, tidsplan, styret og interessentforumet. Kommisjonens offentlige liste over utpekte tilgangsorganer og kontaktpunkter (art. 55 nr. 6 og 75 nr. 1), og EHDS-styrets side med forretningsorden, arbeidsplan og referater ((EU) 2026/771 art. 10). Følg også endringer i Kommisjonens spørsmål og svar om EHDS (EC-FAQ).",
       "cadenceDays": 30,
       "lastSeen": "Tidsplan for sekundærbruk i 2029 og 2031. Nyeste viste nyhet 10.12.2026 om interessentforumet.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "EU-7",
@@ -128,8 +132,8 @@
       "method": "web",
       "lookFor": "Endelig versjon av D6.4 (søknadssystem for tilgangsorganer). Nye leveranser om tilgangsorganer, SPE, reservasjon, vesentlige funn, gebyrer og datasettbeskrivelser.",
       "cadenceDays": 30,
-      "lastSeen": "D6.4 har fortsatt utkast 0.5 i endringshistorikken. D7.4, D8.1 og D8.2 er publisert.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSeen": "17 leveranser. D6.4 har fortsatt utkast 0.5 i endringshistorikken. Bruk visningen etter brukergruppe for DOI til D7.5.",
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "EU-8",
@@ -143,21 +147,24 @@
       "lookFor": "Innlemmelse i EØS-avtalen, EØS-komitébeslutning, tilpasningstekst, konstitusjonelle forbehold.",
       "cadenceDays": 14,
       "lastSeen": "Til vurdering i EØS/EFTA-statene. Ikke innlemmet.",
-      "lastSuccessfulCheck": "2026-12-22"
+      "lastSuccessfulCheck": "2026-12-23"
     },
     {
       "id": "EU-9",
       "group": "EU",
       "name": "EU4Health: arbeidsprogram og tiltak for EHDS",
       "sourceIds": [
-        "EU4H-AWP-2026"
+        "EU4H-AWP-2026",
+        "EU4H-HADEA",
+        "EU4H-UTLYSNING",
+        "EU4H-LAND"
       ],
-      "entry": "https://health.ec.europa.eu/document/download/b719a2ab-481c-4904-805d-ce4457cf10dc_en?filename=funding_c2026_7403_annex_en.pdf",
+      "entry": "https://hadea.ec.europa.eu/calls-proposals/call-proposals-european-health-data-space-readiness-package-secondary-use-health-data-dg-sante_en",
       "method": "web",
-      "lookFor": "Nytt arbeidsprogram, tiltak og utlysninger for gjennomføring av sekundærbruk (tilgangsorganer, kontaktpunkter, HealthData@EU).",
+      "lookFor": "Nytt arbeidsprogram, tiltak og utlysninger for gjennomføring av sekundærbruk (tilgangsorganer, kontaktpunkter, HealthData@EU). Kontroller frist, vilkår og utfall av DI-g-26-23 på HaDEAs side og i Funding & Tenders-portalen.",
       "cadenceDays": 90,
-      "lastSeen": "Arbeidsprogrammet for 2026 (C(2026) 7403, 19.10.2026) har tiltaket DI-g-26-23, en utlysning om EHDS-beredskap for sekundærbruk med veiledende utlysning i 4. kvartal 2026. Ikke kontrollert om utlysningen er publisert.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSeen": "Utlysningen DI-g-26-23 (EU4H-2027-SANTE-01-PJ-07) er åpen. Frist 24.2.2027 kl. 17.00 CET. Norge står på deltakerlisten.",
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "NO-1",
@@ -170,8 +177,8 @@
       "method": "webfetch",
       "lookFor": "Ny datering, endret status, vurdering av tilpasninger.",
       "cadenceDays": 14,
-      "lastSeen": "Notatet ga ikke lesbart innhold ved automatisk henting 21.12.2026 (403). Datoen 11.12.2026 som er sett i notatbasen, kan gjelde notatene om gjennomføringsrettsaktene. Les notatet i nettleser.",
-      "lastSuccessfulCheck": null
+      "lastSeen": "Notat 11.12.2026. EØS-relevant og akseptabel. Ja til tekniske og materielle tilpasningstekster og art. 103-forbehold. Ingen beslutning om innlemmelse funnet.",
+      "lastSuccessfulCheck": "2026-12-23"
     },
     {
       "id": "NO-2",
@@ -181,14 +188,17 @@
         "HN",
         "HB",
         "STORTINGET",
-        "HS-FHI"
+        "HS-FHI",
+        "HS-NHN",
+        "HS-SSB",
+        "HS-DT"
       ],
       "entry": "https://data.stortinget.no/eksport/saker?sesjonid=2026-2027",
       "method": "stortinget-api",
-      "lookFor": "Lovproposisjon, innstilling, lovvedtak, ikrafttredelse. Hva som blir stående om de to sporene, unntak fra reservasjonsretten (art. 71 nr. 4), antall tilgangsorganer, kontaktpunkt, gebyrer og frister. Høringssiden: https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/ Høringssiden: status «ferdigbehandlet» og liste over høringssvar med adresser.",
+      "lookFor": "Lovproposisjon, innstilling, lovvedtak, ikrafttredelse. Hva som blir stående om de to sporene, unntak fra reservasjonsretten (art. 71 nr. 4), antall tilgangsorganer, kontaktpunkt, gebyrer og frister. Høringssiden: https://www.regjeringen.no/no/dokumenter/horingsbrev-forslag-til-ny-lov-om-det-europeiske-helsedataomradet/id3164607/ Se status og «Se publiserte høringssvar», også for svar som ikke står på virksomhetenes egne sider.",
       "cadenceDays": 7,
-      "lastSeen": "Høringen ble avsluttet 28.9.2026. Ingen proposisjon funnet.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSeen": "Under behandling. 94 treff i oversikten over publiserte svar 22.12.2026. Tittelsøket blant 331 saker i Stortingets sesjon 2026–2027 ga ingen treff 23.12.2026.",
+      "lastSuccessfulCheck": "2026-12-23"
     },
     {
       "id": "NO-3",
@@ -231,22 +241,26 @@
       "method": "webfetch",
       "lookFor": "Tildelingsbrev for 2027, supplerende brev, nye oppdrag om EHDS, utpeking av kontaktpunkt.",
       "cadenceDays": 30,
-      "lastSeen": "Tildelingsbrev 2026 med oppdrag TB2026-10. Supplerende brev 1–4.",
-      "lastSuccessfulCheck": "2026-12-20"
+      "lastSeen": "Tildelingsbrev for 2026 og supplerende brev 1–4, også korrigert nr. 4. Fristen i TB2026-10 står fortsatt som 31.12.2025.",
+      "lastSuccessfulCheck": "2026-12-23"
     },
     {
       "id": "NO-6",
       "group": "Norsk rett",
       "name": "Statsbudsjettet for Helse- og omsorgsdepartementet",
       "sourceIds": [
-        "P1S-2026"
+        "P1S-2026",
+        "INNST-11",
+        "VOT-28990",
+        "INNST-12",
+        "VOT-29006"
       ],
       "entry": "https://www.regjeringen.no/no/statsbudsjett/",
       "method": "webfetch",
       "lookFor": "Budsjettvedtak, revidert nasjonalbudsjett (mai), neste års Prop. 1 S (oktober). Bevilgninger og omtale av EHDS, FHI og NORTRE.",
       "cadenceDays": 120,
-      "lastSeen": "Prop. 1 S (2026–2027) pkt. 2.11.",
-      "lastSuccessfulCheck": "2026-12-20"
+      "lastSeen": "Stortinget vedtok postene for FHI og tiltak for høyere utdanning og forskning 15. og 17.12.2026. Postene viser ikke særskilt øremerking til EHDS eller NORTRE.",
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "NO-7",
@@ -288,22 +302,26 @@
       "method": "webfetch",
       "lookFor": "Høringssvar, vedtak, endring av KPR-forskriften § 2-2.",
       "cadenceDays": 30,
-      "lastSeen": "Forslag 17.11.2026, høringsfrist 7.1.2027.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSeen": "På høring med frist 7.1.2027. 21 treff i oversikten over publiserte svar, ingen fra Datatilsynet.",
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "NO-10",
       "group": "Norsk rett",
       "name": "EØS-notatbasen",
       "sourceIds": [
-        "EOS-NOTATBASEN"
+        "EOS-NOTATBASEN",
+        "EOS-771",
+        "EOS-2083",
+        "EOS-2098",
+        "EOS-2099"
       ],
       "entry": "https://www.regjeringen.no/no/sub/eos-notatbasen/sok/id615429/",
       "method": "webfetch",
       "lookFor": "Nye og oppdaterte notater om EHDS og gjennomføringsrettsaktene. Søk på «EHDS» og «helsedataområdet». Egne EØS-notater for hver gjennomføringsrettsakt om EHDS.",
       "cadenceDays": 14,
-      "lastSeen": "Notater om styret, MyHealth@EU, identifikasjon og metadata. (EU) 2026/2098 vurdert som EØS-relevant og akseptabel i notat 11.12.2026.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSeen": "Fire EØS-notater 11.12.2026 om gjennomføringsforordningene. Rettsaktene vurderes som EØS-relevante og akseptable. Frist for standardskjema 7.1.2027 for 2083, 2098 og 2099.",
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "RS-1",
@@ -335,7 +353,7 @@
       "lookFor": "Referat fra møtet 10.12.2026. Nye saker om EHDS og organisering av tilgangsorganer.",
       "cadenceDays": 14,
       "lastSeen": "Møtet 10.12.2026: FHIs anbefaling om ett tilgangsorgan ble tatt til orientering (presentasjonen). Referat ikke publisert.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSuccessfulCheck": "2026-12-23"
     },
     {
       "id": "RS-3",
@@ -350,7 +368,7 @@
       "lookFor": "Endret tidsplan og faser for FHIs EHDS-tiltak (kontaktpunkt, metadata, reservasjon, vesentlige funn). Se også https://www.helsedirektoratet.no/digitalisering-og-e-helse/veikart-for-nasjonal-e-helsestrategi/ehds",
       "cadenceDays": 30,
       "lastSeen": "Tentativ utvikling og begrenset utprøving av kontaktpunkt og metadata fram til 26.3.2029.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "RS-4",
@@ -382,7 +400,7 @@
       "lookFor": "Nye undersider. Endret omtale av roller, antall tilgangsorganer, kontaktpunkt, tidsplan, reservasjon og søknadsprosess.",
       "cadenceDays": 14,
       "lastSeen": "Undersider 19.10.2026 om datakategorier og FHIs oppdrag. Koordinerende rolle omtalt, antall organer uavklart.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "FH-2",
@@ -423,8 +441,8 @@
       "method": "web",
       "lookFor": "Tall for 2026 (ventes i januar 2027). Nyheter om EHDS, kontaktpunktet, koblingsnøkler, metadatakatalog og ny saksbehandlingsløsning.",
       "cadenceDays": 14,
-      "lastSeen": "Nyhet 23.1.2026 med tall for 2025.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSeen": "Siste årsoversikt funnet er tallene for 2025. Nyhetssiden og RSS er kontrollert for 2026-tall.",
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "FH-5",
@@ -439,7 +457,7 @@
       "lookFor": "Varsler og nyheter om EHDS, teknisk omlegging, innlogging og søkere uten norsk e-ID.",
       "cadenceDays": 14,
       "lastSeen": "Varsel om at kommunikasjon om søknader går via e-post fra 1.1.2027. Nyhet 19.11.2026 om ID-porten og midlertidig begrensning for personer uten norsk e-ID.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "FH-6",
@@ -453,7 +471,7 @@
       "lookFor": "Satser og hvem som fakturerer.",
       "cadenceDays": 30,
       "lastSeen": "Datert 11.11.2026. Timepris økes til 1 800 kroner fra 1.1.2027.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "FH-7",
@@ -474,14 +492,16 @@
       "group": "FHI og helsedata.no",
       "name": "helsedata.no, søknadsveiledning",
       "sourceIds": [
-        "HD-SOKNADSVEILEDNING"
+        "HD-SOKNADSVEILEDNING",
+        "HD-KOBLING",
+        "HD-TID"
       ],
       "entry": "https://helsedata.no/soknadsveiledning-oversikt/",
       "method": "web",
-      "lookFor": "Hvem som kan søke, innlogging, søkere uten norsk fødselsnummer, kobling og dataflyt.",
+      "lookFor": "Hvem som kan søke, innlogging, søkere uten norsk fødselsnummer, kobling og dataflyt. Endringer i anslagene for behandlingstid og utleveringstid.",
       "cadenceDays": 30,
-      "lastSeen": "Undersiden om personidentifiserbare opplysninger er datert 20.3.2025. Undersidene om kobling og dataflyt er ikke lest.",
-      "lastSuccessfulCheck": "2026-12-21"
+      "lastSeen": "Veiledning om personidentifiserbare opplysninger 20.3.2025, kobling og dataflyt 28.10.2026 og behandlingstid 13.11.2026. Veiledende 5–12 måneder fra fullstendig søknad til levering.",
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "FH-9",
@@ -509,7 +529,7 @@
       "lookFor": "Tilpasning til EHDS og art. 73, avtaler, hvem som drifter hva.",
       "cadenceDays": 30,
       "lastSeen": "Etablert 1.1.2026.",
-      "lastSuccessfulCheck": "2026-12-20"
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "AN-2",
@@ -517,14 +537,15 @@
       "name": "Norsk helsenett og Helsenorge",
       "sourceIds": [
         "NHN-PRODUKTSTYRET",
-        "HS-NHN"
+        "HS-NHN",
+        "NHN-REF"
       ],
       "entry": "https://www.nhn.no/tjenester/helsenorge/produktstyring-strategi-og-veikart/produktstyret-helsenorge",
       "method": "web",
       "lookFor": "Reservasjon mot sekundærbruk, innsyn i bruk av helsedata, varsling om vesentlige funn, felles reservasjonsløsning.",
       "cadenceDays": 30,
-      "lastSeen": "Ingen offentlig avklaring funnet om egne EHDS-tjenester for reservasjon, innsyn eller vesentlige funn.",
-      "lastSuccessfulCheck": null
+      "lastSeen": "Produktstyret 10.9.2026, sak 7-56/26. FHI anbefalte én samlet reservasjon og et sentralt register. Ingen beslutning om løsning. Referat 5.11.2026 ikke funnet.",
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "AN-3",
@@ -538,22 +559,24 @@
       "method": "web",
       "lookFor": "SSBs rolle som helsedatainnehaver eller tilgangsorgan, endringer i mikrodatatilgang.",
       "cadenceDays": 60,
-      "lastSeen": "Høringssvaret er lest.",
-      "lastSuccessfulCheck": null
+      "lastSeen": "Tilgang etter statistikkloven § 14. SSB ber i høringssvaret om avklaring av at SSB faller utenfor rollen som helsedatainnehaver.",
+      "lastSuccessfulCheck": "2026-12-22"
     },
     {
       "id": "AN-4",
       "group": "Andre aktører",
       "name": "Datatilsynet, høringsuttalelser",
       "sourceIds": [
-        "DATATILSYNET-HORING"
+        "DATATILSYNET-HORING",
+        "EDPB-05-2021",
+        "HS-DT"
       ],
       "entry": "https://www.datatilsynet.no/regelverk-og-verktoy/lover-og-regler/hoeringsuttalelser/",
       "method": "web",
-      "lookFor": "Uttalelser om EHDS-loven, NPR/KPR og reservasjon. Veiledning om sekundærbruk. Se også Det europeiske personvernrådets retningslinjer om vitenskapelig forskning, i kortversjon: https://www.edpb.europa.eu/system/files/2026-11/edpb_guidelines-at-a-glance_202601_scientific-research_en.pdf",
+      "lookFor": "Uttalelser om EHDS-loven, NPR/KPR og reservasjon. Veiledning om sekundærbruk. Se også Det europeiske personvernrådets retningslinjer om vitenskapelig forskning, i kortversjon: https://www.edpb.europa.eu/system/files/2026-11/edpb_guidelines-at-a-glance_202601_scientific-research_en.pdf Sjekk også høringsportalen hos departementet og EDPBs veiledning om fjerntilgang fra tredjeland.",
       "cadenceDays": 60,
-      "lastSeen": null,
-      "lastSuccessfulCheck": null
+      "lastSeen": "Datatilsynets utvalg av uttalelser viser ikke EHDS-svaret. Høringsportalen har svaret av 1.10.2026. Tilsynet går mot unntakshjemmelen. EDPBs retningslinjer 1/2026 om forskning står som avsluttet høring.",
+      "lastSuccessfulCheck": "2026-12-22"
     }
   ],
   "calendar": [
@@ -709,11 +732,47 @@
       "kind": "frist"
     },
     {
+      "date": "2027-01-07",
+      "event": "EFTA-frist for retur av standardskjema for (EU) 2026/2083, 2098 og 2099",
+      "check": "Se «EFTA-prosessen» i de tre notatene. Skill fra høringsfristen om NPR og KPR.",
+      "sources": [
+        "NO-10"
+      ],
+      "kind": "frist"
+    },
+    {
+      "date": "2027-01-15",
+      "event": "Medlemsstatenes innspill til arbeidet med gebyrprinsipper (art. 62)",
+      "check": "Se etter oppfølging av pkt. 5 i referatet fra 8.12.2026. Gjelder medlemsstatene.",
+      "sources": [
+        "EU-4"
+      ],
+      "kind": "frist"
+    },
+    {
       "date": "2027-01-20",
       "event": "Høringsfrist for utkastet om harmoniserte programvarekomponenter (Have your say 18579)",
       "check": "EU-3: status. Gjelder primærbruk og tas bare inn der den berører sekundærbruk",
       "sources": [
         "EU-3"
+      ],
+      "kind": "frist"
+    },
+    {
+      "date": "2027-01-29",
+      "event": "Planlagt komitémøte 28.–29. januar om blant annet kvalitetsmerket og eventuelt SPE",
+      "check": "Kontroller dagsorden, avstemninger og tekstversjoner. Se separat etter vedtak fra Kommisjonen.",
+      "sources": [
+        "EU-4"
+      ],
+      "kind": "periode"
+    },
+    {
+      "date": "2027-02-24",
+      "event": "Søknadsfrist kl. 17.00 CET for EU4Health-utlysningen EU4H-2027-SANTE-01-PJ-07 (DI-g-26-23)",
+      "check": "Kontroller frist og status hos HaDEA. Følg opp eventuell tildeling.",
+      "sources": [
+        "EU-9"
       ],
       "kind": "frist"
     },
@@ -747,6 +806,15 @@
         "EU-3"
       ],
       "kind": "periode"
+    },
+    {
+      "date": "2027-04",
+      "event": "Planlagt ny drøfting i EHDS-komiteen om gebyrer (art. 62)",
+      "check": "Se etter oppfølging av bakgrunnsdokumentet og eventuelt utkast.",
+      "sources": [
+        "EU-4"
+      ],
+      "kind": "hendelse"
     },
     {
       "date": "2027-05",
@@ -835,12 +903,6 @@
   ],
   "leads": [
     {
-      "id": "L-001",
-      "lead": "Innholdet i rettelsene R(02) 18.3.2026 og R(03) 13.8.2026 (ungarsk) er ikke lest. Sjekk om noe berører andre språkversjoner",
-      "where": "EU-1",
-      "added": "2026-12-21"
-    },
-    {
       "id": "L-002",
       "lead": "Produksjonssetting av HealthData@EU Release 9 er ikke bekreftet",
       "where": "EU-5",
@@ -859,18 +921,6 @@
       "added": "2026-12-21"
     },
     {
-      "id": "L-005",
-      "lead": "Høringssvarene til lovforslaget: full liste og adresser er ikke registrert. Bare FHIs, NHNs og SSBs svar er brukt",
-      "where": "NO-2",
-      "added": "2026-12-21"
-    },
-    {
-      "id": "L-006",
-      "lead": "EØS-notatene om forordningen og om gjennomføringsrettsaktene kunne ikke leses automatisk. Les dem i nettleser og registrer dato og status",
-      "where": "NO-1, NO-10",
-      "added": "2026-12-21"
-    },
-    {
       "id": "L-007",
       "lead": "Adressen til Kommisjonens offentlige liste over tilgangsorganer og kontaktpunkter er ikke kjent",
       "where": "EU-6",
@@ -878,13 +928,13 @@
     },
     {
       "id": "L-008",
-      "lead": "Ingen initiativ funnet for gebyrprinsipper (art. 62 nr. 6) eller mal for databehandleravtaler (art. 74 nr. 3)",
-      "where": "EU-3",
+      "lead": "Følg opp gebyrprinsipper (art. 62 nr. 6) etter komiteens drøfting av et bakgrunnsdokument 8.12.2026. Ingen offentlig høring funnet. Følg også eventuell mal for databehandleravtaler (art. 74 nr. 3)",
+      "where": "EU-3 og EU-4",
       "added": "2026-12-21"
     },
     {
       "id": "L-009",
-      "lead": "Delegert rettsakt etter art. 5 nr. 13 i forordning (EU) 2022/868 om svært sensitive ikke-personlige data (EHDS art. 88) har ikke hjemmel i EHDS og fanges ikke av sjekk-eu",
+      "lead": "Delegert rettsakt etter art. 5 nr. 13 i forordning (EU) 2022/868 om svært sensitive ikke-personlige data (EHDS art. 88) har ikke hjemmel i EHDS og fanges ikke av sjekk-eu. Eget Cellar-søk på 32022R0868 ga ingen slik rettsakt 22.12.2026",
       "where": "EU-2",
       "added": "2026-12-21"
     },
@@ -905,6 +955,12 @@
       "lead": "Helsedataservices saksbehandlingsveileder (versjon 2) har ingen kjent offentlig adresse",
       "where": "FH-9",
       "added": "2026-12-21"
+    },
+    {
+      "id": "L-013",
+      "lead": "EØS-notatet 11.12.2026 angir materielle tilpasningstekster. Se etter forslag til ordlyd og beslutning om tilpasninger",
+      "where": "NO-1 og EU-8",
+      "added": "2026-12-22"
     }
   ],
   "searchTopics": [
@@ -934,7 +990,9 @@
         "EHDS Board meeting",
         "EHDS stakeholder forum",
         "EHDS committee comitology",
-        "EHDS guidelines Commission secondary use"
+        "EHDS guidelines Commission secondary use",
+        "C131500 HealthData@EU voting result",
+        "EHDS Committee fees Article 62"
       ],
       "sites": [
         "health.ec.europa.eu",
@@ -961,7 +1019,8 @@
       "queries": [
         "TEHDAS2 deliverable",
         "EU4Health EHDS implementation grant health data access bodies",
-        "joint action health data access bodies"
+        "joint action health data access bodies",
+        "EU4H-2027-SANTE-01-PJ-07 DI-g-26-23"
       ],
       "sites": [
         "tehdas.eu",
@@ -1020,7 +1079,8 @@
         "reservasjon sekundærbruk helsedata Helsenorge",
         "innsyn bruk av helsedata",
         "vesentlige funn helsedata forskning",
-        "reservasjonsregister helsedata"
+        "reservasjonsregister helsedata",
+        "Produktstyret Helsenorge EHDS sentralt reservasjonsregister"
       ],
       "sites": [
         "helsenorge.no",

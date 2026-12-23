@@ -2,7 +2,7 @@
 
 Regler for helsedata og land utenfor EU: lagring og behandling i EU (art. 87), overføring av ikke-personlige data (art. 88), tilgang for myndigheter i tredjeland (art. 89), overføring av personopplysninger (art. 90 og GDPR kapittel V) og søknader fra tredjeland (art. 91). Fila dekker også tredjelands tilknytning til HealthData@EU (art. 75 nr. 5 og 13). Norges stilling i EØS står i `13-norge-rettslig-status-og-lovarbeid.md`, og søkere fra utlandet til norske data i `14-norge-dagens-ordning.md`.
 
-Søkeord: tredjeland, third country, internasjonal organisasjon, international organisation, overføring, transfer, adekvansbeslutning, adequacy decision, GDPR kapittel V, lagring i EU, storage in the Union, ikke-personlige data, highly sensitive, myndighetstilgang, governmental access, gjensidighet, reciprocity, autorisert deltaker, authorised participant, art. 75 nr. 5, art. 75 nr. 13, art. 87, art. 88, art. 89, art. 90, art. 91, 2035
+Søkeord: tredjeland, third country, internasjonal organisasjon, international organisation, overføring, transfer, fjerntilgang, EDPB, adekvansbeslutning, adequacy decision, GDPR kapittel V, lagring i EU, storage in the Union, ikke-personlige data, highly sensitive, myndighetstilgang, governmental access, gjensidighet, reciprocity, autorisert deltaker, authorised participant, art. 75 nr. 5, art. 75 nr. 13, art. 87, art. 88, art. 89, art. 90, art. 91, 2035
 
 ## Innhold
 
@@ -75,7 +75,13 @@ Fortalen peker på to situasjoner der kapittel V er aktuelt:
 
 **Utkastet til maler (Utkast).** I søknaden skal søkeren oppgi om søkeren eller en annen deltaker er etablert i et tredjeland, om en autorisert person skal bruke SPE-et fra et tredjeland, og om det er planlagt behandling, lagring, overføring eller utlevering som involverer tredjeland. HDAB vurderer opplegget etter gjeldende rett [UTK-MALER-VEDLEGG vedlegg I pkt. 2.11]. Tillatelsen angir hvilke slike opplegg som er tillatt, med rettsgrunnlag og vilkår [UTK-MALER-VEDLEGG vedlegg II pkt. 6.5].
 
-Åpent spørsmål: Kildene som er lest her, sier ikke om fjerntilgang til et SPE fra et tredjeland er en overføring etter GDPR kapittel V.
+**Fjerntilgang fra et tredjeland.** Etter Personvernrådets generelle retningslinjer må tre vilkår være oppfylt for at det foreligger en overføring [EDPB-05-2021 pkt. 9, s. 7 og kap. 2.2, s. 8].
+
+1. Eksportøren er behandlingsansvarlig eller databehandler og omfattes av GDPR for behandlingen.
+2. Eksportøren gjør personopplysninger tilgjengelige for en annen behandlingsansvarlig, felles behandlingsansvarlig eller databehandler.
+3. Mottakeren er i et tredjeland eller er en internasjonal organisasjon. Det gjelder også når mottakerens behandling selv omfattes av GDPR.
+
+**Anvendt på et SPE (Tolkning).** Skjermtilgang uten nedlasting kan være nok. En ekstern databehandler i et tredjeland som får slik tilgang, kan oppfylle vilkårene selv om dataene ligger i EU. Når en ansatt på reise arbeider innenfor samme behandlingsansvarlige, mangler en annen mottaker. Sikkerhet og risiko må fortsatt vurderes [EDPB-05-2021 eksempel 8, s. 11 og eksempel 11, s. 12, kap. 4, s. 15]. Vurder også art. 87 og vilkårene i tillatelsen. Retningslinjene gir ingen egen tillatelse til å bruke SPE-et fra utlandet.
 
 ## Søknader fra tredjeland (art. 91)
 
@@ -89,7 +95,7 @@ Dette gjelder i tillegg til art. 67–69.
 - Kommisjonen **kan** i gjennomføringsrettsakter fastslå at et tredjeland oppfyller bokstav b. Listen over slike rettsakter skal være offentlig [EHDS art. 91 nr. 2].
 - Kommisjonen skal følge utviklingen og vurdere ordningen jevnlig. Oppfyller et land ikke lenger kravet, skal rettsakten oppheves [EHDS art. 91 nr. 3].
 - Fortalen kaller dette gjensidighetsprinsippet [EHDS fortale 94].
-- Per 21.12.2026 er det ikke funnet initiativer til gjennomføringsrettsakter etter art. 91 nr. 2 eller art. 75 nr. 5 blant EHDS-initiativene på Have your say [HYS].
+- Per 23.12.2026 er det ikke funnet initiativer til gjennomføringsrettsakter etter art. 91 nr. 2 eller art. 75 nr. 5 blant EHDS-initiativene på Have your say [HYS].
 - Tolkning: Bokstav a bygger på art. 75 nr. 5, som anvendes fra 26.3.2035. Bokstav b har ingen slik datobinding.
 - Reduserte gebyrer kan bare gis brukere som befinner seg i EU [EHDS art. 62 nr. 1 fjerde ledd]. Se `11-gebyrer-klage-og-handheving.md`.
 
@@ -100,7 +106,7 @@ Dette gjelder i tillegg til art. 67–69.
 - Gir samsvarskontrollen positivt resultat, kan Kommisjonen i gjennomføringsrettsakter vedta å knytte enkelte autoriserte deltakere til HealthData@EU [EHDS art. 75 nr. 13].
 - Art. 75 nr. 5 anvendes fra 26.3.2035 [EHDS art. 105]. {EU-ACCESS-117}
 - HDAB skal publisere opplysninger når et tredjeland eller en internasjonal organisasjon blir knyttet til HealthData@EU [EHDS art. 57 nr. 1 bokstav j punkt vii].
-- Utkastet til gjennomføringsforordning om HealthData@EU har kriterier for samsvarskontroll av slike deltakere. Kriteriene gjelder likeverdig tilgang, GDPR kapittel V og SPE [UTK-HDEU art. 10 nr. 4]. Innholdet står i `06-grenseoverskridende-tilgang.md`.
+- Utkastet til gjennomføringsforordning om HealthData@EU har kriterier for samsvarskontroll av slike deltakere. Kriteriene gjelder likeverdig tilgang, GDPR kapittel V og SPE [HDEU-KOM art. 10 nr. 4]. Innholdet står i `06-grenseoverskridende-tilgang.md`.
 - Primærbruk har en tilsvarende regel for MyHealth@EU i art. 24 nr. 3. Se `01-ehds-oversikt-og-tidslinje.md`.
 
 ## Norge
@@ -118,5 +124,5 @@ Dette gjelder i tillegg til art. 67–69.
 | HDAB lagrer og behandler personlige helsedata i EU, unntatt i land med adekvansbeslutning | Besluttet | EHDS art. 87 | {EU-ACCESS-118} |
 | Ikke-personlige data kan regnes som svært sensitive ved overføring til tredjeland | Besluttet | EHDS art. 88 | {EU-ACCESS-119} |
 | Overføring av personlige helsedata følger GDPR kapittel V, og nasjonale tilleggsvilkår er tillatt | Besluttet | EHDS art. 90 | {EU-ACCESS-120} |
-| Søkere fra tredjeland krever en gjennomføringsrettsakt etter art. 75 nr. 5 eller art. 91 nr. 2. Ingen er funnet per 21.12.2026 | Besluttet. Rettsaktene: Åpent | EHDS art. 91; HYS | {EU-ACCESS-121} |
+| Søkere fra tredjeland krever en gjennomføringsrettsakt etter art. 75 nr. 5 eller art. 91 nr. 2. Ingen er funnet per 23.12.2026 | Besluttet. Rettsaktene: Åpent | EHDS art. 91; HYS | {EU-ACCESS-121} |
 | Tredjeland kan bli autoriserte deltakere i HealthData@EU etter samsvarskontroll og gjennomføringsrettsakt | Besluttet, anvendes fra 26.3.2035 | EHDS art. 75 nr. 5 og 13 | {EU-ACCESS-122} |
